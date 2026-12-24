@@ -1,4 +1,4 @@
-// SOLSPAN config: world constants, palette, biomes, landmarks, relics, cairns, shortcuts.
+// SOLSPAN config.
 window.SOLSPAN = window.SOLSPAN || {};
 var SOLSPAN_CONFIG = {
   title: 'SOLSPAN — Aim 6 Sun-Beacons: 2.4km Open World, 5 Biomes, 7 Landmarks, Solar Buggy & Foot, 18 Relics',

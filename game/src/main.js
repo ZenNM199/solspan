@@ -1,4 +1,4 @@
-// SOLSPAN main: Three.js scene, day/dusk light, fixed-step loop, keyboard+mouse, stageShot(1..4).
+// SOLSPAN main.
 window.SOLSPAN = window.SOLSPAN || {};
 var scene, camera, renderer, sunLight, hemiLight, skyDome, oceanMesh;
 var playerState, missionState, cameraCtrl, surveyorRig, solarBuggy;

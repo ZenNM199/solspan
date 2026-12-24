@@ -1,4 +1,4 @@
-// SOLSPAN sky-vfx: stylized sky, 3D clouds, sun disc, volumetric sunbeams, dust.
+// SOLSPAN sky-vfx.
 window.SOLSPAN = window.SOLSPAN || {};
 var skyVfxState = { clouds: null, sun: null, halos: [], beams: [], dust: [], dustIndex: 0 };
 function skySeeded(seed) {

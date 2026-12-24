@@ -1,4 +1,4 @@
-// SOLSPAN player: Surveyor character, SOL-4 solar buggy, driving + foot physics, mount transitions.
+// SOLSPAN player.
 window.SOLSPAN = window.SOLSPAN || {};
 function part(geo, color, x, y, z) {
   var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color }));

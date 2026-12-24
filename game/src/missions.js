@@ -1,4 +1,4 @@
-// SOLSPAN missions: 6 beacons + Crown, solar battery economy, waystone upgrades, score, victory.
+// SOLSPAN missions.
 window.SOLSPAN = window.SOLSPAN || {};
 function createMissionState() {
   return {

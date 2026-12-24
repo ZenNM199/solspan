@@ -1,4 +1,4 @@
-// SOLSPAN HUD: compass, banner, panels, minimap, route card, atlas.
+// SOLSPAN hud.
 window.SOLSPAN = window.SOLSPAN || {};
 var hudEls = {};
 function el(id) { return document.getElementById(id); }

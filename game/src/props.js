@@ -1,4 +1,4 @@
-// SOLSPAN props: instanced trees, houses, rocks, boats, waystones, cairns, wind gates.
+// SOLSPAN props.
 window.SOLSPAN = window.SOLSPAN || {};
 var propObjects = { waystones: [], cairns: [], windGates: [] };
 function seededRandom(seed) {
@@ -127,6 +127,10 @@ function buildWorldProps(scene) {
   }
   group.add(instanced(new THREE.DodecahedronGeometry(1.9, 0), '#8A7A66', shore, 0, 'BayShoreRocks'));
   total += shore.length;
+  var foamGeo = new THREE.CircleGeometry(3.4, 10); foamGeo.rotateX(-Math.PI / 2);
+  var foam = shore.map(function (p) { return { x: p.x - 6, z: p.z, h: 0, y: 0.32, r: p.r, s: p.s * 1.5 }; });
+  group.add(instanced(foamGeo, '#EAFBFF', foam, 0, 'BayFoamScallops'));
+  total += foam.length;
   var bushes = scatterPoints(110, function (x, z) {
     return window.SOLSPAN.distanceToRoad(x, z) < 38;
   }, 97531, [330, 600, 370, 555]);
@@ -155,8 +159,8 @@ function buildWorldProps(scene) {
   ]);
   var tents = scatterPoints(30, function (x, z) {
     var d = window.SOLSPAN.distanceToRoad(x, z); return d > 17 && d < 52;
-  }, 424242, [395, 560, 430, 595]);
-  tents.forEach(function (p) { p.s *= 2.1; });
+  }, 424242, [395, 580, 430, 625]);
+  tents.forEach(function (p) { p.s *= 2.45; });
   group.add(instanced(tentGeo, '#FFFFFF', tents, 0, 'HarborMarketTents',
     ['#E85D8A', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59', '#D93A2B']));
   total += tents.length;

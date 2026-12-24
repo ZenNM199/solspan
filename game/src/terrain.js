@@ -1,4 +1,4 @@
-// SOLSPAN terrain: procedural height, biome classification, shadow canyon, land + ocean meshes.
+// SOLSPAN terrain.
 window.SOLSPAN = window.SOLSPAN || {};
 function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 function smoothstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }

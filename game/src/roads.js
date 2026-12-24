@@ -1,4 +1,4 @@
-// SOLSPAN roads: Sun Ring spline, caldera branches, 3 shortcuts, ribbon meshes, signposts.
+// SOLSPAN roads.
 window.SOLSPAN = window.SOLSPAN || {};
 var ROAD_WIDTH = 11;
 var ROAD_ROUTES = [
@@ -100,19 +100,20 @@ function nearestRoadInfo(x, z, full) {
 }
 function distanceToRoad(x, z) { return nearestRoadInfo(x, z).dist; }
 function nearestRoadPoint(x, z) { var n = nearestRoadInfo(x, z); return { x: n.x, z: n.z, h: n.h, dist: n.dist }; }
-function roadRibbonGeometry(samples, width, lift) {
-  var pos = [], idx = [], col = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road), cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge);
+function roadRibbonGeometry(samples, width, lift, kind) {
+  var pos = [], idx = [], col = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road), cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge), cDash = new THREE.Color(kind === 'shortcut' ? '#38E8FF' : '#FFF3D6');
   for (var i = 0; i < samples.length; i++) {
     var s = samples[i], nx = samples[Math.min(samples.length - 1, i + 1)], pv = samples[Math.max(0, i - 1)];
     var dx = nx.x - pv.x, dz = nx.z - pv.z, len = Math.hypot(dx, dz) || 1;
     var ox = -dz / len, oz = dx / len;
-    [[-width / 2 - 0.9, cEdge], [-width / 2, cRoad], [width / 2, cRoad], [width / 2 + 0.9, cEdge]].forEach(function (e) {
+    var dash = Math.floor(s.dist / 15) % 2 === 0 ? cDash : cRoad;
+    [[-width / 2 - 0.9, cEdge], [-width / 2, cRoad], [-0.65, dash], [0.65, dash], [width / 2, cRoad], [width / 2 + 0.9, cEdge]].forEach(function (e) {
       var vx = s.x + ox * e[0], vz = s.z + oz * e[0];
       pos.push(vx, window.SOLSPAN.heightAt(vx, vz) + lift, vz);
       col.push(e[1].r, e[1].g, e[1].b);
     });
-    if (i > 0) for (var k = 0; k < 3; k++) {
-      var a = (i - 1) * 4 + k, b = i * 4 + k;
+    if (i > 0) for (var k = 0; k < 5; k++) {
+      var a = (i - 1) * 6 + k, b = i * 6 + k;
       idx.push(a, b, a + 1, b, b + 1, a + 1);
     }
   }
@@ -126,7 +127,7 @@ function buildRoadNetwork(scene) {
   var group = new THREE.Group(); group.name = 'SunRingRoads';
   var mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); // flat ochre #E5B869 exactly, no light wash
   ROAD_ROUTES.forEach(function (route) {
-    var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24), mat); // branch offset +0.24, no Z-fight
+    var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24, route.kind), mat); // branch offset +0.24, no Z-fight
     mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh);
   });
   // Gold-tipped stone posts 2.2 m tall every 65 m
