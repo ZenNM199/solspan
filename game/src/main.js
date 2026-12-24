@@ -260,7 +260,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [350, playerState.y + 5, 618], [372, playerState.y + 15, 300]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [362, playerState.y + 6.5, 618], [392, playerState.y + 7, 380]);
   } else if (n === 2) {
     // On foot, lighthouse balcony, 4th beam locked, buggy parked below.
     setTimeOfDay(0.38);
@@ -278,7 +278,7 @@ function stageShowcaseShot(n) {
     window.SOLSPAN.showMissionBanner(missionState, 'BEACON 4/6 ALIGNED +650 · SALT-BRINE SHORTCUT UNLOCKED');
     missionState.bannerUntil = Infinity;
     window.SOLSPAN.aimMirrorBeam(scene, landmarkById('lighthouse'), playerState.aimAngle);
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-646, 50.5, -517], [-600, 57, -542]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-642, 50, -519], [-608, 55, -541]);
   } else if (n === 3) {
     // Dusk canyon fork: route choice, shadow drain.
     setTimeOfDay(0.72);

@@ -59,9 +59,9 @@ function baseHeight(x, z) {
   h = lerp(h, 15 + hashNoise(x, z) * 6 + Math.max(0, 700 - z) * 0.012, harborW * 0.75);
   var spawnD = Math.hypot(x - 0, z - 910);
   h = lerp(h, 12, (1 - smoothstep(40, 190, spawnD)) * 0.9);
-  // Suncoast bay: turquoise inlet west of the cover road
+  // Suncoast bay inlet
   var bayD = Math.pow((x - 250) / 340, 2) + Math.pow((z - 560) / 250, 2);
-  bayD *= 1 + hashNoise(x * 6, z * 6) * 0.3;
+  bayD *= 1 + hashNoise(x * 6, z * 6) * 0.45;
   if (bayD < 1.6) { // causeway: never flood Sun Ring corridor / cover headland
     var rd = 1e9, seg = [[170, 660, 345, 615], [345, 615, 520, 340]];
     for (var si = 0; si < 2; si++) { var e = seg[si], dx = e[2] - e[0], dz = e[3] - e[1];
@@ -114,7 +114,8 @@ function terrainColor(x, z, h) {
   var bx = x + hashNoise(x * 0.6, z * 0.6) * 75, bz = z + hashNoise(z * 0.6, x * 0.6) * 75;
   var b = biomeAt(bx, bz);
   if (h < -0.4) c = new THREE.Color(P.sea).lerp(new THREE.Color('#0A6E8C'), clamp01(-h / 14));
-  else if (h <= 1.2) c = new THREE.Color(P.foam);                       // foam ring band
+  else if (h <= 1.2) c = new THREE.Color(P.foam);
+  else if (h <= 3.4) c = new THREE.Color('#E8D9A8'); // sand shore
   else if (inShadow(x, z) && h < 16) c = new THREE.Color(P.canyonShadow);
   else if (b.id === 'salt') {
     // 3 organic ellipse salt lakes (140x65
