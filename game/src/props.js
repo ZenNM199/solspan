@@ -196,10 +196,10 @@ function buildWorldProps(scene) {
     ['#E85D8A', '#FFD859', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59']));
   total += pens.length + poles.length;
   var glit = [], grnd = seededRandom(24601);
-  for (var gi = 0; gi < 90; gi++) {
+  for (var gi = 0; gi < 130; gi++) {
     var gx = 30 + grnd() * 300, gz = 410 + grnd() * 260;
     if (hAt(gx, gz) > 0.4) continue;
-    glit.push({ x: gx, z: gz, h: 0, y: 0.42, r: grnd() * 6.28, s: 0.7 + grnd() * 1.5 });
+    glit.push({ x: gx, z: gz, h: 0, y: 0.42, r: grnd() * 6.28, s: 0.85 + grnd() * 1.7 });
   }
   var glitGeo = new THREE.CircleGeometry(1.7, 8); glitGeo.rotateX(-Math.PI / 2);
   group.add(instanced(glitGeo, '#FFFFFF', glit, 0, 'Glitter',
@@ -207,7 +207,7 @@ function buildWorldProps(scene) {
   total += glit.length;
   var spits = [[292,576,1.9],[252,562,1.6],[308,545,1.45],[214,548,1.7],[332,528,1.3],[176,530,1.5],[262,512,1.2],
     [150,600,1.4],[338,560,1.1],[196,505,1.3],[282,488,1.05],[128,545,1.2],[318,600,1.0],[238,610,1.35],[168,468,1.0],[272,590,1.25],[228,575,1.15],[322,505,0.95],
-    [188,522,1.05],[298,470,0.9],[142,575,1.1]].map(function (p) { return { x: p[0], z: p[1], h: 0, y: 0.5, r: p[0] * 0.01, s: p[2] }; });
+    [188,522,1.05],[298,470,0.9],[142,575,1.1],[110,505,1.25],[345,585,0.85],[205,455,0.8],[88,560,1.45],[358,540,0.75],[158,640,1.3]].map(function (p) { return { x: p[0], z: p[1], h: 0, y: 0.5, r: p[0] * 0.037, s: p[2] }; });
   var spitGeo = new THREE.CircleGeometry(9, 11); spitGeo.rotateX(-Math.PI / 2); spitGeo.scale(1.55, 1, 0.72);
   group.add(instanced(spitGeo, '#FFFFFF', spits.map(function (p) {
     return { x: p.x, z: p.z, h: 0, y: 0.34, r: p.r, s: p.s * 1.45 }; }), 0, 'Foam2'));
@@ -242,7 +242,7 @@ function buildWorldProps(scene) {
   return group;
 }
 function buildWaystones() {
-  var group = new THREE.Group(); group.name = 'WaystoneRelics18';
+  var group = new THREE.Group(); group.name = 'Waystones';
   WAYSTONES.forEach(function (w) {
     var y = S.heightAt(w.x, w.z);
     var stone = new THREE.Mesh(new THREE.BoxGeometry(1.5, w.height, 0.8),
@@ -278,7 +278,7 @@ function buildSunCairns() {
   return group;
 }
 function buildWindGates() {
-  var group = new THREE.Group(); group.name = 'WindBoostGates3';
+  var group = new THREE.Group(); group.name = 'WindGates';
   WIND_GATES.forEach(function (gate) {
     var y = S.heightAt(gate.x, gate.z);
     var g = new THREE.Group(); g.position.set(gate.x, y, gate.z);

@@ -179,7 +179,7 @@ function buildForkSignposts(scene) {
         [wood, wood, wood, wood, new THREE.MeshBasicMaterial({ map: tex }), wood]);
       boardMesh.position.set(fx + b[3] * 1.9, fy + b[2], fz);
       boardMesh.rotation.y = 0.18; boardMesh.castShadow = true;
-      boardMesh.name = 'ForkArrowBoard'; group.add(boardMesh);
+      boardMesh.name = 'ForkBoard'; group.add(boardMesh);
     });
   })();
   [[558, 262], [-458, -438], [14, 832]].forEach(function (p) {
@@ -200,7 +200,7 @@ function updateRouteRibbon(scene, fromX, fromZ, toX, toZ) {
   if (!routeRibbon) {
     routeRibbon = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 1),
       new THREE.MeshBasicMaterial({ color: '#2AF5D2', transparent: true, opacity: 0.55, depthWrite: false }));
-    routeRibbon.rotation.x = -Math.PI / 2; routeRibbon.name = 'RouteGuideRibbon'; scene.add(routeRibbon);
+    routeRibbon.rotation.x = -Math.PI / 2; routeRibbon.name = 'Ribbon'; scene.add(routeRibbon);
   }
   var dx = toX - fromX, dz = toZ - fromZ, len = Math.min(90, Math.hypot(dx, dz));
   var mx = fromX + dx / (Math.hypot(dx, dz) || 1) * (len / 2 + 8);

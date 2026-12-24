@@ -6,7 +6,7 @@ function part(geo, color, x, y, z) {
 }
 function createPlayerRig() {
   var P = SOLSPAN_CONFIG.palette;
-  var rig = new THREE.Group(); rig.name = 'TheSurveyor';
+  var rig = new THREE.Group(); rig.name = 'Surveyor';
   var robe = part(new THREE.CylinderGeometry(0.34, 0.52, 1.15, 10), P.robe, 0, 0.95, 0); rig.add(robe);
   var chest = part(new THREE.BoxGeometry(0.72, 0.5, 0.42), P.robeWhite, 0, 1.42, 0); rig.add(chest);
   var head = part(new THREE.SphereGeometry(0.31, 16, 12), '#F2C49B', 0, 1.86, 0); rig.add(head);

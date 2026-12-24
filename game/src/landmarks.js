@@ -122,7 +122,7 @@ function buildAstrolabeSpire(lm) {
   });
   var core = new THREE.Mesh(new THREE.SphereGeometry(4.8, 20, 16),
     new THREE.MeshBasicMaterial({ color: '#38E8FF' }));
-  core.position.set(lm.x, lm.baseY + lm.height * 0.86, lm.z); core.name = 'AstrolabeCyanCore';
+  core.position.set(lm.x, lm.baseY + lm.height * 0.86, lm.z); core.name = 'CyanCore';
   g.add(core);
   var coreHalo = new THREE.Mesh(new THREE.SphereGeometry(10, 20, 16),
     new THREE.MeshBasicMaterial({ color: '#38E8FF', transparent: true, opacity: 0.2,
@@ -233,7 +233,7 @@ function buildHeliostatCrown(lm) {
 var LANDMARK_BUILDERS = { sundial: buildSundialGate, skyarch: buildSkyArch, astrolabe: buildAstrolabeSpire,
   mills: buildAqueductMills, lighthouse: buildSaltLighthouse, monolith: buildMonolithBridge, crown: buildHeliostatCrown };
 function buildAllLandmarks(scene) {
-  var group = new THREE.Group(); group.name = 'SevenLandmarks';
+  var group = new THREE.Group(); group.name = 'Landmarks';
   LANDMARKS.forEach(function (lm) {
     var g = LANDMARK_BUILDERS[lm.kind](lm);
     g.name = lm.name;
@@ -285,7 +285,7 @@ function clearAimPreview(scene, lm) {
 }
 function igniteSolsticeCrown(scene) {
   var pillar = beamBetween(crownPoint(), new THREE.Vector3(0, 900, -220), 7, '#FFD859', 0.55);
-  pillar.name = 'SolsticeIgnitionPillar'; scene.add(pillar);
+  pillar.name = 'Ignition'; scene.add(pillar);
   var core = beamBetween(crownPoint(), new THREE.Vector3(0, 900, -220), 2.6, '#FFFCE6', 0.95);
   scene.add(core);
   return pillar;

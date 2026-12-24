@@ -54,7 +54,7 @@ function buildCloudLayer(scene) {
 function buildSunDisc(scene) {
   var az = -38 * Math.PI / 180, el = 24 * Math.PI / 180, dist = 2100;
   var dir = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
-  var group = new THREE.Group(); group.name = 'SunDiscWithHalos';
+  var group = new THREE.Group(); group.name = 'SunDisc';
   group.position.copy(dir).multiplyScalar(dist);
   group.lookAt(0, 0, 0);
   var disc = new THREE.Mesh(new THREE.CircleGeometry(36, 36),
@@ -87,7 +87,7 @@ function beamCylinder(a, b, radius, color, opacity) {
   return mesh;
 }
 function createVolumetricSunbeam(a, b, flareScale) {
-  var group = new THREE.Group(); group.name = 'VolumetricSunbeam';
+  var group = new THREE.Group(); group.name = 'Sunbeam';
   group.add(beamCylinder(a, b, 1.1, '#FFFCE8', 0.95));
   group.add(beamCylinder(a, b, 3.2, '#FFD859', 0.55));
   group.add(beamCylinder(a, b, 6.8, '#FFAE2B', 0.20));
@@ -96,18 +96,18 @@ function createVolumetricSunbeam(a, b, flareScale) {
       new THREE.MeshBasicMaterial({ color: '#FFD859', transparent: true, opacity: 0.65,
         blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
     flare.position.copy(f[0]); flare.userData.baseOpacity = 0.65;
-    flare.name = 'BeamFlare'; group.add(flare);
+    flare.name = 'Flare'; group.add(flare);
   });
   var motes = new THREE.InstancedMesh(new THREE.SphereGeometry(6.4, 8, 6),
     new THREE.MeshBasicMaterial({ color: '#FFB020', transparent: true, opacity: 0.95,
-      blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 48);
+      blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 72);
   var mm = new THREE.Matrix4(), mr = skySeeded(777);
-  for (var mi = 0; mi < 48; mi++) {
-    var mt = (mi + 0.5) / 48, mp = a.clone().lerp(b, mt);
+  for (var mi = 0; mi < 72; mi++) {
+    var mt = (mi + 0.5) / 72, mp = a.clone().lerp(b, mt);
     mp.x += (mr() - 0.5) * 4; mp.y += (mr() - 0.5) * 4; mp.z += (mr() - 0.5) * 4;
-    var ms = 1 + mr() * 1.3; mm.makeScale(ms, ms, ms); mm.setPosition(mp);
+    var ms = (1.15 + mr() * 1.35) * Math.min(1, mt * 6, (1 - mt) * 6); mm.makeScale(ms, ms, ms); mm.setPosition(mp);
     motes.setMatrixAt(mi, mm); }
-  motes.name = 'BeamMotes'; group.add(motes);
+  motes.name = 'Motes'; group.add(motes);
   skyVfxState.beams.push(group);
   return group;
 }

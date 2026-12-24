@@ -144,7 +144,7 @@ function buildOceanMesh(scene) {
   geo.rotateX(-Math.PI / 2);
   var mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
     color: SOLSPAN_CONFIG.palette.sea, shininess: 90, specular: 0x99E6FF, transparent: true, opacity: 0.94 }));
-  mesh.position.y = 0; mesh.name = 'TurquoiseSea';
+  mesh.position.y = 0; mesh.name = 'Sea';
   scene.add(mesh);
   return mesh;
 }
@@ -162,7 +162,7 @@ function buildSkyDome(scene) {
       'void main(){ float h=normalize(vP).y; vec3 c=mix(warm,horizon,smoothstep(-0.02,0.16,h));' +
       'c=mix(c,zenith,smoothstep(0.12,0.65,h)); gl_FragColor=vec4(c,1.0); }'
   });
-  var mesh = new THREE.Mesh(geo, mat); mesh.name = 'SunlitSkyDome';
+  var mesh = new THREE.Mesh(geo, mat); mesh.name = 'SkyDome';
   scene.add(mesh);
   return mesh;
 }
