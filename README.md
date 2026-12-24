@@ -42,3 +42,5 @@ mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
 MIT licensed. Original idea, art, sound and names; Three.js is vendored under
 `game/vendor/three.min.js`.
+
+Bounty: https://make.fun/bounty/best-open-world-game-20261224-0000
