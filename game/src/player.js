@@ -47,7 +47,6 @@ function createSolarBuggy() {
   var wheel2 = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.06, 8, 20),
     new THREE.MeshLambertMaterial({ color: '#3E4454' }));
   wheel2.position.set(0, 1.42, -0.28); wheel2.rotation.x = -0.5; body.add(wheel2);
-  // Solar sail low behind the seat
   var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail);
   [-0.82, 0.82].forEach(function (off) {
     sail.add(part(new THREE.BoxGeometry(1.05, 0.08, 1.05), '#1E88E5', off, 0, 0));
@@ -57,7 +56,6 @@ function createSolarBuggy() {
   });
   var sailTrim = part(new THREE.BoxGeometry(2.42, 0.1, 0.16), P.brass, 0, 1.88, 1.52);
   sailTrim.rotation.x = -0.3; body.add(sailTrim);
-  // Battery LED strip on the rear bumper, readable in 3D.
   var leds = [];
   for (var i = 0; i < 8; i++) {
     var led = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.06),
@@ -80,7 +78,6 @@ function createSolarBuggy() {
     buggy.add(holder);
     wheels.push({ holder: holder, tyre: tyre, front: w[2] });
   });
-  // Dust puffs from rear wheels.
   var dust = [];
   for (var d = 0; d < 26; d++) {
     var puff = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6),

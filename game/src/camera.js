@@ -1,5 +1,4 @@
 // SOLSPAN camera: horizon-framing third person, mouse orbit, aim/showcase poses, anti-clip.
-// Buggy: 9.2 m behind, 3.9 m up, lookAt 2.8 m above + 18 m ahead (68% sky/horizon).
 // Foot: 5.8 m behind, 2.7 m up, +0.9 m right shoulder. FOV 54, boost widens to 60.
 window.SOLSPAN = window.SOLSPAN || {};
 function createCameraController(camera) {

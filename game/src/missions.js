@@ -1,5 +1,4 @@
 // SOLSPAN missions: 6 beacons + Crown, solar battery economy, waystone upgrades, score, victory.
-// Sunlit +6%/s, shadow canyon -5.5%/s, boost -9%/s, limp mode at 0%, no frustrating game over.
 window.SOLSPAN = window.SOLSPAN || {};
 function createMissionState() {
   return {

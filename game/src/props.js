@@ -67,7 +67,6 @@ function houseGeometry() {
 function buildWorldProps(scene) {
   var group = new THREE.Group(); group.name = 'WorldProps';
   var total = 0;
-  // 3-tier pines (3 canopy greens) on the ridge
   var trees = scatterPoints(340, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return (b === 'ridge' && h > 26) || (b === 'harbor' && h > 6 && h < 34);
@@ -82,7 +81,6 @@ function buildWorldProps(scene) {
   });
   if (cypress.length) group.add(instanced(cypressGeometry(), '#3B7A4A', cypress, 0, 'HarborCypress'));
   total += trees.length;
-  // Mediterranean harbor houses near the village
   var houses = scatterPoints(84, function (x, z, h) {
     return window.SOLSPAN.biomeAt(x, z).id === 'harbor' && z > 430 && h > 4 && h < 30;
   }, 6789, [-420, 560, 430, 980]);
@@ -97,7 +95,6 @@ function buildWorldProps(scene) {
   rocks.forEach(function (p) { p.y = window.SOLSPAN.heightAt(p.x, p.z) + 2.6 * p.s - 0.35; });
   group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38', rocks, 0, 'CanyonRocks'));
   total += rocks.length;
-  // Dock posts + planks on the Suncoast bay east shore.
   var docks = [];
   for (var i = 0; i < 24; i++) {
     var dx = 352 + (i % 2) * 9, dz = 468 + Math.floor(i / 2) * 11;
@@ -119,7 +116,6 @@ function buildWorldProps(scene) {
     new THREE.MeshBasicMaterial({ color: '#38E8FF', transparent: true, opacity: 0.22,
       blending: THREE.AdditiveBlending, depthWrite: false }));
   forkHalo.position.set(-678, fsY + 5.6, 218); group.add(forkHalo);
-  // Shore rocks: organic bay waterline.
   var shore = [], srnd = seededRandom(13579);
   for (var si2 = 0; si2 < 44; si2++) {
     var ang = Math.PI * (0.55 + srnd() * 1.15);
@@ -150,6 +146,20 @@ function buildWorldProps(scene) {
   ].map(function (b) { return { x: b[0], z: b[1], h: 0, y: 0.25, r: b[2], s: b[3] }; });
   group.add(instanced(boatGeo, '#FFFFFF', boats, 0, 'BaySailboats'));
   total += boats.length;
+  // Harbor market tents east of the cover road: fill the ochre foreground.
+  var tentGeo = window.SOLSPAN.mergeColoredGeometries([
+    { geo: new THREE.BoxGeometry(5.4, 2.6, 5.4), color: '#FFF3DC', y: 1.3 },
+    { geo: new THREE.ConeGeometry(4.6, 3.4, 4), color: '#FFFFFF', y: 4.3, ry: Math.PI / 4 },
+    { geo: new THREE.CylinderGeometry(0.12, 0.12, 2.2, 5), color: '#7A4A26', y: 6.8 },
+    { geo: new THREE.ConeGeometry(0.9, 1.8, 3), color: '#FFD859', y: 7.4, x: 0.8, sx: 0.18 }
+  ]);
+  var tents = scatterPoints(30, function (x, z) {
+    var d = window.SOLSPAN.distanceToRoad(x, z); return d > 17 && d < 52;
+  }, 424242, [395, 560, 430, 595]);
+  tents.forEach(function (p) { p.s *= 2.1; });
+  group.add(instanced(tentGeo, '#FFFFFF', tents, 0, 'HarborMarketTents',
+    ['#E85D8A', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59', '#D93A2B']));
+  total += tents.length;
   group.add(buildWaystones());
   group.add(buildSunCairns());
   group.add(buildWindGates());

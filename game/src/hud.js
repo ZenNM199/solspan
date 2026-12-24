@@ -1,5 +1,4 @@
 // SOLSPAN HUD: compass, banner, panels, minimap, route card, atlas.
-// Locked 1280x720; centre corridor 748x460 free.
 window.SOLSPAN = window.SOLSPAN || {};
 var hudEls = {};
 function el(id) { return document.getElementById(id); }

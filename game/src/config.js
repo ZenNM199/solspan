@@ -1,5 +1,4 @@
 // SOLSPAN config: world constants, palette, biomes, landmarks, relics, cairns, shortcuts.
-// Locked design numbers: 2400 m island, 5 biomes, 7 landmarks, 6 beacons + Crown.
 window.SOLSPAN = window.SOLSPAN || {};
 var SOLSPAN_CONFIG = {
   title: 'SOLSPAN — Aim 6 Sun-Beacons: 2.4km Open World, 5 Biomes, 7 Landmarks, Solar Buggy & Foot, 18 Relics',

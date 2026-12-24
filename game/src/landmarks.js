@@ -1,5 +1,4 @@
 // SOLSPAN landmarks: 7 unique structures, mirror dials, sky-beams.
-// Heights 48-110 m locked; beams 2.8 m gold, white core.
 window.SOLSPAN = window.SOLSPAN || {};
 var landmarkObjects = {};   // id -> {group, dial:{x,y,z}, orb, beam, beamCore, spinners:[]}
 function mat(color, opts) {
