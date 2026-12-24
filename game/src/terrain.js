@@ -61,7 +61,7 @@ function baseHeight(x, z) {
   h = lerp(h, 12, (1 - smoothstep(40, 190, spawnD)) * 0.9);
   // Suncoast bay: turquoise inlet west of the cover road
   var bayD = Math.pow((x - 250) / 340, 2) + Math.pow((z - 560) / 250, 2);
-  bayD *= 1 + hashNoise(x * 6, z * 6) * 0.3; // organic shore
+  bayD *= 1 + hashNoise(x * 6, z * 6) * 0.3;
   if (bayD < 1.6) { // causeway: never flood Sun Ring corridor / cover headland
     var rd = 1e9, seg = [[170, 660, 345, 615], [345, 615, 520, 340]];
     for (var si = 0; si < 2; si++) { var e = seg[si], dx = e[2] - e[0], dz = e[3] - e[1];
