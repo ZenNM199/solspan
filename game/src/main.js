@@ -250,17 +250,17 @@ function stageShowcaseShot(n) {
     lightBeacons(['harbor', 'arch']);
     missionState.score = 1550; missionState.targetId = 'astrolabe';
     playerState.mode = 'buggy';
-    playerState.x = 475; playerState.z = 640; playerState.yaw = Math.atan2(520 - 475, -(340 - 640));
-    playerState.buggyX = 475; playerState.buggyZ = 640; playerState.buggyYaw = playerState.yaw;
-    playerState.y = window.SOLSPAN.heightAt(475, 640);
+    playerState.x = 359; playerState.z = 601; playerState.yaw = Math.atan2(520 - 359, -(340 - 601));
+    playerState.buggyX = 359; playerState.buggyZ = 601; playerState.buggyYaw = playerState.yaw;
+    playerState.y = window.SOLSPAN.heightAt(359, 601);
     playerState.routeCardHtml = '<div class="routeTitle">NEXT: ASTROLABE SPIRE · 305m</div>' +
       '<div style="color:#5CE6B8">SUN ROAD ACTIVE · +6%/s SOLAR</div>' +
       '<div style="color:#FFD859">ALT AHEAD: WIND-RIDGE SHORTCUT</div>';
-    window.SOLSPAN.spawnDustBurst(scene, 475, playerState.y + 0.55, 643.4);
+    window.SOLSPAN.spawnDustBurst(scene, 359, playerState.y + 0.55, 604.4);
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [495, playerState.y + 10.5, 667], [394, playerState.y - 26, 408]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [346, playerState.y + 6, 626], [345, playerState.y + 15, 325]);
   } else if (n === 2) {
     // On foot, lighthouse balcony, 4th beam locked, buggy parked below.
     setTimeOfDay(0.38);
@@ -278,7 +278,7 @@ function stageShowcaseShot(n) {
     window.SOLSPAN.showMissionBanner(missionState, 'BEACON 4/6 ALIGNED +650 · SALT-BRINE SHORTCUT UNLOCKED');
     missionState.bannerUntil = Infinity;
     window.SOLSPAN.aimMirrorBeam(scene, landmarkById('lighthouse'), playerState.aimAngle);
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-654, 51, -521], [-600, 59, -527]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-648, 51, -516], [-575, 58, -538]);
   } else if (n === 3) {
     // Dusk canyon fork: route choice, shadow drain.
     setTimeOfDay(0.72);
@@ -299,7 +299,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 54 / 3.6; playerState.battery = 58;
     playerState.displaySpeedKmh = 54; playerState.displayBattery = 58; playerState.displayRate = -5;
     playerState.inShadowNow = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-628, playerState.y + 9, 268], [-660, playerState.y + 22, 150]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-630, playerState.y + 6, 262], [-668, playerState.y + 16, 170]);
   } else if (n === 4) {
     // World Atlas at 5/6 beacons, 11/18 waystones, 2/3 shortcuts.
     setTimeOfDay(0.34);
