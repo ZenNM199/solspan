@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOLSPAN — Aim 6 Sun-Beacons: 2.4km Open World, 5 Biomes, 7 Landmarks, Solar Buggy &amp; Foot, 18 Relics</title>
+<meta name="description" content="Align 6 sun-beacons to light the horizon. Sun roads charge your buggy, shadow canyons cut the distance, drive and climb on foot across a 2.4km open world with 5 biomes, 7 landmarks and 18 relics.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="game"></div>
+
+<div id="compass" class="hudCard">N 000° · ◆ HARBOR SUNDIAL 170m</div>
+<div id="banner" class="hudCard">
+  <div id="bannerMain">ALIGN 6 SUN-BEACONS TO LIGHT THE HORIZON</div>
+  <div id="bannerSub">SUN ROADS CHARGE · SHADOW CUTS SAVE TIME · BUGGY + FOOT</div>
+</div>
+
+<div id="taskPanel" class="hudCard">
+  <div class="taskHead"><span class="gameName">SOLSPAN</span><span id="modeBadge">BUGGY</span></div>
+  <div id="taskList">
+    <div class="active">◆ Harbor Sundial · 170m</div>
+    <div>○ 6 More + Crown (0/6 Beams)</div>
+  </div>
+  <div class="taskFoot">5 BIOMES · 7 LANDMARKS · 18 RELICS</div>
+</div>
+
+<div id="minimapPanel" class="hudCard">
+  <div class="minimapHead">SOLSPAN MAP · [M]</div>
+  <canvas id="minimap" width="184" height="184"></canvas>
+  <div class="minimapFoot"><span id="biomeName">SUNCOAST HARBOR</span><span id="scoreLine">0 PTS</span></div>
+</div>
+
+<div id="routeCard" class="hudCard"></div>
+
+<div id="vehiclePanel" class="hudCard">
+  <div id="speedLine">0 KM/H</div>
+  <div class="solarLabel">SOLAR CHARGE</div>
+  <div id="solarBar"><div id="solarBarFill"></div></div>
+  <div class="vehicleFoot"><span id="solarLine" class="good">84% · +6%/s SUNLIT</span><span id="mountLine">[E] DISMOUNT</span></div>
+</div>
+
+<div id="controlsStrip" class="hudCard">WASD DRIVE/WALK · SHIFT BOOST/SPRINT · SPACE JUMP/BRAKE · E MOUNT/ALIGN · MOUSE LOOK · M ATLAS · R RECOVER</div>
+
+<div id="intro">
+  <div class="introCard">
+    <div class="introTitle">SOLSPAN</div>
+    <div class="introMechanic">ALIGN 6 SUN-BEACONS TO LIGHT THE HORIZON</div>
+    <p>Jelajahi kepulauan lembah seluas 2,4 km dengan Solar Buggy dan jalan kaki untuk menyelaraskan enam menara cermin raksasa ke Mahkota Heliostat pusat — memilih antara jalan punggung bukit bermandikan matahari yang mengisi baterai atau pintasan ngarai gelap yang memangkas jarak separuhnya — sambil menyalakan jembatan berkas sinar emas melintasi cakrawala.</p>
+    <p class="introKeys">WASD drive/walk · SHIFT boost/sprint · E mount/align · M atlas · TAB target · R recover</p>
+  </div>
+</div>
+
+<div id="atlas">
+  <div class="atlasLeft">
+    <canvas id="atlasCanvas" width="680" height="620"></canvas>
+  </div>
+  <div class="atlasRight">
+    <div class="atlasTitle">SOLSPAN WORLD ATLAS</div>
+    <div class="atlasStrip">2.4 KM ISLAND · 5 BIOMES · 7 LANDMARKS · 18 RELICS</div>
+    <div id="atlasProgress" class="atlasCard"></div>
+    <div id="atlasRoute" class="atlasCard"></div>
+    <div class="atlasCard">
+      <div class="atlasCardTitle">HOW TO LIGHT THE HORIZON</div>
+      <div>Drive the Sun Ring to charge. Cut the shadow canyon to save time.</div>
+      <div>Park, climb on foot, turn each Mirror Dial until the gold beam locks on the Crown.</div>
+      <div>6/6 beams open the Solstice Altar on the Great Heliostat Crown.</div>
+    </div>
+  </div>
+</div>
+
+<div id="victory"><div id="victoryBody" class="victoryCard"></div></div>
+
+<script src="vendor/three.min.js"></script>
+<script defer src="src/config.js"></script>
+<script defer src="src/terrain.js"></script>
+<script defer src="src/roads.js"></script>
+<script defer src="src/landmarks.js"></script>
+<script defer src="src/props.js"></script>
+<script defer src="src/player.js"></script>
+<script defer src="src/camera.js"></script>
+<script defer src="src/missions.js"></script>
+<script defer src="src/map-atlas.js"></script>
+<script defer src="src/hud.js"></script>
+<script defer src="src/audio.js"></script>
+<script defer src="src/main.js"></script>
+</body>
+</html>

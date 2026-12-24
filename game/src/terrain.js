@@ -1,0 +1,166 @@
+// SOLSPAN terrain: procedural height, biome classification, shadow canyon, land + ocean meshes.
+// World 2400x2400 m, sea y=0, island radius ~1020 m, caldera peak 145 m, canyon floor 6 m.
+window.SOLSPAN = window.SOLSPAN || {};
+function clamp01(v) { return Math.max(0, Math.min(1, v)); }
+function smoothstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function hashNoise(x, z) {
+  return Math.sin(x * 0.011 + Math.sin(z * 0.013) * 2.1) * 0.55 +
+         Math.sin(z * 0.017 + Math.sin(x * 0.009) * 1.7) * 0.3 +
+         Math.sin((x + z) * 0.004) * 0.45;
+}
+function boxWeight(x, z, x0, x1, z0, z1, feather) {
+  return smoothstep(x0 - feather, x0 + feather, x) * (1 - smoothstep(x1 - feather, x1 + feather, x)) *
+         smoothstep(z0 - feather, z0 + feather, z) * (1 - smoothstep(z1 - feather, z1 + feather, z));
+}
+// Distance to the Amber Shadow Cut centreline (arch -> monolith through the canyon floor).
+var SHADOW_LINE = [[-560, 420], [-625, 300], [-655, 170], [-690, 60], [-720, -40]];
+function distToShadowLine(x, z) {
+  var best = 1e9;
+  for (var i = 0; i < SHADOW_LINE.length - 1; i++) {
+    var a = SHADOW_LINE[i], b = SHADOW_LINE[i + 1];
+    var dx = b[0] - a[0], dz = b[1] - a[1], len2 = dx * dx + dz * dz;
+    var t = clamp01(((x - a[0]) * dx + (z - a[1]) * dz) / len2);
+    best = Math.min(best, Math.hypot(x - (a[0] + dx * t), z - (a[1] + dz * t)));
+  }
+  return best;
+}
+function inShadow(x, z) {
+  return x > -790 && x < -520 && z > -90 && z < 460 && distToShadowLine(x, z) < 52;
+}
+function biomeAt(x, z) {
+  var dc = Math.hypot(x - 0, z - (-220));
+  if (dc < 300) return BIOMES[4];
+  if (x >= -940 && x <= -140 && z >= -960 && z <= -280) return BIOMES[2];
+  if (x >= -1020 && x <= -240 && z >= -340 && z <= 520) return BIOMES[1];
+  if (x >= 220 && x <= 1000 && z >= -820 && z <= 440) return BIOMES[3];
+  return BIOMES[0];
+}
+function baseHeight(x, z) {
+  var r = Math.hypot(x, z * 0.96);
+  var coast = 1 - smoothstep(880, 1080, r);            // island mask, organic coast
+  var lagoon = Math.exp(-(Math.pow(x + 760, 2) + Math.pow(z + 760, 2)) / (2 * 190 * 190));
+  var bay = Math.exp(-(Math.pow(x - 60, 2) + Math.pow(z - 1010, 2)) / (2 * 240 * 240));
+  coast = clamp01(coast - lagoon * 0.55 - bay * 0.4);
+  var hills = 26 + hashNoise(x, z) * 13;
+  var ridgeW = boxWeight(x, z, 220, 1000, -820, 440, 160);
+  hills += ridgeW * (34 + hashNoise(x * 1.4, z * 1.4) * 16);
+  var canyonW = boxWeight(x, z, -1020, -240, -340, 520, 150);
+  hills += canyonW * (30 + Math.abs(hashNoise(x * 0.8, z * 0.8)) * 26);
+  var h = hills * coast - (1 - coast) * 16;
+  // Mirror Salt Flats: near-flat 1.5-10 m.
+  var saltW = boxWeight(x, z, -940, -140, -960, -280, 130);
+  h = lerp(h, 4.5 + hashNoise(x * 2, z * 2) * 1.6, saltW * 0.92);
+  // Suncoast Harbor: gentle 2-38 m, village terrace near spawn at 12 m.
+  var harborW = boxWeight(x, z, -420, 480, 320, 980, 150);
+  h = lerp(h, 15 + hashNoise(x, z) * 6 + Math.max(0, 700 - z) * 0.012, harborW * 0.75);
+  var spawnD = Math.hypot(x - 0, z - 910);
+  h = lerp(h, 12, (1 - smoothstep(40, 190, spawnD)) * 0.9);
+  // Amber Canyon: 65 m terracotta walls either side of a 6 m shadow floor.
+  var sd = distToShadowLine(x, z);
+  if (canyonW > 0.05 && z > -120 && z < 500) {
+    var wall = 62 * Math.exp(-Math.pow((sd - 105) / 62, 2));
+    h += wall * canyonW;
+    h = lerp(h, 6, (1 - smoothstep(26, 58, sd)) * canyonW);
+  }
+  // Obsidian Caldera: terraced cone to the 145 m Crown terrace.
+  var dc = Math.hypot(x, z + 220);
+  var cone = 145 * Math.exp(-Math.pow(dc / 235, 2)) + 30 * Math.exp(-Math.pow(dc / 430, 2));
+  var terraced = Math.round(cone / 14) * 14;
+  h = Math.max(h, lerp(cone, terraced, 0.35) * (1 - smoothstep(430, 620, dc)) + h * smoothstep(430, 620, dc));
+  if (dc < 70) h = lerp(h, 145, 1 - smoothstep(24, 70, dc));
+  // Landmark pads at locked base elevations.
+  for (var i = 0; i < LANDMARKS.length; i++) {
+    var lm = LANDMARKS[i]; if (lm.id === 'crown') continue;
+    var dd = Math.hypot(x - lm.x, z - lm.z);
+    if (dd < 110) h = lerp(h, lm.baseY, (1 - smoothstep(38, 110, dd)) * 0.92);
+  }
+  return h;
+}
+// Final height: base terrain flattened toward the road spline (design risk fix #1).
+function heightAt(x, z) {
+  var h = baseHeight(x, z);
+  if (window.SOLSPAN.roadSegments && window.SOLSPAN.roadSegments.length) {
+    var n = window.SOLSPAN.nearestRoadInfo(x, z);
+    if (n.dist < 26) {
+      var w = 1 - smoothstep(6.5, 26, n.dist);
+      h = lerp(h, n.h, w * w * 0.96);
+    }
+  }
+  return h;
+}
+function normalAt(x, z) {
+  var e = 2.5, hl = heightAt(x - e, z), hr = heightAt(x + e, z), hd = heightAt(x, z - e), hu = heightAt(x, z + e);
+  var nx = hl - hr, nz = hd - hu, ny = 2 * e, len = Math.hypot(nx, ny, nz) || 1;
+  return { x: nx / len, y: ny / len, z: nz / len };
+}
+function terrainColor(x, z, h) {
+  var P = SOLSPAN_CONFIG.palette, b = biomeAt(x, z), c;
+  if (h < -0.4) c = new THREE.Color(P.sea).lerp(new THREE.Color('#0A6E8C'), clamp01(-h / 14));
+  else if (h <= 1.2) c = new THREE.Color(P.foam);                       // foam ring band
+  else if (inShadow(x, z) && h < 16) c = new THREE.Color(P.canyonShadow);
+  else if (b.id === 'salt') {
+    var pool = Math.sin(x * 0.021) * Math.sin(z * 0.019) > 0.62;
+    c = new THREE.Color(pool ? P.saltPool : P.salt);
+  } else if (b.id === 'canyon') c = new THREE.Color(h > 55 ? P.canyonTerrace : P.canyonWall);
+  else if (b.id === 'ridge') c = new THREE.Color(h > 82 ? '#CFC4A8' : '#3E8F46');
+  else if (b.id === 'caldera') c = new THREE.Color(h > 118 ? '#565E70' : P.basalt);
+  else c = new THREE.Color(h > 30 ? '#D9BE7E' : '#CDB87F').lerp(new THREE.Color('#5E9E4E'), 0.35 + clamp01((h - 8) / 40) * 0.4);
+  var shade = 0.8 + clamp01(h / 150) * 0.16 + hashNoise(x * 3, z * 3) * 0.035;
+  return [Math.min(1, c.r * shade), Math.min(1, c.g * shade), Math.min(1, c.b * shade)];
+}
+function buildTerrainMesh(scene) {
+  var seg = 216, size = SOLSPAN_CONFIG.worldSize;
+  var geo = new THREE.PlaneGeometry(size, size, seg, seg);
+  geo.rotateX(-Math.PI / 2);
+  var pos = geo.attributes.position, colors = new Float32Array(pos.count * 3);
+  for (var i = 0; i < pos.count; i++) {
+    var x = pos.getX(i), z = pos.getZ(i), h = heightAt(x, z);
+    pos.setY(i, h);
+    var c = terrainColor(x, z, h);
+    colors[i * 3] = c[0]; colors[i * 3 + 1] = c[1]; colors[i * 3 + 2] = c[2];
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  geo.computeVertexNormals();
+  var mesh = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+  mesh.name = 'SolspanIslandTerrain2400m'; mesh.receiveShadow = true;
+  scene.add(mesh);
+  return mesh;
+}
+function buildOceanMesh(scene) {
+  var geo = new THREE.PlaneGeometry(5200, 5200, 1, 1);
+  geo.rotateX(-Math.PI / 2);
+  var mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({
+    color: SOLSPAN_CONFIG.palette.sea, shininess: 90, specular: 0x99E6FF, transparent: true, opacity: 0.94 }));
+  mesh.position.y = 0; mesh.name = 'TurquoiseSea';
+  scene.add(mesh);
+  return mesh;
+}
+// Gradient sky dome: zenith -> horizon -> warm fog band, day and dusk uniforms.
+function buildSkyDome(scene) {
+  var geo = new THREE.SphereGeometry(3400, 24, 14);
+  var mat = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: {
+      zenith: { value: new THREE.Color(SOLSPAN_CONFIG.palette.skyZenith) },
+      horizon: { value: new THREE.Color(SOLSPAN_CONFIG.palette.skyHorizon) },
+      warm: { value: new THREE.Color(SOLSPAN_CONFIG.palette.fogWarm) }
+    },
+    vertexShader: 'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+    fragmentShader: 'uniform vec3 zenith; uniform vec3 horizon; uniform vec3 warm; varying vec3 vP;' +
+      'void main(){ float h=normalize(vP).y; vec3 c=mix(warm,horizon,smoothstep(-0.02,0.16,h));' +
+      'c=mix(c,zenith,smoothstep(0.12,0.65,h)); gl_FragColor=vec4(c,1.0); }'
+  });
+  var mesh = new THREE.Mesh(geo, mat); mesh.name = 'SunlitSkyDome';
+  scene.add(mesh);
+  return mesh;
+}
+window.SOLSPAN.baseHeight = baseHeight;
+window.SOLSPAN.heightAt = heightAt;
+window.SOLSPAN.normalAt = normalAt;
+window.SOLSPAN.biomeAt = biomeAt;
+window.SOLSPAN.inShadow = inShadow;
+window.SOLSPAN.buildTerrainMesh = buildTerrainMesh;
+window.SOLSPAN.buildOceanMesh = buildOceanMesh;
+window.SOLSPAN.buildSkyDome = buildSkyDome;
+window.SOLSPAN.terrainColor = terrainColor;
