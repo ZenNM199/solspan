@@ -26,13 +26,18 @@ function torus(r, tube, color, x, y, z) {
 }
 // Wide stone ramp (3.6 m, max 22 deg) with visual steps only: collision is the smooth slope.
 function buildRamp(group, lm, dirX, dirZ, topY) {
-  var steps = 14, run = 30;
-  for (var i = 0; i < steps; i++) {
-    var t = i / (steps - 1);
-    var x = lm.x + dirX * (26 - t * 20), z = lm.z + dirZ * (26 - t * 20);
-    var y = window.SOLSPAN.heightAt(x, z);
-    var s = box(3.6, 1.1, 2.6, '#EAE4D6', x, Math.max(y, lm.baseY + (topY - lm.baseY) * t) + 0.4, z, Math.atan2(dirX, dirZ));
-    group.add(s);
+  // Wide stone ramp (3.6 m) with visual step blocks, smooth slope collision in play.
+  var run = 44, rise = Math.max(4, topY - lm.baseY);
+  var len = Math.hypot(run, rise), ang = Math.atan2(rise, run);
+  var midX = lm.x + dirX * 26, midZ = lm.z + dirZ * 26;
+  var slab = box(3.6, 1.4, len, '#EAE4D6', midX, lm.baseY + rise / 2, midZ, Math.atan2(dirX, dirZ));
+  slab.rotation.order = 'YXZ'; slab.rotation.x = ang;
+  group.add(slab);
+  for (var i = 0; i < 16; i++) {
+    var t = i / 15, d = 44 - t * 36;
+    var step = box(3.6, 0.55, 2.4, i % 2 ? '#D95B38' : '#EAE4D6',
+      lm.x + dirX * d, lm.baseY + rise * t + 0.7, lm.z + dirZ * d, Math.atan2(dirX, dirZ));
+    group.add(step);
   }
   return run;
 }
@@ -95,11 +100,12 @@ function buildSkyArch(lm) {
 }
 function buildAstrolabeSpire(lm) {
   var g = new THREE.Group(), P = SOLSPAN_CONFIG.palette, spinners = [];
-  g.add(cyl(13, 16, lm.height * 0.4, 8, '#C85A34', lm.x, lm.baseY + lm.height * 0.2, lm.z));
+  g.add(cyl(13, 16, lm.height * 0.4, 8, '#F7F1DE', lm.x, lm.baseY + lm.height * 0.2, lm.z));
+  g.add(cyl(14.5, 15.5, 3.2, 8, '#D95B38', lm.x, lm.baseY + lm.height * 0.4, lm.z));
   g.add(cyl(10, 13, lm.height * 0.42, 8, '#F7F1DE', lm.x, lm.baseY + lm.height * 0.6, lm.z));
   g.add(cyl(17, 21, 4, 8, P.ridgeCliff, lm.x, lm.baseY + 2, lm.z));
-  [16, 12, 7.5].forEach(function (r, i) {
-    var ring = torus(r, 1.15, P.brass, lm.x, lm.baseY + lm.height * 0.86, lm.z);
+  [19, 14.5, 9].forEach(function (r, i) {
+    var ring = torus(r, 1.7, P.brass, lm.x, lm.baseY + lm.height * 0.86, lm.z);
     ring.rotation.x = i * 0.7; ring.rotation.y = i * 1.1;
     g.add(ring); spinners.push(ring);
   });
@@ -131,7 +137,10 @@ function buildSaltLighthouse(lm) {
     var t = i / bands, r = 9 - t * 4.2, bh = lm.height * 0.86 / bands;
     g.add(cyl(r - 0.5, r, bh, 8, i % 2 ? '#35C8D8' : '#FFF6E0', lm.x, lm.baseY + bh * (i + 0.5), lm.z));
   }
-  g.add(cyl(8.5, 8.5, 2.2, 8, P.brass, lm.x, lm.baseY + lm.height * 0.86 + 1, lm.z)); // balcony y~48+base
+  g.add(cyl(11.5, 11.5, 2.0, 16, P.brass, lm.x, 47, lm.z)); // mirror balcony deck y=48
+  var rail = torus(11.3, 0.32, P.brass, lm.x, 49.6, lm.z); rail.rotation.x = Math.PI / 2; g.add(rail);
+  addMirrorDial(g, lm, lm.x + 10, 48, lm.z + 3); // balcony dial beside the Surveyor
+  g.add(cyl(8.5, 8.5, 2.2, 8, P.brass, lm.x, lm.baseY + lm.height * 0.86 + 1, lm.z));
   g.add(cyl(4.2, 5, 7, 8, '#FFF3B0', lm.x, lm.baseY + lm.height * 0.86 + 5.5, lm.z));
   g.add(cone(6, 8, 8, '#D95B38', lm.x, lm.baseY + lm.height + 1, lm.z));
   for (var s = 0; s < 26; s++) {  // outer spiral stair visual
@@ -190,7 +199,9 @@ function buildAllLandmarks(scene) {
       var topY = lm.baseY + lm.height * 0.86;
       dial = addMirrorDial(g, lm, lm.x + 13, lm.baseY + 2, lm.z + 13);
       orb = addBeaconOrb(g, lm, lm.baseY + lm.height + 6);
-      buildRamp(g, lm, 0.7, 0.7, topY);
+      var rd = { lighthouse: [-0.85, 0.45], astrolabe: [0.25, -1], sundial: [0.7, 0.7],
+        skyarch: [0.7, 0.7], mills: [-0.7, 0.7], monolith: [0.85, 0.4] }[lm.id] || [0.7, 0.7];
+      buildRamp(g, lm, rd[0], rd[1], topY);
     }
     landmarkObjects[lm.id] = { group: g, dial: dial, orb: orb ? orb.orb : null, halo: orb ? orb.halo : null,
       beam: null, beamCore: null, preview: null, spinners: g.userData.spinners || [], prism: g.userData.prism || null };
@@ -204,8 +215,8 @@ function lockBeaconBeam(scene, lm) {
   var obj = landmarkObjects[lm.id];
   if (obj.beam) return obj.beam;
   var from = new THREE.Vector3(lm.x, lm.baseY + lm.height + 6, lm.z);
-  obj.beamGlow = beamBetween(from, crownPoint(), 2.7, '#FFD859', 0.22); scene.add(obj.beamGlow);
-  obj.beam = beamBetween(from, crownPoint(), 1.4, '#FFB800', 0.95);
+  obj.beamGlow = beamBetween(from, crownPoint(), 3.6, '#FFD859', 0.34); scene.add(obj.beamGlow);
+  obj.beam = beamBetween(from, crownPoint(), 1.4, SOLSPAN_CONFIG.palette.beam, 0.98);
   obj.beam.name = 'GoldenSkyBeam_' + lm.id;
   obj.beamCore = beamBetween(from, crownPoint(), 0.7, SOLSPAN_CONFIG.palette.beamCore, 0.95);
   scene.add(obj.beam); scene.add(obj.beamCore);
@@ -245,7 +256,7 @@ function updateLandmarkAnimations(time, litIds) {
       obj.orb.scale.setScalar(pulse);
       obj.halo.scale.setScalar(pulse * (1 + Math.sin(time * 2.1) * 0.12));
     }
-    if (obj.beam) obj.beam.material.opacity = 0.72 + Math.sin(time * 2.4) * 0.1;
+    if (obj.beam) obj.beam.material.opacity = 0.9 + Math.sin(time * 2.4) * 0.08;
   });
 }
 window.SOLSPAN.landmarkObjects = landmarkObjects;

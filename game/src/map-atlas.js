@@ -124,7 +124,7 @@ function renderWorldAtlas(canvas, missions, state) {
     ctx.beginPath(); ctx.arc(p[0], p[1], found ? 5 : 3.4, 0, Math.PI * 2);
     ctx.fillStyle = found ? '#FFD859' : 'rgba(191,246,255,0.75)'; ctx.fill();
   });
-  drawLandmarksOnMap(ctx, size, missions, true, 16);
+  drawLandmarksOnMap(ctx, size, missions, true, 19);
   drawPlayerOnMap(ctx, size, state);
   ctx.restore();
   // Compass rose + scale bar 0-500-1000 m.

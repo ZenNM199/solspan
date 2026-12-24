@@ -50,9 +50,18 @@ function buildWorldProps(scene) {
   houses.forEach(function (p) { p.s *= 1.6; });
   group.add(instanced(new THREE.BoxGeometry(7, 5, 6), P.harborStone, houses, 2.5, 'HarborHouses'));
   group.add(instanced(new THREE.ConeGeometry(5.6, 3.6, 4), P.harborRoof, houses, 6.8, 'HarborRoofs'));
-  total += houses.length * 2;
+  var winMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.1, 0.35),
+    new THREE.MeshLambertMaterial({ color: '#1E3A5C' }), houses.length);
+  var wm = new THREE.Matrix4(), wq = new THREE.Quaternion(), we = new THREE.Euler(), wv = new THREE.Vector3(), ws = new THREE.Vector3();
+  houses.forEach(function (p, i) {
+    we.set(0, p.r, 0); wq.setFromEuler(we);
+    wv.set(p.x + Math.sin(p.r) * 3.05 * p.s, p.h + 2.9 * p.s, p.z + Math.cos(p.r) * 3.05 * p.s);
+    ws.setScalar(p.s); wm.compose(wv, wq, ws); winMesh.setMatrixAt(i, wm);
+  });
+  winMesh.name = 'HarborWindows'; group.add(winMesh);
+  total += houses.length * 3;
   // Canyon + caldera rocks.
-  var rocks = scatterPoints(220, function (x, z, h) {
+  var rocks = scatterPoints(140, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return b === 'canyon' || b === 'caldera';
   }, 24680, [-1020, 300, -520, 520]);

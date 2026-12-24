@@ -14,7 +14,7 @@ function initScene() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  if ('outputEncoding' in renderer && THREE.sRGBEncoding) renderer.outputEncoding = THREE.sRGBEncoding;
+  // No sRGB output wash: locked palette hex renders true and saturated at 768x480.
   document.getElementById('game').appendChild(renderer.domElement);
   hemiLight = new THREE.HemisphereLight(SOLSPAN_CONFIG.light.hemiSky, SOLSPAN_CONFIG.light.hemiGround, SOLSPAN_CONFIG.light.hemiIntensity);
   scene.add(hemiLight);
@@ -239,6 +239,7 @@ function lightBeacons(ids) {
 }
 function stageShowcaseShot(n) {
   window.SOLSPAN.staged = true;
+  document.getElementById('intro').style.display = 'none';
   resetForShot();
   if (n === 1) {
     // Cover: 2 beacons lit, buggy 62 km/h toward Astrolabe, Crown + beams on horizon.
@@ -252,24 +253,24 @@ function stageShowcaseShot(n) {
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [331, playerState.y + 5.4, 642], [338, playerState.y + 12, 505]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [341, playerState.y + 5.4, 642.5], [354, playerState.y + 16, 478]);
   } else if (n === 2) {
     // On foot at Salt-Mirror Lighthouse balcony, 4th beam just locked, buggy parked below.
     setTimeOfDay(0.38);
     lightBeacons(['harbor', 'arch', 'astrolabe', 'lighthouse']);
     missionState.score = 3100; missionState.targetId = 'mills';
     playerState.mode = 'foot';
-    playerState.x = -639; playerState.z = -533; playerState.y = 48;
+    playerState.x = -633.5; playerState.z = -530.5; playerState.y = 48;
     playerState.displayBattery = 78; playerState.displayRate = 6;
     playerState.yaw = Math.atan2(0 - (-632), -(-220 - (-532)));
-    playerState.buggyX = -623; playerState.buggyZ = -517; playerState.buggyYaw = 0.7;
+    playerState.buggyX = -612; playerState.buggyZ = -506; playerState.buggyYaw = 0.7;
     playerState.speed = 0; playerState.battery = 78;
     playerState.aimBeacon = 'lighthouse';
     playerState.aimAngle = window.SOLSPAN.bearingToCrown(landmarkById('lighthouse'));
     playerState.routeCardHtml = '<div class="routeTitle">MIRROR DIAL · LOCKED ON CROWN (100%)</div><div>BEACON 4/6 ALIGNED · SALT-BRINE SHORTCUT UNLOCKED</div>';
     window.SOLSPAN.showMissionBanner(missionState, 'BEACON 4/6 ALIGNED +650 · SALT-BRINE SHORTCUT UNLOCKED');
     missionState.bannerUntil = Infinity;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-666, 57, -558], [-612, 41, -503]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-638, 51.5, -521], [-606, 50, -548]);
   } else if (n === 3) {
     // Dusk Amber Canyon fork: route choice, shadow drain, waystone glint.
     setTimeOfDay(0.72);
@@ -284,7 +285,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 54 / 3.6; playerState.battery = 58;
     playerState.displaySpeedKmh = 54; playerState.displayBattery = 58; playerState.displayRate = -5;
     playerState.inShadowNow = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-560, playerState.y + 19, 322], [-652, playerState.y + 5, 70]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-605, playerState.y + 10, 291], [-622, playerState.y + 1, 98]);
   } else if (n === 4) {
     // World Atlas at 5/6 beacons, 11/18 waystones, 2/3 shortcuts.
     setTimeOfDay(0.34);

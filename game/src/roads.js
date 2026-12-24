@@ -105,7 +105,7 @@ function nearestRoadInfo(x, z, full) {
 function distanceToRoad(x, z) { return nearestRoadInfo(x, z).dist; }
 function nearestRoadPoint(x, z) { var n = nearestRoadInfo(x, z); return { x: n.x, z: n.z, h: n.h, dist: n.dist }; }
 function roadRibbonGeometry(samples, width, lift) {
-  var pos = [], idx = [], col = [], cRoad = new THREE.Color('#96631F'), cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge);
+  var pos = [], idx = [], col = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road), cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge);
   for (var i = 0; i < samples.length; i++) {
     var s = samples[i], nx = samples[Math.min(samples.length - 1, i + 1)], pv = samples[Math.max(0, i - 1)];
     var dx = nx.x - pv.x, dz = nx.z - pv.z, len = Math.hypot(dx, dz) || 1;
@@ -128,7 +128,7 @@ function roadRibbonGeometry(samples, width, lift) {
 }
 function buildRoadNetwork(scene) {
   var group = new THREE.Group(); group.name = 'SunRingRoads';
-  var mat = new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  var mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); // flat ochre #E5B869 exactly, no light wash
   ROAD_ROUTES.forEach(function (route) {
     var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.34), mat);
     mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh);
