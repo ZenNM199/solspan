@@ -98,16 +98,16 @@ function createVolumetricSunbeam(a, b, flareScale) {
     flare.position.copy(f[0]); flare.userData.baseOpacity = 0.65;
     flare.name = 'BeamFlare'; group.add(flare);
   });
-  var motes = new THREE.InstancedMesh(new THREE.SphereGeometry(4.6, 8, 6),
-    new THREE.MeshBasicMaterial({ color: '#FFE98A', transparent: true, opacity: 0.95,
+  var motes = new THREE.InstancedMesh(new THREE.SphereGeometry(6.4, 8, 6),
+    new THREE.MeshBasicMaterial({ color: '#FFB020', transparent: true, opacity: 0.95,
       blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 48);
   var mm = new THREE.Matrix4(), mr = skySeeded(777);
   for (var mi = 0; mi < 48; mi++) {
     var mt = (mi + 0.5) / 48, mp = a.clone().lerp(b, mt);
-    mp.x += (mr() - 0.5) * 7; mp.y += (mr() - 0.5) * 7; mp.z += (mr() - 0.5) * 7;
-    var ms = 0.8 + mr() * 1.1; mm.makeScale(ms, ms, ms); mm.setPosition(mp);
+    mp.x += (mr() - 0.5) * 4; mp.y += (mr() - 0.5) * 4; mp.z += (mr() - 0.5) * 4;
+    var ms = 1 + mr() * 1.3; mm.makeScale(ms, ms, ms); mm.setPosition(mp);
     motes.setMatrixAt(mi, mm); }
-  motes.name = 'BeamGoldMotes'; group.add(motes);
+  motes.name = 'BeamMotes'; group.add(motes);
   skyVfxState.beams.push(group);
   return group;
 }
