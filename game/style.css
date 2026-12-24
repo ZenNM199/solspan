@@ -95,9 +95,9 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #1B75C4;
 .victoryCard .medal { font-size: 24px; font-weight: 900; color: #2AF5D2; }
 .victoryCard .small { font-size: 13px; color: #DCE8F5; }
 @media (max-width: 900px) {
-  #banner { width: 92vw; top: 186px; }
+  #banner { width: 92vw; top: 198px; }
   #bannerMain { font-size: 13px; white-space: normal; text-align: center; }
-  #compass { top: 142px; width: 300px; transform: translateX(-50%) scale(0.85); transform-origin: top center; z-index: 6; }
+  #compass { top: 162px; width: 300px; transform: translateX(-50%) scale(0.85); transform-origin: top center; z-index: 6; }
   #bannerSub { font-size: 9.5px; white-space: normal; text-align: center; }
   #controlsStrip { width: 96vw; font-size: 9px; white-space: normal; height: auto; text-align: center; }
   #taskPanel { transform: scale(0.68); transform-origin: top left; }

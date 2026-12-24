@@ -215,7 +215,7 @@ function lockBeaconBeam(scene, lm) {
   var obj = landmarkObjects[lm.id];
   if (obj.beam) return obj.beam;
   var from = new THREE.Vector3(lm.x, lm.baseY + lm.height + 6, lm.z);
-  obj.beamGlow = beamBetween(from, crownPoint(), 3.6, '#FFD859', 0.34); scene.add(obj.beamGlow);
+  obj.beamGlow = beamBetween(from, crownPoint(), 3.6, '#FFD859', 0.52); scene.add(obj.beamGlow);
   obj.beam = beamBetween(from, crownPoint(), 1.4, SOLSPAN_CONFIG.palette.beam, 0.98);
   obj.beam.name = 'GoldenSkyBeam_' + lm.id;
   obj.beamCore = beamBetween(from, crownPoint(), 0.7, SOLSPAN_CONFIG.palette.beamCore, 0.95);

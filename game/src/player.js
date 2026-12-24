@@ -11,13 +11,13 @@ function createPlayerRig() {
   var robe = part(new THREE.CylinderGeometry(0.34, 0.52, 1.15, 10), P.robe, 0, 0.95, 0); rig.add(robe);
   var chest = part(new THREE.BoxGeometry(0.72, 0.5, 0.42), P.robeWhite, 0, 1.42, 0); rig.add(chest);
   var head = part(new THREE.SphereGeometry(0.31, 16, 12), '#F2C49B', 0, 1.86, 0); rig.add(head);
-  var hatBrim = part(new THREE.CylinderGeometry(0.62, 0.66, 0.09, 18), P.sunHat, 0, 2.04, 0); rig.add(hatBrim);
+  var hatBrim = part(new THREE.CylinderGeometry(0.74, 0.78, 0.1, 18), P.sunHat, 0, 2.04, 0); rig.add(hatBrim);
   var hatTop = part(new THREE.CylinderGeometry(0.34, 0.4, 0.3, 14), P.sunHat, 0, 2.2, 0); rig.add(hatTop);
   var pack = part(new THREE.BoxGeometry(0.55, 0.75, 0.3), '#B87333', 0, 1.35, 0.36); rig.add(pack);
   var antenna = part(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), '#3E4454', 0.24, 2.15, 0.36); rig.add(antenna);
   var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ color: '#38E8FF' }));
   lamp.position.set(0.24, 2.74, 0.36); rig.add(lamp);
-  var scarf = part(new THREE.BoxGeometry(0.16, 0.08, 1.05), '#FFD859', 0, 1.66, 0.62); rig.add(scarf);
+  var scarf = part(new THREE.BoxGeometry(0.3, 0.09, 1.35), '#FFD859', 0, 1.68, 0.78); rig.add(scarf);
   var legs = [], arms = [];
   [-0.2, 0.2].forEach(function (off) {
     var leg = part(new THREE.CylinderGeometry(0.13, 0.16, 0.85, 7), '#24365E', off, 0.42, 0);
@@ -39,7 +39,7 @@ function createSolarBuggy() {
   body.add(part(new THREE.BoxGeometry(2.2, 0.55, 3.8), P.buggy, 0, 0.72, 0));
   body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25)); // nose
   [-1.02, 1.02].forEach(function (off) {
-    body.add(part(new THREE.BoxGeometry(0.18, 0.85, 2.2), P.buggyCream, off, 1.15, 0.35));
+    body.add(part(new THREE.BoxGeometry(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35));
     var rail = part(new THREE.CylinderGeometry(0.07, 0.07, 2.3, 6), '#3E4454', off, 1.85, 0.3);
     rail.rotation.x = Math.PI / 2; body.add(rail);
   });
@@ -48,11 +48,14 @@ function createSolarBuggy() {
   var wheel2 = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.06, 8, 20),
     new THREE.MeshLambertMaterial({ color: '#3E4454' }));
   wheel2.position.set(0, 1.42, -0.28); wheel2.rotation.x = -0.5; body.add(wheel2);
-  // Solar sail behind the seat, never over the driver's head.
-  var sail = part(new THREE.BoxGeometry(2.5, 0.08, 1.5), '#1B4E8C', 0, 2.05, 1.72);
-  sail.rotation.x = -0.42; body.add(sail);
-  var sailTrim = part(new THREE.BoxGeometry(2.56, 0.1, 0.18), P.brass, 0, 2.36, 1.42);
-  sailTrim.rotation.x = -0.42; body.add(sailTrim);
+  // Solar sail low behind the seat, never over or covering the driver (Hermes risk 3).
+  var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail);
+  [-0.82, 0.82].forEach(function (off) {
+    sail.add(part(new THREE.BoxGeometry(1.05, 0.08, 1.05), '#1B4E8C', off, 0, 0));
+    sail.add(part(new THREE.BoxGeometry(0.07, 0.1, 1.02), '#7CD4EC', off, 0.02, 0));
+  });
+  var sailTrim = part(new THREE.BoxGeometry(2.42, 0.1, 0.16), P.brass, 0, 1.88, 1.52);
+  sailTrim.rotation.x = -0.3; body.add(sailTrim);
   // Battery LED strip on the rear bumper, readable in 3D.
   var leds = [];
   for (var i = 0; i < 8; i++) {
@@ -209,7 +212,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
   });
   var lit = Math.round(state.battery / state.batteryCap * 8);
   u.leds.forEach(function (led, i) { led.material.color.set(i < lit ? '#2AF5D2' : '#274B4A'); });
-  u.sail.rotation.x = -0.42 - (state.charging ? 0.16 : 0);
+  u.sail.rotation.x = -0.3 - (state.charging ? 0.12 : 0);
   u.flag.rotation.y = Math.sin(time * 6) * 0.4;
   if (state.mode === 'buggy') {
     rig.position.set(0, 1.02, 0.55);

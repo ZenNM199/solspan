@@ -20,14 +20,17 @@ function scatterPoints(count, accept, seed, bounds) {
   }
   return out;
 }
-function instanced(geo, color, points, yOff, name) {
-  var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: color, flatShading: true }), points.length);
+function instanced(geo, color, points, yOff, name, colors) {
+  var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: colors ? '#FFFFFF' : color, flatShading: true }), points.length);
   var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
   points.forEach(function (p, i) {
     e.set(0, p.r, 0); q.setFromEuler(e);
-    v.set(p.x, p.h + yOff * p.s, p.z); sc.setScalar(p.s);
+    v.set(p.x, p.h + yOff * p.s, p.z);
+    sc.set(p.s * (0.82 + (p.r % 0.5)), p.s * (0.9 + (p.r % 0.7) * 0.5), p.s * (0.82 + ((p.r * 7) % 0.5)));
     m.compose(v, q, sc); mesh.setMatrixAt(i, m);
+    if (colors) mesh.setColorAt(i, new THREE.Color(colors[i % colors.length]));
   });
+  if (colors && mesh.instanceColor) mesh.instanceColor.needsUpdate = true;
   mesh.name = name; mesh.castShadow = true;
   return mesh;
 }
@@ -35,21 +38,24 @@ function buildWorldProps(scene) {
   var group = new THREE.Group(); group.name = 'WorldProps';
   var P = SOLSPAN_CONFIG.palette, total = 0;
   // Pine ridge + harbor cypress: trunk and canopy as two instanced meshes.
-  var trees = scatterPoints(430, function (x, z, h) {
+  var trees = scatterPoints(400, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return (b === 'ridge' && h > 26) || (b === 'harbor' && h > 6 && h < 34);
   }, 12345, [-420, 1000, -820, 980]);
   trees.forEach(function (p) { p.s *= 1.55; });
   group.add(instanced(new THREE.CylinderGeometry(0.32, 0.5, 3.4, 6), '#6B4423', trees, 1.7, 'PineTrunks'));
-  group.add(instanced(new THREE.ConeGeometry(2.7, 8.5, 8), P.ridgePine, trees, 7.4, 'PineCanopies'));
+  group.add(instanced(new THREE.ConeGeometry(2.7, 8.5, 8), P.ridgePine, trees, 7.4, 'PineCanopies',
+    ['#1E5941', '#2E7A4A', '#3B7A4A', '#256B4A', '#1E5941', '#4A8A4A']));
   total += trees.length * 2;
   // Harbor houses: cream walls + terracotta pyramid roofs near the village and coast road.
-  var houses = scatterPoints(110, function (x, z, h) {
+  var houses = scatterPoints(100, function (x, z, h) {
     return window.SOLSPAN.biomeAt(x, z).id === 'harbor' && z > 480 && h > 4 && h < 30;
   }, 6789, [-420, 480, 480, 980]);
   houses.forEach(function (p) { p.s *= 1.6; });
-  group.add(instanced(new THREE.BoxGeometry(7, 5, 6), P.harborStone, houses, 2.5, 'HarborHouses'));
-  group.add(instanced(new THREE.ConeGeometry(5.6, 3.6, 4), P.harborRoof, houses, 6.8, 'HarborRoofs'));
+  group.add(instanced(new THREE.BoxGeometry(7, 5, 6), P.harborStone, houses, 2.5, 'HarborHouses',
+    ['#F2E2C4', '#FFF4E0', '#EAD9B8', '#F7E8CC', '#E8D2AE']));
+  group.add(instanced(new THREE.ConeGeometry(5.6, 3.6, 4), P.harborRoof, houses, 6.8, 'HarborRoofs',
+    ['#D95B38', '#C84A2E', '#E86A42', '#D95B38', '#B8432A']));
   var winMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.1, 0.35),
     new THREE.MeshLambertMaterial({ color: '#1E3A5C' }), houses.length);
   var wm = new THREE.Matrix4(), wq = new THREE.Quaternion(), we = new THREE.Euler(), wv = new THREE.Vector3(), ws = new THREE.Vector3();
@@ -59,7 +65,16 @@ function buildWorldProps(scene) {
     ws.setScalar(p.s); wm.compose(wv, wq, ws); winMesh.setMatrixAt(i, wm);
   });
   winMesh.name = 'HarborWindows'; group.add(winMesh);
-  total += houses.length * 3;
+  var doorMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 3.1, 0.35),
+    new THREE.MeshLambertMaterial({ color: '#6B4423' }), houses.length);
+  houses.forEach(function (p, i) {
+    we.set(0, p.r, 0); wq.setFromEuler(we);
+    wv.set(p.x + Math.sin(p.r) * 3.05 * p.s - Math.cos(p.r) * 1.9 * p.s,
+      p.h + 1.55 * p.s, p.z + Math.cos(p.r) * 3.05 * p.s + Math.sin(p.r) * 1.9 * p.s);
+    ws.setScalar(p.s); wm.compose(wv, wq, ws); doorMesh.setMatrixAt(i, wm);
+  });
+  doorMesh.name = 'HarborDoors'; group.add(doorMesh);
+  total += houses.length * 4;
   // Canyon + caldera rocks.
   var rocks = scatterPoints(140, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
