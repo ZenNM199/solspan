@@ -260,7 +260,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [353, playerState.y + 4.4, 611], [382, playerState.y + 9.6, 440]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [360, playerState.y + 4.2, 614], [372, playerState.y + 9.9, 436]);
   } else if (n === 2) {
     // On foot, lighthouse balcony, 4th beam locked, buggy parked below.
     setTimeOfDay(0.38);
