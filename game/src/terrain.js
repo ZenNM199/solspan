@@ -37,8 +37,11 @@ function biomeAt(x, z) {
   return BIOMES[0];
 }
 function baseHeight(x, z) {
-  var r = Math.hypot(x, z * 0.96);
-  var coast = 1 - smoothstep(880, 1080, r);            // island mask, organic coast
+  var r = Math.hypot(x, z);
+  var th = Math.atan2(z, x);
+  // Coast radius per rejudge: 3 deep bays + 2 firm headlands, never a plain circle.
+  var coastR = 960 + 115 * Math.sin(3 * th - 0.4) + 75 * Math.cos(5 * th + 0.8) + 45 * Math.sin(2 * th + 1.2);
+  var coast = 1 - smoothstep(coastR - 90, coastR + 90, r);
   var lagoon = Math.exp(-(Math.pow(x + 760, 2) + Math.pow(z + 760, 2)) / (2 * 190 * 190));
   var bay = Math.exp(-(Math.pow(x - 60, 2) + Math.pow(z - 1010, 2)) / (2 * 240 * 240));
   coast = clamp01(coast - lagoon * 0.55 - bay * 0.4);
@@ -56,6 +59,9 @@ function baseHeight(x, z) {
   h = lerp(h, 15 + hashNoise(x, z) * 6 + Math.max(0, 700 - z) * 0.012, harborW * 0.75);
   var spawnD = Math.hypot(x - 0, z - 910);
   h = lerp(h, 12, (1 - smoothstep(40, 190, spawnD)) * 0.9);
+  // Suncoast bay: turquoise inlet west of the cover road, foam ring at its shore.
+  var bayD = Math.pow((x - 215) / 175, 2) + Math.pow((z - 495) / 135, 2);
+  if (bayD < 1.6) h = lerp(h, -6, (1 - smoothstep(0.5, 1.5, bayD)) * 0.96);
   // Amber Canyon: 65 m terracotta walls either side of a 6 m shadow floor.
   var sd = distToShadowLine(x, z);
   if (canyonW > 0.05 && z > -120 && z < 500) {
@@ -83,7 +89,7 @@ function heightAt(x, z) {
   if (window.SOLSPAN.roadSegments && window.SOLSPAN.roadSegments.length) {
     var n = window.SOLSPAN.nearestRoadInfo(x, z);
     if (n.dist < 26) {
-      var w = 1 - smoothstep(6.5, 26, n.dist);
+      var w = 1 - smoothstep(10, 22, n.dist);
       h = lerp(h, n.h, w * w * 0.96);
     }
   }
@@ -102,8 +108,13 @@ function terrainColor(x, z, h) {
   else if (h <= 1.2) c = new THREE.Color(P.foam);                       // foam ring band
   else if (inShadow(x, z) && h < 16) c = new THREE.Color(P.canyonShadow);
   else if (b.id === 'salt') {
-    var pool = Math.sin(x * 0.021) * Math.sin(z * 0.019) > 0.62;
-    c = new THREE.Color(pool ? P.saltPool : P.salt);
+    // 3 organic ellipse salt lakes (140x65, 110x50, 90x42 m), warm salt at edges.
+    var lakes = [[-760, -650, 70, 32.5], [-430, -760, 55, 25], [-320, -430, 45, 21]];
+    var pool = lakes.some(function (L) {
+      return Math.pow((x - L[0]) / L[2], 2) + Math.pow((z - L[1]) / L[3], 2) < 1;
+    });
+    c = new THREE.Color(pool ? P.saltPool : P.salt)
+      .lerp(new THREE.Color('#E8E3D5'), pool ? 0 : clamp01((h - 6) / 8) * 0.55);
   } else if (b.id === 'canyon') c = new THREE.Color(h > 55 ? P.canyonTerrace : P.canyonWall);
   else if (b.id === 'ridge') c = new THREE.Color(h > 82 ? '#B8A888' : '#2F7A38');
   else if (b.id === 'caldera') c = new THREE.Color(Math.floor(h / 16) % 2 === 0 ? '#3E4454' : '#252B38').lerp(new THREE.Color(P.brass), h > 122 ? 0.3 : 0.06);

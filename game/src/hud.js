@@ -49,7 +49,7 @@ function updateHud(missions, state, camYaw) {
   hudEls.compass.textContent = compassText(yawDeg, target, dist, nearestWaystone, missions.upgrades.radar);
   var bannerActive = missions.banner && performance.now() < missions.bannerUntil;
   hudEls.bannerMain.textContent = bannerActive ? missions.banner : SOLSPAN_CONFIG.bannerMain;
-  hudEls.bannerSub.textContent = bannerActive ? 'SOLSPAN · ' + missions.lit.length + '/6 BEACONS LIT' : SOLSPAN_CONFIG.bannerSubShort;
+  hudEls.bannerSub.textContent = bannerActive ? (missions.bannerSub || 'SOLSPAN · ' + missions.lit.length + '/6 BEACONS LIT') : SOLSPAN_CONFIG.bannerSubShort;
   hudEls.banner.classList.toggle('action', !!bannerActive);
   hudEls.modeBadge.textContent = state.mode === 'buggy' ? 'BUGGY' : 'ON FOOT';
   hudEls.taskList.innerHTML = taskListHtml(missions, state);
@@ -69,7 +69,7 @@ function updateHud(missions, state, camYaw) {
   if (state.mode === 'buggy') hudEls.mountLine.textContent = '[E] DISMOUNT';
   else {
     var bd = Math.round(Math.hypot(state.x - state.buggyX, state.z - state.buggyZ));
-    hudEls.mountLine.textContent = bd <= 6 ? '[E] DRIVE' : 'BUGGY PARKED ' + bd + 'm';
+    hudEls.mountLine.textContent = bd <= 6 ? '[E] DRIVE' : 'BUGGY ' + bd + 'm';
   }
   if (state.battery <= 0 && state.mode === 'buggy') {
     hudEls.mountLine.textContent = 'LOW SOLAR — SEEK SUNLIGHT OR CAIRN';
@@ -125,20 +125,20 @@ function showVictorySummary(missions) {
 }
 function updateAtlasPanel(missions, state) {
   if (!hudEls.atlasProgress) initHud();
-  var tier = missions.upgrades.radar ? 'TIER 3 BUGGY: +25% BATTERY, +12% SPEED, RADAR'
-    : missions.upgrades.speed ? 'TIER 2 BUGGY: +25% BATTERY, +12% SPEED'
-    : missions.upgrades.battery ? 'TIER 1 BUGGY: +25% BATTERY' : 'SOL-4 STANDARD BUGGY';
+  var tier = missions.upgrades.radar ? 'TIER 3 BUGGY'
+    : missions.upgrades.speed ? 'TIER 2 BUGGY'
+    : missions.upgrades.battery ? 'TIER 1 BUGGY' : 'SOL-4 STANDARD BUGGY';
   hudEls.atlasProgress.innerHTML =
     '<div class="atlasCardTitle">EXPEDITION PROGRESS</div>' +
-    '<div>' + missions.lit.length + ' / 6 BEACONS LIT</div>' +
-    '<div>' + missions.waystonesFound.length + ' / 18 WAYSTONES (' + tier + ')</div>' +
+    '<div style="font-size:22px;font-weight:900;color:#FFD859">' + missions.lit.length + ' / 6 BEACONS LIT</div>' +
+    '<div style="font-size:16px;font-weight:800">' + missions.waystonesFound.length + ' / 18 WAYSTONES · ' + tier + '</div>' +
     '<div>' + missions.shortcutsCleared.length + ' / 3 SHORTCUTS CLEARED</div>' +
-    '<div>SCORE ' + missions.score.toLocaleString('en-US') + ' PTS</div>';
+    '<div style="font-size:18px;font-weight:800">SCORE ' + missions.score.toLocaleString('en-US') + ' PTS</div>';
   var r = SHORTCUT_ROUTES[0];
   hudEls.atlasRoute.innerHTML =
     '<div class="atlasCardTitle">ROUTE PLANNER · NEXT BEACON</div>' +
-    '<div class="sunRoute">SUN ROAD ' + r.sunLength + 'm · +' + r.sunSolar + '% SOLAR</div>' +
-    '<div class="shadowRoute">SHADOW CUT ' + r.length + 'm · ' + r.solar + '% SOLAR</div>' +
+    '<div class="sunRoute" style="font-size:15px;font-weight:800">SUN ROAD ' + r.sunLength + 'm · +' + r.sunSolar + '% SOLAR</div>' +
+    '<div class="shadowRoute" style="font-size:15px;font-weight:800">SHADOW CUT ' + r.length + 'm · ' + r.solar + '% SOLAR</div>' +
     '<button id="atlasReturn" type="button">[M] RETURN TO VALLEY</button>';
   var btn = document.getElementById('atlasReturn');
   if (btn) btn.onclick = function () { if (window.SOLSPAN.toggleAtlas) window.SOLSPAN.toggleAtlas(false); };

@@ -130,25 +130,32 @@ function buildRoadNetwork(scene) {
   var group = new THREE.Group(); group.name = 'SunRingRoads';
   var mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); // flat ochre #E5B869 exactly, no light wash
   ROAD_ROUTES.forEach(function (route) {
-    var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.34), mat);
+    var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24), mat); // branch offset +0.24, no Z-fight
     mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh);
   });
-  // Distance posts every 140 m along the Sun Ring.
+  // Gold-tipped stone posts 2.2 m tall every 65 m, both sides of the Sun Ring.
   var ring = roadSamples.sunring, posts = [];
-  for (var d = 140; d < ring[ring.length - 1].dist; d += 140) {
+  for (var d = 65; d < ring[ring.length - 1].dist; d += 65) {
     var s = ring.find(function (q) { return q.dist >= d; }); if (s) posts.push(s);
   }
-  var postGeo = new THREE.CylinderGeometry(0.22, 0.3, 3.2, 6);
-  var postMat = new THREE.MeshLambertMaterial({ color: '#FAF0D7' });
-  var inst = new THREE.InstancedMesh(postGeo, postMat, posts.length * 2);
+  var postGeo = window.SOLSPAN.mergeColoredGeometries([
+    { geo: new THREE.CylinderGeometry(0.24, 0.34, 2.2, 6), color: '#EAE4D6', y: 1.1 },
+    { geo: new THREE.ConeGeometry(0.34, 0.55, 6), color: '#F5B82E', y: 2.45 }
+  ]);
+  var inst = new THREE.InstancedMesh(postGeo,
+    new THREE.MeshLambertMaterial({ vertexColors: true, flatShading: true }), posts.length * 2);
   var m = new THREE.Matrix4();
   posts.forEach(function (s, i) {
+    var nx = ring[Math.min(ring.length - 1, ring.indexOf(s) + 1)];
+    var dx = nx.x - s.x, dz = nx.z - s.z, len = Math.hypot(dx, dz) || 1;
     [-7, 7].forEach(function (off, k) {
-      m.makeTranslation(s.x + off, window.SOLSPAN.heightAt(s.x + off, s.z) + 1.6, s.z);
+      var px = s.x + (-dz / len) * off, pz = s.z + (dx / len) * off;
+      m.makeTranslation(px, window.SOLSPAN.heightAt(px, pz), pz);
       inst.setMatrixAt(i * 2 + k, m);
     });
   });
-  inst.name = 'DistancePosts140m'; group.add(inst);
+  inst.name = 'GoldTippedPosts65m'; group.add(inst);
+  window.SOLSPAN.postInstances = posts.length * 2;
   scene.add(group);
   return group;
 }
@@ -156,7 +163,26 @@ function buildForkSignposts(scene) {
   var group = new THREE.Group(); group.name = 'ForkSignposts';
   var wood = new THREE.MeshLambertMaterial({ color: '#7A4A26' });
   var board = new THREE.MeshLambertMaterial({ color: '#F2E2C4' });
-  [[-572, 268], [558, 262], [-458, -438], [14, 832]].forEach(function (p) {
+  // Amber Canyon fork: 4.5 m wooden signpost, two contrast arrow boards with text.
+  (function () {
+    var fx = -655, fz = 232, fy = window.SOLSPAN.heightAt(fx, fz);
+    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 4.5, 7), wood);
+    post.position.set(fx, fy + 2.25, fz); post.castShadow = true; group.add(post);
+    [['← SHADOW CUT 460m', '#38E8FF', 4.05, -1], ['SUN RIM 940m →', '#FFD859', 3.05, 1]].forEach(function (b) {
+      var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96;
+      var cx = cv.getContext('2d');
+      cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96);
+      cx.font = '900 52px system-ui, sans-serif'; cx.fillStyle = b[1];
+      cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256, 50);
+      var tex = new THREE.CanvasTexture(cv);
+      var boardMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.05, 0.18),
+        [wood, wood, wood, wood, new THREE.MeshBasicMaterial({ map: tex }), wood]);
+      boardMesh.position.set(fx + b[3] * 1.9, fy + b[2], fz);
+      boardMesh.rotation.y = 0.18; boardMesh.castShadow = true;
+      boardMesh.name = 'ForkArrowBoard'; group.add(boardMesh);
+    });
+  })();
+  [[558, 262], [-458, -438], [14, 832]].forEach(function (p) {
     var y = window.SOLSPAN.heightAt(p[0], p[1]);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 4.6, 6), wood);
     post.position.set(p[0], y + 2.3, p[1]); group.add(post);

@@ -21,12 +21,15 @@ function scatterPoints(count, accept, seed, bounds) {
   return out;
 }
 function instanced(geo, color, points, yOff, name, colors) {
-  var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: colors ? '#FFFFFF' : color, flatShading: true }), points.length);
+  var vc = !!geo.attributes.color;
+  var mesh = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial(
+    { color: colors || vc ? '#FFFFFF' : color, vertexColors: vc, flatShading: true }), points.length);
   var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
   points.forEach(function (p, i) {
-    e.set(0, p.r, 0); q.setFromEuler(e);
-    v.set(p.x, p.h + yOff * p.s, p.z);
-    sc.set(p.s * (0.82 + (p.r % 0.5)), p.s * (0.9 + (p.r % 0.7) * 0.5), p.s * (0.82 + ((p.r * 7) % 0.5)));
+    e.set(p.tilt ? ((p.r * 7) % 1 - 0.5) * 0.122 : 0, p.r, p.tilt ? ((p.r * 13) % 1 - 0.5) * 0.122 : 0);
+    q.setFromEuler(e);
+    v.set(p.x, p.y != null ? p.y : p.h + yOff * p.s, p.z);
+    sc.set(p.s, p.s, p.s);
     m.compose(v, q, sc); mesh.setMatrixAt(i, m);
     if (colors) mesh.setColorAt(i, new THREE.Color(colors[i % colors.length]));
   });
@@ -34,59 +37,90 @@ function instanced(geo, color, points, yOff, name, colors) {
   mesh.name = name; mesh.castShadow = true;
   return mesh;
 }
+function pineGeometry(canopy) {
+  return window.SOLSPAN.mergeColoredGeometries([
+    { geo: new THREE.CylinderGeometry(0.32, 0.45, 2.6, 7), color: '#6B4423', y: 1.3 },
+    { geo: new THREE.ConeGeometry(3.2, 6.5, 9), color: canopy, y: 5.6 },
+    { geo: new THREE.ConeGeometry(2.4, 5.5, 9), color: canopy, y: 8.6 },
+    { geo: new THREE.ConeGeometry(1.5, 4.5, 8), color: canopy, y: 11.2 }
+  ]);
+}
+function cypressGeometry() {
+  return window.SOLSPAN.mergeColoredGeometries([
+    { geo: new THREE.CylinderGeometry(0.26, 0.4, 2.2, 7), color: '#6B4423', y: 1.1 },
+    { geo: new THREE.ConeGeometry(1.2, 11, 8), color: '#3B7A4A', y: 7.2 }
+  ]);
+}
+function houseGeometry() {
+  return window.SOLSPAN.mergeColoredGeometries([
+    { geo: new THREE.BoxGeometry(8.1, 0.9, 7.1), color: '#7E7468', y: 0.45 },
+    { geo: new THREE.BoxGeometry(7, 5, 6), color: '#F2E4C8', y: 3.4 },
+    { geo: new THREE.ConeGeometry(5.72, 3.6, 4), color: '#D95B38', y: 7.7, ry: Math.PI / 4, sx: 1.0, sz: 0.877 },
+    { geo: new THREE.BoxGeometry(1.5, 1.9, 0.2), color: '#7B4B2A', x: -1.8, y: 3.9, z: 3.02 },
+    { geo: new THREE.BoxGeometry(1.2, 1.6, 0.24), color: '#223044', x: -1.8, y: 3.9, z: 3.06 },
+    { geo: new THREE.BoxGeometry(0.2, 1.9, 1.5), color: '#7B4B2A', x: 3.52, y: 3.9, z: -0.8 },
+    { geo: new THREE.BoxGeometry(0.24, 1.6, 1.2), color: '#223044', x: 3.56, y: 3.9, z: -0.8 },
+    { geo: new THREE.BoxGeometry(1.4, 2.8, 0.22), color: '#3A2A1E', x: 1.6, y: 2.3, z: 3.04 },
+    { geo: new THREE.CylinderGeometry(0.7, 0.7, 0.22, 12), color: '#3A2A1E', x: 1.6, y: 3.7, z: 3.04, rx: Math.PI / 2 },
+    { geo: new THREE.BoxGeometry(0.7, 1.6, 0.7), color: '#A85A38', x: 2.2, y: 8.6, z: -1.2 }
+  ]);
+}
 function buildWorldProps(scene) {
   var group = new THREE.Group(); group.name = 'WorldProps';
-  var P = SOLSPAN_CONFIG.palette, total = 0;
-  // Pine ridge + harbor cypress: trunk and canopy as two instanced meshes.
-  var trees = scatterPoints(400, function (x, z, h) {
+  var total = 0;
+  // 3-tier pines (3 canopy greens) on the ridge, slim cypress at Suncoast Harbor.
+  var trees = scatterPoints(340, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return (b === 'ridge' && h > 26) || (b === 'harbor' && h > 6 && h < 34);
   }, 12345, [-420, 1000, -820, 980]);
-  trees.forEach(function (p) { p.s *= 1.55; });
-  group.add(instanced(new THREE.CylinderGeometry(0.32, 0.5, 3.4, 6), '#6B4423', trees, 1.7, 'PineTrunks'));
-  group.add(instanced(new THREE.ConeGeometry(2.7, 8.5, 8), P.ridgePine, trees, 7.4, 'PineCanopies',
-    ['#1E5941', '#2E7A4A', '#3B7A4A', '#256B4A', '#1E5941', '#4A8A4A']));
-  total += trees.length * 2;
-  // Harbor houses: cream walls + terracotta pyramid roofs near the village and coast road.
-  var houses = scatterPoints(100, function (x, z, h) {
-    return window.SOLSPAN.biomeAt(x, z).id === 'harbor' && z > 480 && h > 4 && h < 30;
-  }, 6789, [-420, 480, 480, 980]);
-  houses.forEach(function (p) { p.s *= 1.6; });
-  group.add(instanced(new THREE.BoxGeometry(7, 5, 6), P.harborStone, houses, 2.5, 'HarborHouses',
-    ['#F2E2C4', '#FFF4E0', '#EAD9B8', '#F7E8CC', '#E8D2AE']));
-  group.add(instanced(new THREE.ConeGeometry(5.6, 3.6, 4), P.harborRoof, houses, 6.8, 'HarborRoofs',
-    ['#D95B38', '#C84A2E', '#E86A42', '#D95B38', '#B8432A']));
-  var winMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1.7, 2.1, 0.35),
-    new THREE.MeshLambertMaterial({ color: '#1E3A5C' }), houses.length);
-  var wm = new THREE.Matrix4(), wq = new THREE.Quaternion(), we = new THREE.Euler(), wv = new THREE.Vector3(), ws = new THREE.Vector3();
-  houses.forEach(function (p, i) {
-    we.set(0, p.r, 0); wq.setFromEuler(we);
-    wv.set(p.x + Math.sin(p.r) * 3.05 * p.s, p.h + 2.9 * p.s, p.z + Math.cos(p.r) * 3.05 * p.s);
-    ws.setScalar(p.s); wm.compose(wv, wq, ws); winMesh.setMatrixAt(i, wm);
+  trees = trees.filter(function (p) { return Math.hypot(p.x - 490, p.z - 610) > 85; });
+  trees.forEach(function (p) { p.s = Math.min(1.42, Math.max(0.78, p.s * 1.55)); p.tilt = true; });
+  var pines = trees.filter(function (p) { return window.SOLSPAN.biomeAt(p.x, p.z).id === 'ridge'; });
+  var cypress = trees.filter(function (p) { return window.SOLSPAN.biomeAt(p.x, p.z).id !== 'ridge'; });
+  ['#1D5B42', '#2B744E', '#3B8B59'].forEach(function (c, i) {
+    var subset = pines.filter(function (_, j) { return j % 3 === i; });
+    if (subset.length) group.add(instanced(pineGeometry(c), c, subset, 0, 'PineTrees3Tier_' + i));
   });
-  winMesh.name = 'HarborWindows'; group.add(winMesh);
-  var doorMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1.5, 3.1, 0.35),
-    new THREE.MeshLambertMaterial({ color: '#6B4423' }), houses.length);
-  houses.forEach(function (p, i) {
-    we.set(0, p.r, 0); wq.setFromEuler(we);
-    wv.set(p.x + Math.sin(p.r) * 3.05 * p.s - Math.cos(p.r) * 1.9 * p.s,
-      p.h + 1.55 * p.s, p.z + Math.cos(p.r) * 3.05 * p.s + Math.sin(p.r) * 1.9 * p.s);
-    ws.setScalar(p.s); wm.compose(wv, wq, ws); doorMesh.setMatrixAt(i, wm);
-  });
-  doorMesh.name = 'HarborDoors'; group.add(doorMesh);
-  total += houses.length * 4;
-  // Canyon + caldera rocks.
-  var rocks = scatterPoints(140, function (x, z, h) {
+  if (cypress.length) group.add(instanced(cypressGeometry(), '#3B7A4A', cypress, 0, 'HarborCypress'));
+  total += trees.length;
+  // Mediterranean harbor houses near the village, bay shore and coast road.
+  var houses = scatterPoints(84, function (x, z, h) {
+    return window.SOLSPAN.biomeAt(x, z).id === 'harbor' && z > 430 && h > 4 && h < 30;
+  }, 6789, [-420, 560, 430, 980]);
+  houses.forEach(function (p) { p.s *= 1.35; });
+  group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'MediterraneanHouses',
+    ['#FFFFFF', '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4']));
+  total += houses.length;
+  // Canyon + caldera rocks, base locked 0.35 m into the ground, never floating.
+  var rocks = scatterPoints(120, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return b === 'canyon' || b === 'caldera';
   }, 24680, [-1020, 300, -520, 520]);
-  group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38', rocks, 1.2, 'CanyonRocks'));
+  rocks.forEach(function (p) { p.y = window.SOLSPAN.heightAt(p.x, p.z) + 2.6 * p.s - 0.35; });
+  group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38', rocks, 0, 'CanyonRocks'));
   total += rocks.length;
-  // Salt pools glints and harbor dock posts.
+  // Dock posts + planks on the Suncoast bay east shore.
   var docks = [];
-  for (var i = 0; i < 30; i++) docks.push({ x: -70 + i * 4.6, z: 985, h: 1.5, r: 0, s: 1 });
-  group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 1.4, 'DockPosts'));
+  for (var i = 0; i < 24; i++) {
+    var dx = 352 + (i % 2) * 9, dz = 468 + Math.floor(i / 2) * 11;
+    docks.push({ x: dx, z: dz, h: 0, y: 1.6, r: 0, s: 1 });
+  }
+  group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 0, 'BayDockPosts'));
   total += docks.length;
+  var planks = new THREE.Mesh(new THREE.BoxGeometry(11, 0.35, 124),
+    new THREE.MeshLambertMaterial({ color: '#9A6A3A' }));
+  planks.position.set(356, 3.1, 523); planks.rotation.y = 0.06; planks.name = 'BayDockPlanks';
+  group.add(planks);
+  // Fork waystone 5.2 m at the Amber Canyon fork left edge.
+  var forkStone = new THREE.Mesh(new THREE.BoxGeometry(1.7, 5.2, 0.9),
+    new THREE.MeshPhongMaterial({ color: '#2AC4D6', emissive: 0x0B5566, shininess: 80, flatShading: true }));
+  var fsY = window.SOLSPAN.heightAt(-678, 218);
+  forkStone.position.set(-678, fsY + 2.6, 218); forkStone.rotation.y = 0.6;
+  forkStone.name = 'ForkWaystone52m'; forkStone.castShadow = true; group.add(forkStone);
+  var forkHalo = new THREE.Mesh(new THREE.SphereGeometry(2.6, 14, 10),
+    new THREE.MeshBasicMaterial({ color: '#38E8FF', transparent: true, opacity: 0.22,
+      blending: THREE.AdditiveBlending, depthWrite: false }));
+  forkHalo.position.set(-678, fsY + 5.6, 218); group.add(forkHalo);
   group.add(buildWaystones());
   group.add(buildSunCairns());
   group.add(buildWindGates());

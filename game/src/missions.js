@@ -159,7 +159,7 @@ function completeSolstice(missions, state, scene) {
 function routeChoiceFor(missions, state) {
   // Forks: Amber Canyon fork, Pine ridge fork, salt fork.
   var forks = [
-    { x: -585, z: 255, target: 'CANYON MONOLITH', route: SHORTCUT_ROUTES[0] },
+    { x: -660, z: 230, target: 'CANYON MONOLITH', route: SHORTCUT_ROUTES[0] },
     { x: 545, z: 250, target: 'AQUEDUCT MILLS', route: SHORTCUT_ROUTES[2] },
     { x: -470, z: -450, target: 'GREAT CROWN', route: SHORTCUT_ROUTES[1] }
   ];

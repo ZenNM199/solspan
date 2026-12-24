@@ -67,16 +67,16 @@ function drawLandmarksOnMap(ctx, size, missions, withLabels, fontPx) {
     ctx.fillStyle = lit ? '#FFD859' : '#38E8FF'; ctx.fill();
     ctx.lineWidth = 2; ctx.strokeStyle = '#0C1420'; ctx.stroke();
     if (withLabels) {
-      ctx.font = '700 ' + fontPx + 'px system-ui, sans-serif';
-      var label = lm.short, w = ctx.measureText(label).width + 12;
+      ctx.font = '800 ' + fontPx + 'px system-ui, sans-serif';
+      var label = lm.short, w = ctx.measureText(label).width + 20;
       var lx = Math.max(4, Math.min(size - w - 4, p[0] - w / 2));
       var ly = Math.max(4, p[1] - fontPx - 14);
       ctx.fillStyle = 'rgba(12,20,32,0.82)';
       ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(lx, ly, w, fontPx + 8, 6); else ctx.rect(lx, ly, w, fontPx + 8);
+      if (ctx.roundRect) ctx.roundRect(lx, ly, w, fontPx + 8, 6); else ctx.rect(lx, ly, w, fontPx + 8); // pad 4px 10px
       ctx.fill();
       ctx.fillStyle = '#FFF6E0'; ctx.textBaseline = 'middle';
-      ctx.fillText(label, lx + 6, ly + (fontPx + 8) / 2);
+      ctx.fillText(label, lx + 10, ly + (fontPx + 8) / 2);
     }
   });
 }
@@ -124,7 +124,7 @@ function renderWorldAtlas(canvas, missions, state) {
     ctx.beginPath(); ctx.arc(p[0], p[1], found ? 5 : 3.4, 0, Math.PI * 2);
     ctx.fillStyle = found ? '#FFD859' : 'rgba(191,246,255,0.75)'; ctx.fill();
   });
-  drawLandmarksOnMap(ctx, size, missions, true, 19);
+  drawLandmarksOnMap(ctx, size, missions, true, 17);
   drawPlayerOnMap(ctx, size, state);
   ctx.restore();
   // Compass rose + scale bar 0-500-1000 m.

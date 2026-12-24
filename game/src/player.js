@@ -14,9 +14,9 @@ function createPlayerRig() {
   var hatBrim = part(new THREE.CylinderGeometry(0.74, 0.78, 0.1, 18), P.sunHat, 0, 2.04, 0); rig.add(hatBrim);
   var hatTop = part(new THREE.CylinderGeometry(0.34, 0.4, 0.3, 14), P.sunHat, 0, 2.2, 0); rig.add(hatTop);
   var pack = part(new THREE.BoxGeometry(0.55, 0.75, 0.3), '#B87333', 0, 1.35, 0.36); rig.add(pack);
-  var antenna = part(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), '#3E4454', 0.24, 2.15, 0.36); rig.add(antenna);
+  var antenna = part(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), '#3E4454', 0.28, 2.15, 0.36); rig.add(antenna);
   var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ color: '#38E8FF' }));
-  lamp.position.set(0.24, 2.74, 0.36); rig.add(lamp);
+  lamp.position.set(0.28, 2.74, 0.36); rig.add(lamp);
   var scarf = part(new THREE.BoxGeometry(0.3, 0.09, 1.35), '#FFD859', 0, 1.68, 0.78); rig.add(scarf);
   var legs = [], arms = [];
   [-0.2, 0.2].forEach(function (off) {
@@ -35,7 +35,7 @@ function createPlayerRig() {
 function createSolarBuggy() {
   var P = SOLSPAN_CONFIG.palette;
   var buggy = new THREE.Group(); buggy.name = 'SOL4SolarSailBuggy';
-  var body = new THREE.Group(); body.name = 'BuggyBody'; buggy.add(body);
+  var body = new THREE.Group(); body.name = 'BuggyBody'; body.position.y = 0.12; buggy.add(body); // chassis +0.12, tyres touch road
   body.add(part(new THREE.BoxGeometry(2.2, 0.55, 3.8), P.buggy, 0, 0.72, 0));
   body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25)); // nose
   [-1.02, 1.02].forEach(function (off) {
@@ -51,7 +51,9 @@ function createSolarBuggy() {
   // Solar sail low behind the seat, never over or covering the driver (Hermes risk 3).
   var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail);
   [-0.82, 0.82].forEach(function (off) {
-    sail.add(part(new THREE.BoxGeometry(1.05, 0.08, 1.05), '#1B4E8C', off, 0, 0));
+    sail.add(part(new THREE.BoxGeometry(1.05, 0.08, 1.05), '#1E88E5', off, 0, 0));
+    sail.add(part(new THREE.BoxGeometry(1.13, 0.05, 0.09), '#FFD24D', off, 0.03, -0.52));
+    sail.add(part(new THREE.BoxGeometry(1.13, 0.05, 0.09), '#FFD24D', off, 0.03, 0.52));
     sail.add(part(new THREE.BoxGeometry(0.07, 0.1, 1.02), '#7CD4EC', off, 0.02, 0));
   });
   var sailTrim = part(new THREE.BoxGeometry(2.42, 0.1, 0.16), P.brass, 0, 1.88, 1.52);
@@ -220,7 +222,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
     rig.rotation.set(0, 0, 0);
     if (rig.parent !== u.body) u.body.add(rig);
     rig.userData.legs.forEach(function (leg) { leg.rotation.x = -1.25; });
-    rig.userData.arms.forEach(function (arm) { arm.rotation.x = -0.95; });
+    rig.userData.arms.forEach(function (arm) { arm.rotation.x = -55 * Math.PI / 180; }); // hands on wheel
   } else {
     if (rig.parent !== window.SOLSPAN.scene) window.SOLSPAN.scene.add(rig);
     rig.position.set(state.x, state.y, state.z);
@@ -244,7 +246,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
       p.life -= 0.03;
       p.mesh.position.z += 0.12; p.mesh.position.y += 0.03;
       p.mesh.scale.multiplyScalar(1.04);
-      p.mesh.material.opacity = Math.max(0, p.life * 0.32);
+      p.mesh.material.opacity = Math.max(0, p.life * 0.45);
       if (p.life <= 0) p.mesh.visible = false;
     }
   });
