@@ -9,14 +9,12 @@
 </head>
 <body>
 <div id="game"></div>
-
 <div id="hud-root">
 <div id="compass" class="hudCard">N 000° · ◆ HARBOR SUNDIAL 170m</div>
 <div id="banner" class="hudCard">
   <div id="bannerMain">ALIGN 6 SUN-BEACONS TO LIGHT THE HORIZON</div>
   <div id="bannerSub">SUN ROADS CHARGE · SHADOW CUTS SAVE TIME · BUGGY + FOOT</div>
 </div>
-
 <div id="taskPanel" class="hudCard">
   <div class="taskHead"><span class="gameName">SOLSPAN</span><span id="modeBadge">BUGGY</span></div>
   <div id="taskList">
@@ -25,25 +23,20 @@
   </div>
   <div class="taskFoot">5 BIOMES · 7 LANDMARKS · 18 RELICS</div>
 </div>
-
 <div id="minimapPanel" class="hudCard">
   <div class="minimapHead">SOLSPAN MAP · [M]</div>
   <canvas id="minimap" width="184" height="184"></canvas>
   <div class="minimapFoot"><span id="biomeName">SUNCOAST HARBOR</span><span id="scoreLine">0 PTS</span></div>
 </div>
-
 <div id="routeCard" class="hudCard"></div>
-
 <div id="vehiclePanel" class="hudCard">
   <div id="speedLine">0 KM/H</div>
   <div class="solarLabel">SOLAR CHARGE</div>
   <div id="solarBar"><div id="solarBarFill"></div></div>
   <div class="vehicleFoot"><span id="solarLine" class="good">84% · +6%/s SUNLIT</span><span id="mountLine">[E] DISMOUNT</span></div>
 </div>
-
 <div id="controlsStrip" class="hudCard">WASD DRIVE/WALK · SHIFT BOOST/SPRINT · SPACE JUMP/BRAKE · E MOUNT/ALIGN · MOUSE LOOK · M ATLAS · R RECOVER</div>
 </div>
-
 <div id="intro">
   <div class="introCard">
     <div class="introTitle">SOLSPAN</div>
@@ -52,7 +45,6 @@
     <p class="introKeys">WASD drive/walk · SHIFT boost/sprint · E mount/align · M atlas · TAB target · R recover</p>
   </div>
 </div>
-
 <div id="atlas">
   <div class="atlasLeft">
     <canvas id="atlasCanvas" width="680" height="620"></canvas>
@@ -64,9 +56,7 @@
     <div id="atlasRoute" class="atlasCard"></div>
     </div>
 </div>
-
 <div id="victory"><div id="victoryBody" class="victoryCard"></div></div>
-
 <script src="vendor/three.min.js"></script>
 <script defer src="src/config.js"></script>
 <script defer src="src/terrain.js"></script>

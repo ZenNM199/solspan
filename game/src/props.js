@@ -1,4 +1,5 @@
 window.SOLSPAN = window.SOLSPAN || {};
+var S = window.SOLSPAN;
 var propObjects = { waystones: [], cairns: [], windGates: [] };
 function seededRandom(seed) {
   var s = seed >>> 0;
@@ -9,9 +10,9 @@ function scatterPoints(count, accept, seed, bounds) {
   var b = bounds || [-1050, 1050, -1050, 1050];
   while (out.length < count && guard++ < count * 60) {
     var x = b[0] + rnd() * (b[1] - b[0]), z = b[2] + rnd() * (b[3] - b[2]);
-    var h = window.SOLSPAN.heightAt(x, z);
+    var h = S.heightAt(x, z);
     if (h < 2.2) continue;
-    if (window.SOLSPAN.distanceToRoad(x, z) < 13) continue;
+    if (S.distanceToRoad(x, z) < 13) continue;
     var nearLm = LANDMARKS.some(function (lm) { return Math.hypot(x - lm.x, z - lm.z) < 46; });
     if (nearLm) continue;
     if (accept(x, z, h, rnd)) out.push({ x: x, z: z, h: h, r: rnd() * Math.PI * 2, s: 0.5 + rnd() * 0.45 });
@@ -36,7 +37,7 @@ function instanced(geo, color, points, yOff, name, colors) {
   return mesh;
 }
 function pineGeometry(canopy) {
-  return window.SOLSPAN.mergeColoredGeometries([
+  return S.mergeColoredGeometries([
     { geo: new THREE.CylinderGeometry(0.32, 0.45, 2.6, 7), color: '#6B4423', y: 1.3 },
     { geo: new THREE.ConeGeometry(3.2, 6.5, 9), color: canopy, y: 5.6 },
     { geo: new THREE.ConeGeometry(2.4, 5.5, 9), color: canopy, y: 8.6 },
@@ -44,13 +45,13 @@ function pineGeometry(canopy) {
   ]);
 }
 function cypressGeometry() {
-  return window.SOLSPAN.mergeColoredGeometries([
+  return S.mergeColoredGeometries([
     { geo: new THREE.CylinderGeometry(0.26, 0.4, 2.2, 7), color: '#6B4423', y: 1.1 },
     { geo: new THREE.ConeGeometry(1.2, 11, 8), color: '#3B7A4A', y: 7.2 }
   ]);
 }
 function houseGeometry() {
-  return window.SOLSPAN.mergeColoredGeometries([
+  return S.mergeColoredGeometries([
     { geo: new THREE.BoxGeometry(8.1, 0.9, 7.1), color: '#7E7468', y: 0.45 },
     { geo: new THREE.BoxGeometry(7, 5, 6), color: '#F2E4C8', y: 3.4 },
     { geo: new THREE.ConeGeometry(5.72, 3.6, 4), color: '#D95B38', y: 7.7, ry: Math.PI / 4, sx: 1.0, sz: 0.877 },
@@ -64,16 +65,16 @@ function houseGeometry() {
   ]);
 }
 function buildWorldProps(scene) {
-  var group = new THREE.Group(); group.name = 'WorldProps'; var hAt = window.SOLSPAN.heightAt;
+  var group = new THREE.Group(); group.name = 'WorldProps'; var hAt = S.heightAt;
   var total = 0;
   var trees = scatterPoints(340, function (x, z, h) {
-    var b = window.SOLSPAN.biomeAt(x, z).id;
+    var b = S.biomeAt(x, z).id;
     return (b === 'ridge' && h > 26) || (b === 'harbor' && h > 6 && h < 34);
   }, 12345, [-420, 1000, -820, 980]);
   trees = trees.filter(function (p) { return Math.hypot(p.x - 490, p.z - 610) > 85; });
   trees.forEach(function (p) { p.s = Math.min(1.42, Math.max(0.78, p.s * 1.55)); p.tilt = true; });
-  var pines = trees.filter(function (p) { return window.SOLSPAN.biomeAt(p.x, p.z).id === 'ridge'; });
-  var cypress = trees.filter(function (p) { return window.SOLSPAN.biomeAt(p.x, p.z).id !== 'ridge'; });
+  var pines = trees.filter(function (p) { return S.biomeAt(p.x, p.z).id === 'ridge'; });
+  var cypress = trees.filter(function (p) { return S.biomeAt(p.x, p.z).id !== 'ridge'; });
   ['#1D5B42', '#2B744E', '#3B8B59'].forEach(function (c, i) {
     var subset = pines.filter(function (_, j) { return j % 3 === i; });
     if (subset.length) group.add(instanced(pineGeometry(c), c, subset, 0, 'PineTrees3Tier_' + i));
@@ -81,14 +82,14 @@ function buildWorldProps(scene) {
   if (cypress.length) group.add(instanced(cypressGeometry(), '#3B7A4A', cypress, 0, 'HarborCypress'));
   total += trees.length;
   var houses = scatterPoints(84, function (x, z, h) {
-    return window.SOLSPAN.biomeAt(x, z).id === 'harbor' && z > 430 && h > 4 && h < 30;
+    return S.biomeAt(x, z).id === 'harbor' && z > 430 && h > 4 && h < 30;
   }, 6789, [-420, 560, 430, 980]);
   houses.forEach(function (p) { p.s *= 1.35; });
   group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'MediterraneanHouses',
     ['#FFFFFF', '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4']));
   total += houses.length;
   var rocks = scatterPoints(120, function (x, z, h) {
-    var b = window.SOLSPAN.biomeAt(x, z).id;
+    var b = S.biomeAt(x, z).id;
     return b === 'canyon' || b === 'caldera';
   }, 24680, [-1020, 300, -520, 520]);
   rocks.forEach(function (p) { p.y = hAt(p.x, p.z) + 2.6 * p.s - 0.35; });
@@ -119,7 +120,7 @@ function buildWorldProps(scene) {
     var ang = Math.PI * (0.55 + srnd() * 1.15);
     var sx = 250 + Math.cos(ang) * 300 * (0.92 + srnd() * 0.16);
     var sz = 560 + Math.sin(ang) * 220 * (0.92 + srnd() * 0.16);
-    if (window.SOLSPAN.distanceToRoad(sx, sz) < 16) continue;
+    if (S.distanceToRoad(sx, sz) < 16) continue;
     var ss = 0.8 + srnd() * 1.1;
     shore.push({ x: sx, z: sz, h: 0, y: Math.max(hAt(sx, sz), -0.5) + 1.4 * ss, r: srnd() * 6.28, s: ss });
   }
@@ -130,13 +131,13 @@ function buildWorldProps(scene) {
   group.add(instanced(foamGeo, '#EAFBFF', foam, 0, 'BayFoamScallops'));
   total += foam.length;
   var bushes = scatterPoints(110, function (x, z) {
-    return window.SOLSPAN.distanceToRoad(x, z) < 38;
+    return S.distanceToRoad(x, z) < 38;
   }, 97531, [330, 600, 370, 555]);
   bushes.forEach(function (p) { p.s *= 1.35; p.y = p.h + 0.55 * p.s; });
   group.add(instanced(new THREE.IcosahedronGeometry(1.05, 0), '#2B744E', bushes, 0,
     'RoadsideFlowerBushes', ['#2B744E', '#3B8B59', '#E85D8A', '#FFD859', '#FF8A3D', '#2B744E']));
   total += bushes.length;
-  var boatGeo = window.SOLSPAN.mergeColoredGeometries([
+  var boatGeo = S.mergeColoredGeometries([
     { geo: new THREE.BoxGeometry(3.2, 1.4, 10), color: '#8A4A26', y: 0.8 },
     { geo: new THREE.ConeGeometry(1.7, 4.4, 4), color: '#8A4A26', y: 0.8, z: -7, rx: -Math.PI / 2, ry: Math.PI / 4 },
     { geo: new THREE.CylinderGeometry(0.16, 0.2, 11, 6), color: '#5A3A1E', y: 6.4 },
@@ -148,14 +149,14 @@ function buildWorldProps(scene) {
   ].map(function (b) { return { x: b[0], z: b[1], h: 0, y: 0.25, r: b[2], s: b[3] }; });
   group.add(instanced(boatGeo, '#FFFFFF', boats, 0, 'BaySailboats'));
   total += boats.length;
-  var tentGeo = window.SOLSPAN.mergeColoredGeometries([
+  var tentGeo = S.mergeColoredGeometries([
     { geo: new THREE.BoxGeometry(5.4, 2.6, 5.4), color: '#FFF3DC', y: 1.3 },
     { geo: new THREE.ConeGeometry(4.6, 3.4, 4), color: '#FFFFFF', y: 4.3, ry: Math.PI / 4 },
     { geo: new THREE.CylinderGeometry(0.12, 0.12, 2.2, 5), color: '#7A4A26', y: 6.8 },
     { geo: new THREE.ConeGeometry(0.9, 1.8, 3), color: '#FFD859', y: 7.4, x: 0.8, sx: 0.18 }
   ]);
   var tents = scatterPoints(30, function (x, z) {
-    var d = window.SOLSPAN.distanceToRoad(x, z); return d > 17 && d < 52;
+    var d = S.distanceToRoad(x, z); return d > 17 && d < 52;
   }, 424242, [395, 580, 430, 625]);
   tents.forEach(function (p) { p.s *= 2.45; });
   [[387,591,2.0],[400,568,2.2],[414,544,2.1],[428,520,1.9]].forEach(function (p) {
@@ -169,7 +170,7 @@ function buildWorldProps(scene) {
   group.add(instanced(new THREE.BoxGeometry(2.3, 2.3, 2.3), '#FFFFFF', crates, 0, 'Crates',
     ['#C97B3D', '#E85D8A', '#2AC4D6', '#FFD859', '#3B8B59']));
   total += crates.length;
-  var umbGeo = window.SOLSPAN.mergeColoredGeometries([
+  var umbGeo = S.mergeColoredGeometries([
     { geo: new THREE.CylinderGeometry(0.14, 0.18, 7.5, 6), color: '#7A4A26', y: 3.75 },
     { geo: new THREE.ConeGeometry(5.2, 1.9, 9), color: '#FFFFFF', y: 7.9 }]);
   var umbs = [[392,586],[407,561],[422,537],[437,513],[380,598]].map(function (p) {
@@ -204,27 +205,46 @@ function buildWorldProps(scene) {
   group.add(instanced(glitGeo, '#FFFFFF', glit, 0, 'BaySunGlitter',
     ['#FFF6C8', '#EAFBFF', '#FFE98A', '#C8F4FF']));
   total += glit.length;
-  var spits = [[292,576,1.9],[252,562,1.6],[308,545,1.45],[214,548,1.7],[332,528,1.3],[176,530,1.5],[262,512,1.2]
+  var spits = [[292,576,1.9],[252,562,1.6],[308,545,1.45],[214,548,1.7],[332,528,1.3],[176,530,1.5],[262,512,1.2],
+    [150,600,1.4],[338,560,1.1],[196,505,1.3],[282,488,1.05],[128,545,1.2],[318,600,1.0],[238,610,1.35],[168,468,1.0]
     ].map(function (p) { return { x: p[0], z: p[1], h: 0, y: 0.5, r: p[0] * 0.01, s: p[2] }; });
-  var spitGeo = new THREE.CircleGeometry(9, 11); spitGeo.rotateX(-Math.PI / 2);
+  var spitGeo = new THREE.CircleGeometry(9, 11); spitGeo.rotateX(-Math.PI / 2); spitGeo.scale(1.55, 1, 0.72);
   group.add(instanced(spitGeo, '#FFFFFF', spits.map(function (p) {
     return { x: p.x, z: p.z, h: 0, y: 0.34, r: p.r, s: p.s * 1.45 }; }), 0, 'Foam2'));
   group.add(instanced(spitGeo, '#F2D492', spits, 0, 'Spits'));
   group.add(instanced(new THREE.DodecahedronGeometry(2.1, 0), '#8A7A66', spits.map(function (p) {
     return { x: p.x + 7, z: p.z - 4, h: 0, y: 1.1, r: p.r * 3, s: p.s }; }), 0, 'Rocks2'));
   total += spits.length * 3;
+  var chv = [], edge = [], ring = S.roadSamples.sunring;
+  for (var ri = 0; ri < ring.length - 1; ri++) {
+    var ra = ring[ri], rb = ring[ri + 1];
+    if (ra.x < 295 || ra.x > 485 || ra.z < 415 || ra.z > 660) continue;
+    var rdx = rb.x - ra.x, rdz = rb.z - ra.z, rdl = Math.hypot(rdx, rdz) || 1;
+    var rox = -rdz / rdl, roz = rdx / rdl, rhd = Math.atan2(rdx, rdz);
+    if (ri % 2 === 0) [-1, 1].forEach(function (sg) {
+      var qx = ra.x + rox * sg * 1.45, qz = ra.z + roz * sg * 1.45;
+      chv.push({ x: qx, z: qz, h: 0, y: hAt(qx, qz) + 0.34, r: rhd + sg * 0.6, s: 1.35 });
+      var ex = ra.x + rox * sg * 8.6, ez = ra.z + roz * sg * 8.6;
+      if (ra.z < 608 && hAt(ex, ez) > 1.5)
+        edge.push({ x: ex, z: ez, h: 0, y: hAt(ex, ez) + 0.7, r: ri * sg, s: 1.5 });
+    });
+  }
+  group.add(instanced(new THREE.BoxGeometry(0.95, 0.14, 5.2), '#FFF3D6', chv, 0, 'Chevrons'));
+  group.add(instanced(new THREE.IcosahedronGeometry(1.05, 0), '#2B744E', edge, 0, 'EdgeBushes',
+    ['#E85D8A', '#FFD859', '#3B8B59', '#FF8A3D', '#2B744E']));
+  total += chv.length + edge.length;
   group.add(buildWaystones());
   group.add(buildSunCairns());
   group.add(buildWindGates());
   group.userData.instanceTotal = total;
-  window.SOLSPAN.instanceTotal = total;
+  S.instanceTotal = total;
   scene.add(group);
   return group;
 }
 function buildWaystones() {
   var group = new THREE.Group(); group.name = 'WaystoneRelics18';
   WAYSTONES.forEach(function (w) {
-    var y = window.SOLSPAN.heightAt(w.x, w.z);
+    var y = S.heightAt(w.x, w.z);
     var stone = new THREE.Mesh(new THREE.BoxGeometry(1.5, w.height, 0.8),
       new THREE.MeshPhongMaterial({ color: '#35C8D8', emissive: 0x0B5566, shininess: 80, flatShading: true }));
     stone.position.set(w.x, y + w.height / 2, w.z);
@@ -241,7 +261,7 @@ function buildWaystones() {
 function buildSunCairns() {
   var group = new THREE.Group(); group.name = 'SunCairns6';
   SUN_CAIRNS.forEach(function (c) {
-    var y = window.SOLSPAN.heightAt(c.x, c.z);
+    var y = S.heightAt(c.x, c.z);
     var g = new THREE.Group(); g.position.set(c.x, y, c.z);
     [2.6, 1.9, 1.25].forEach(function (r, i) {
       var rock = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0),
@@ -260,7 +280,7 @@ function buildSunCairns() {
 function buildWindGates() {
   var group = new THREE.Group(); group.name = 'WindBoostGates3';
   WIND_GATES.forEach(function (gate) {
-    var y = window.SOLSPAN.heightAt(gate.x, gate.z);
+    var y = S.heightAt(gate.x, gate.z);
     var g = new THREE.Group(); g.position.set(gate.x, y, gate.z);
     [-6, 6].forEach(function (off) {
       var post = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 11, 7),
@@ -291,9 +311,9 @@ function updatePropAnimations(time) {
     });
   });
 }
-window.SOLSPAN.propObjects = propObjects;
-window.SOLSPAN.buildWorldProps = buildWorldProps;
-window.SOLSPAN.buildWaystones = buildWaystones;
-window.SOLSPAN.buildSunCairns = buildSunCairns;
-window.SOLSPAN.buildWindGates = buildWindGates;
-window.SOLSPAN.updatePropAnimations = updatePropAnimations;
+S.propObjects = propObjects;
+S.buildWorldProps = buildWorldProps;
+S.buildWaystones = buildWaystones;
+S.buildSunCairns = buildSunCairns;
+S.buildWindGates = buildWindGates;
+S.updatePropAnimations = updatePropAnimations;

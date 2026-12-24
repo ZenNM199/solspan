@@ -1,5 +1,6 @@
 window.SOLSPAN = window.SOLSPAN || {};
-var landmarkObjects = {};  
+var S = window.SOLSPAN;
+var landmarkObjects = {};
 function mat(color, opts) {
   var o = { color: color }; if (opts) for (var k in opts) o[k] = opts[k];
   return new THREE.MeshLambertMaterial(o);
@@ -41,7 +42,7 @@ function addMirrorDial(group, lm, x, y, z) {
   var dial = new THREE.Group(); dial.position.set(x, y, z);
   var post = cyl(0.4, 0.6, 1.8, 8, '#8A5A20', 0, 0.9, 0); dial.add(post);
   var wheel = torus(2.2, 0.34, '#F5B82E', 0, 4.0, 0); dial.add(wheel);
-  for (var gi = 0; gi < 12; gi++) { 
+  for (var gi = 0; gi < 12; gi++) {
     var ga = gi / 12 * Math.PI * 2;
     dial.add(box(0.34, 0.55, 0.34, '#F5B82E', Math.cos(ga) * 2.55, 4.0 + Math.sin(ga) * 2.55, 0));
   }
@@ -103,17 +104,17 @@ function buildAstrolabeSpire(lm) {
   g.add(cyl(13, 16, lm.height * 0.4, 8, '#F7F1DE', lm.x, lm.baseY + lm.height * 0.2, lm.z));
   g.add(cyl(14.5, 15.5, 3.2, 8, '#D95B38', lm.x, lm.baseY + lm.height * 0.4, lm.z));
   g.add(cyl(10, 13, lm.height * 0.42, 8, '#F7F1DE', lm.x, lm.baseY + lm.height * 0.6, lm.z));
-  g.add(cyl(20, 20, 3.5, 8, P.ridgeCliff, lm.x, lm.baseY + 1.75, lm.z));  
-  g.add(cyl(14, 14, 3.5, 8, '#F7F1DE', lm.x, lm.baseY + 5.25, lm.z));     
-  for (var bi = 0; bi < 4; bi++) { 
+  g.add(cyl(20, 20, 3.5, 8, P.ridgeCliff, lm.x, lm.baseY + 1.75, lm.z));
+  g.add(cyl(14, 14, 3.5, 8, '#F7F1DE', lm.x, lm.baseY + 5.25, lm.z));
+  for (var bi = 0; bi < 4; bi++) {
     var ba = bi / 4 * Math.PI * 2 + Math.PI / 4;
     var buttress = box(3.2, 30, 4.5, '#EAD9B8', lm.x + Math.cos(ba) * 13.5, lm.baseY + 17, lm.z + Math.sin(ba) * 13.5, -ba);
     buttress.rotation.z = Math.cos(ba) * 0.3; buttress.rotation.x = -Math.sin(ba) * 0.3;
     g.add(buttress);
     var win = box(1.1, 34, 0.4, '#223044', lm.x + Math.cos(ba + 0.78) * 11.6, lm.baseY + 30, lm.z + Math.sin(ba + 0.78) * 11.6, -(ba + 0.78));
-    g.add(win); 
+    g.add(win);
   }
-  g.add(cyl(13.6, 14.2, 2.2, 8, P.brass, lm.x, lm.baseY + lm.height * 0.52, lm.z)); 
+  g.add(cyl(13.6, 14.2, 2.2, 8, P.brass, lm.x, lm.baseY + lm.height * 0.52, lm.z));
   [19, 14.5, 9].forEach(function (r, i) {
     var ring = torus(r, 1.7, P.brass, lm.x, lm.baseY + lm.height * 0.86, lm.z);
     ring.rotation.x = i * 0.7; ring.rotation.y = i * 1.1;
@@ -161,7 +162,7 @@ function buildSaltLighthouse(lm) {
   g.add(cyl(8.5, 8.5, 2.2, 8, P.brass, lm.x, lm.baseY + lm.height * 0.86 + 1, lm.z));
   g.add(cyl(4.2, 5, 7, 8, '#FFF3B0', lm.x, lm.baseY + lm.height * 0.86 + 5.5, lm.z));
   g.add(cone(6, 8, 8, '#D95B38', lm.x, lm.baseY + lm.height + 1, lm.z));
-  for (var s = 0; s < 26; s++) { 
+  for (var s = 0; s < 26; s++) {
     var a = s / 26 * Math.PI * 4, rr = 10.5 - s * 0.12;
     g.add(box(3.2, 0.8, 2.0, '#EAE4D6', lm.x + Math.cos(a) * rr, lm.baseY + 2 + s * 1.75, lm.z + Math.sin(a) * rr, -a));
   }
@@ -174,13 +175,13 @@ function buildMonolithBridge(lm) {
   g.add(box(13, 5, 13, P.canyonTerrace, lm.x, lm.baseY + lm.height + 2, lm.z));
   g.add(cone(8, 10, 4, P.basalt, lm.x, lm.baseY + lm.height + 9, lm.z));
   var deck = box(76, 2.2, 6.5, '#8A5A3A', lm.x + 30, lm.baseY + lm.height * 0.62, lm.z + 18, 0.45); g.add(deck);
-  [-19, 19].forEach(function (off) { 
+  [-19, 19].forEach(function (off) {
     var arch = new THREE.Mesh(new THREE.TorusGeometry(17, 2.0, 8, 24, Math.PI),
       mat('#A85A38'));
     arch.position.set(lm.x + 30 + off * Math.cos(0.45), lm.baseY + lm.height * 0.62 - 17, lm.z + 18 - off * Math.sin(0.45));
     arch.rotation.y = 0.45; arch.castShadow = true; g.add(arch);
   });
-  for (var wi = 0; wi < 4; wi++) 
+  for (var wi = 0; wi < 4; wi++)
     g.add(box(1.6, 2.6, 0.4, '#FFD859', lm.x, lm.baseY + 14 + wi * 13, lm.z + 4.7));
   [-30, 30].forEach(function (off) {
     var cable = beamBetween(
@@ -194,11 +195,11 @@ function buildMonolithBridge(lm) {
 function buildHeliostatCrown(lm) {
   var g = new THREE.Group(), P = SOLSPAN_CONFIG.palette, spinners = [];
   g.add(cyl(34, 46, 10, 12, P.basalt, lm.x, lm.baseY + 5, lm.z));
-  for (var ci = 0; ci < 14; ci++) { 
+  for (var ci = 0; ci < 14; ci++) {
     var ca = ci / 14 * Math.PI * 2, cr = 150 + (ci % 4) * 38, ch = 18 + (ci * 7 % 17);
     var crag = new THREE.Mesh(new THREE.ConeGeometry(13 + (ci % 3) * 5, ch, 5), mat(P.basalt));
     var cxp = lm.x + Math.cos(ca) * cr, czp = lm.z + Math.sin(ca) * cr;
-    crag.position.set(cxp, window.SOLSPAN.heightAt(cxp, czp) + ch / 2 - 4, czp);
+    crag.position.set(cxp, S.heightAt(cxp, czp) + ch / 2 - 4, czp);
     crag.rotation.y = ca * 2.3; crag.castShadow = true; crag.name = 'CalderaCrag';
     g.add(crag);
   }
@@ -212,7 +213,7 @@ function buildHeliostatCrown(lm) {
     petal.castShadow = true; g.add(petal);
     var trim = box(1.1, 52, 1.1, '#F5B82E', lm.x + Math.cos(a) * 31, lm.baseY + 40, lm.z + Math.sin(a) * 31, -a);
     trim.rotation.x = Math.sin(a) * 0.3; trim.rotation.z = -Math.cos(a) * 0.3;
-    g.add(trim); 
+    g.add(trim);
   }
   var prism = new THREE.Mesh(new THREE.OctahedronGeometry(14),
     new THREE.MeshPhongMaterial({ color: '#FFD859', emissive: 0x997711, shininess: 120, specular: 0xFFFFFF, flatShading: true }));
@@ -258,7 +259,7 @@ function lockBeaconBeam(scene, lm) {
   var obj = landmarkObjects[lm.id];
   if (obj.beam) return obj.beam;
   var from = new THREE.Vector3(lm.x, lm.baseY + lm.height + 6, lm.z);
-  obj.beam = window.SOLSPAN.createVolumetricSunbeam(from, crownPoint());
+  obj.beam = S.createVolumetricSunbeam(from, crownPoint());
   obj.beam.name = 'GoldenSkyBeam_' + lm.id;
   scene.add(obj.beam);
   if (obj.orb) { obj.orb.material.color.set('#FFD859'); obj.halo.material.color.set('#FFD859'); }
@@ -270,8 +271,8 @@ function aimMirrorBeam(scene, lm, angleDeg) {
   var from = new THREE.Vector3(obj.dial.x, obj.dial.y, obj.dial.z);
   var rad = angleDeg * Math.PI / 180;
   var to = new THREE.Vector3(from.x + Math.sin(rad) * 700, from.y + 90, from.z - Math.cos(rad) * 700);
-  if (window.SOLSPAN.angleDiff(angleDeg, window.SOLSPAN.bearingToCrown(lm)) <= 5) to = crownPoint();
-  obj.preview = window.SOLSPAN.createVolumetricSunbeam(from, to, 0.28);
+  if (S.angleDiff(angleDeg, S.bearingToCrown(lm)) <= 5) to = crownPoint();
+  obj.preview = S.createVolumetricSunbeam(from, to, 0.28);
   obj.preview.name = 'MirrorAimPreview_' + lm.id;
   scene.add(obj.preview);
   if (obj.dial.wheel) obj.dial.wheel.rotation.y = rad;
@@ -301,11 +302,11 @@ function updateLandmarkAnimations(time, litIds) {
     }
   });
 }
-window.SOLSPAN.landmarkObjects = landmarkObjects;
-window.SOLSPAN.buildAllLandmarks = buildAllLandmarks;
-window.SOLSPAN.updateLandmarkAnimations = updateLandmarkAnimations;
-window.SOLSPAN.aimMirrorBeam = aimMirrorBeam;
-window.SOLSPAN.lockBeaconBeam = lockBeaconBeam;
-window.SOLSPAN.clearAimPreview = clearAimPreview;
-window.SOLSPAN.igniteSolsticeCrown = igniteSolsticeCrown;
-window.SOLSPAN.crownPoint = crownPoint;
+S.landmarkObjects = landmarkObjects;
+S.buildAllLandmarks = buildAllLandmarks;
+S.updateLandmarkAnimations = updateLandmarkAnimations;
+S.aimMirrorBeam = aimMirrorBeam;
+S.lockBeaconBeam = lockBeaconBeam;
+S.clearAimPreview = clearAimPreview;
+S.igniteSolsticeCrown = igniteSolsticeCrown;
+S.crownPoint = crownPoint;

@@ -1,4 +1,5 @@
 window.SOLSPAN = window.SOLSPAN || {};
+var S = window.SOLSPAN;
 function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 function smoothstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
 function lerp(a, b, t) { return a + (b - a) * t; }
@@ -84,8 +85,8 @@ function baseHeight(x, z) {
 }
 function heightAt(x, z) {
   var h = baseHeight(x, z);
-  if (window.SOLSPAN.roadSegments && window.SOLSPAN.roadSegments.length) {
-    var n = window.SOLSPAN.nearestRoadInfo(x, z);
+  if (S.roadSegments && S.roadSegments.length) {
+    var n = S.nearestRoadInfo(x, z);
     if (n.dist < 26) {
       var w = 1 - smoothstep(10, 22, n.dist);
       h = lerp(h, n.h, w * w * 0.96);
@@ -165,12 +166,12 @@ function buildSkyDome(scene) {
   scene.add(mesh);
   return mesh;
 }
-window.SOLSPAN.baseHeight = baseHeight;
-window.SOLSPAN.heightAt = heightAt;
-window.SOLSPAN.normalAt = normalAt;
-window.SOLSPAN.biomeAt = biomeAt;
-window.SOLSPAN.inShadow = inShadow;
-window.SOLSPAN.buildTerrainMesh = buildTerrainMesh;
-window.SOLSPAN.buildOceanMesh = buildOceanMesh;
-window.SOLSPAN.buildSkyDome = buildSkyDome;
-window.SOLSPAN.terrainColor = terrainColor;
+S.baseHeight = baseHeight;
+S.heightAt = heightAt;
+S.normalAt = normalAt;
+S.biomeAt = biomeAt;
+S.inShadow = inShadow;
+S.buildTerrainMesh = buildTerrainMesh;
+S.buildOceanMesh = buildOceanMesh;
+S.buildSkyDome = buildSkyDome;
+S.terrainColor = terrainColor;

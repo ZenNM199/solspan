@@ -1,4 +1,5 @@
 window.SOLSPAN = window.SOLSPAN || {};
+var S = window.SOLSPAN;
 var hudEls = {};
 function el(id) { return document.getElementById(id); }
 function initHud() {
@@ -51,7 +52,7 @@ function updateHud(missions, state, camYaw) {
   hudEls.banner.classList.toggle('action', !!bannerActive);
   hudEls.modeBadge.textContent = state.mode === 'buggy' ? 'BUGGY' : 'ON FOOT';
   hudEls.taskList.innerHTML = taskListHtml(missions, state);
-  hudEls.biomeName.textContent = window.SOLSPAN.biomeAt(state.x, state.z).name;
+  hudEls.biomeName.textContent = S.biomeAt(state.x, state.z).name;
   hudEls.scoreLine.textContent = missions.score.toLocaleString('en-US') + ' PTS';
   var kmh = state.displaySpeedKmh != null ? state.displaySpeedKmh : Math.abs(state.speed) * 3.6;
   if (state.mode === 'buggy') hudEls.speedLine.textContent = Math.round(kmh) + ' KM/H';
@@ -75,7 +76,7 @@ function updateHud(missions, state, camYaw) {
   updateRouteCard(missions, state);
 }
 function showActionBanner(missions, text) {
-  window.SOLSPAN.showMissionBanner(missions, text);
+  S.showMissionBanner(missions, text);
 }
 function showRouteChoiceCard(html) {
   if (!hudEls.routeCard) initHud();
@@ -86,13 +87,13 @@ function updateRouteCard(missions, state) {
   if (state.routeCardHtml) { showRouteChoiceCard(state.routeCardHtml); return; }
   if (state.aimBeacon) {
     var lm = landmarkById(state.aimBeacon);
-    var lock = Math.max(0, Math.round(100 - window.SOLSPAN.angleDiff(state.aimAngle, window.SOLSPAN.bearingToCrown(lm)) * 2.2));
-    var locked = window.SOLSPAN.angleDiff(state.aimAngle, window.SOLSPAN.bearingToCrown(lm)) <= 5;
+    var lock = Math.max(0, Math.round(100 - S.angleDiff(state.aimAngle, S.bearingToCrown(lm)) * 2.2));
+    var locked = S.angleDiff(state.aimAngle, S.bearingToCrown(lm)) <= 5;
     showRouteChoiceCard('<div class="routeTitle">MIRROR DIAL · ' + (locked ? 'LOCKED ON CROWN (100%)' : 'AIM AT CROWN (' + lock + '% LOCK)') + '</div>' +
       '<div>A/D OR DRAG MOUSE TO TURN · [E] CONFIRM WHEN ALIGNED</div>');
     return;
   }
-  var fork = window.SOLSPAN.routeChoiceFor(missions, state);
+  var fork = S.routeChoiceFor(missions, state);
   if (fork) {
     var r = fork.route;
     showRouteChoiceCard('<div class="routeTitle">ROUTE CHOICE · ' + fork.target + '</div>' +
@@ -139,11 +140,11 @@ function updateAtlasPanel(missions, state) {
     '<div class="shadowRoute" style="font-size:15px;font-weight:800">SHADOW CUT ' + r.length + 'm · ' + r.solar + '% SOLAR</div>' +
     '<button id="atlasReturn" type="button">[M] RETURN TO VALLEY</button>';
   var btn = document.getElementById('atlasReturn');
-  if (btn) btn.onclick = function () { if (window.SOLSPAN.toggleAtlas) window.SOLSPAN.toggleAtlas(false); };
+  if (btn) btn.onclick = function () { if (S.toggleAtlas) S.toggleAtlas(false); };
 }
-window.SOLSPAN.initHud = initHud;
-window.SOLSPAN.updateHud = updateHud;
-window.SOLSPAN.showActionBanner = showActionBanner;
-window.SOLSPAN.showRouteChoiceCard = showRouteChoiceCard;
-window.SOLSPAN.showVictorySummary = showVictorySummary;
-window.SOLSPAN.updateAtlasPanel = updateAtlasPanel;
+S.initHud = initHud;
+S.updateHud = updateHud;
+S.showActionBanner = showActionBanner;
+S.showRouteChoiceCard = showRouteChoiceCard;
+S.showVictorySummary = showVictorySummary;
+S.updateAtlasPanel = updateAtlasPanel;

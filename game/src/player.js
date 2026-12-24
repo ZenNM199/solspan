@@ -1,4 +1,5 @@
 window.SOLSPAN = window.SOLSPAN || {};
+var S = window.SOLSPAN;
 function part(geo, color, x, y, z) {
   var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color }));
   m.position.set(x, y, z); m.castShadow = true; return m;
@@ -97,13 +98,13 @@ function createPlayerState() {
 }
 function slopeAhead(x, z, yaw) {
   var fx = Math.sin(yaw), fz = -Math.cos(yaw);
-  var h0 = window.SOLSPAN.heightAt(x, z), h1 = window.SOLSPAN.heightAt(x + fx * 7, z + fz * 7);
+  var h0 = S.heightAt(x, z), h1 = S.heightAt(x + fx * 7, z + fz * 7);
   return Math.atan2(h1 - h0, 7) * 180 / Math.PI;
 }
 function updateBuggyPhysics(state, input, dt, upgrades) {
   var B = SOLSPAN_CONFIG.buggy;
   var top = B.topSpeed * (upgrades && upgrades.speed ? 1.12 : 1);
-  if (window.SOLSPAN.biomeAt(state.x, state.z).id === 'salt') top *= B.saltBonus;
+  if (S.biomeAt(state.x, state.z).id === 'salt') top *= B.saltBonus;
   if (state.windTimer > 0) { top *= B.windBonus; state.windTimer -= dt; }
   var boosting = input.shift && input.forward && state.battery > 0;
   if (boosting) top = Math.max(top, B.boostSpeed * (upgrades && upgrades.speed ? 1.12 : 1));
@@ -125,7 +126,7 @@ function updateBuggyPhysics(state, input, dt, upgrades) {
   state.z += -Math.cos(state.yaw) * state.speed * dt;
   state.x = Math.max(-1150, Math.min(1150, state.x));
   state.z = Math.max(-1150, Math.min(1150, state.z));
-  state.y = window.SOLSPAN.heightAt(state.x, state.z);
+  state.y = S.heightAt(state.x, state.z);
   state.buggyX = state.x; state.buggyZ = state.z; state.buggyYaw = state.yaw;
   state.boosting = boosting;
   return state;
@@ -150,7 +151,7 @@ function updateFootPhysics(state, input, dt, camYaw) {
   } else state.speed = 0;
   state.x = Math.max(-1150, Math.min(1150, state.x));
   state.z = Math.max(-1150, Math.min(1150, state.z));
-  var ground = window.SOLSPAN.heightAt(state.x, state.z);
+  var ground = S.heightAt(state.x, state.z);
   if (state.terraceY != null && Math.hypot(state.x - state.terraceX, state.z - state.terraceZ) < 17) {
     ground = Math.max(ground, state.terraceY);
   }
@@ -168,37 +169,37 @@ function toggleMountMode(state) {
     state.mode = 'foot';
     state.x += Math.cos(state.yaw) * -2.4;
     state.z += Math.sin(state.yaw) * -2.4;
-    state.y = window.SOLSPAN.heightAt(state.x, state.z);
+    state.y = S.heightAt(state.x, state.z);
     state.speed = 0;
     return true;
   }
   if (Math.hypot(state.x - state.buggyX, state.z - state.buggyZ) <= 6) {
     state.mode = 'buggy';
     state.x = state.buggyX; state.z = state.buggyZ; state.yaw = state.buggyYaw;
-    state.y = window.SOLSPAN.heightAt(state.x, state.z);
+    state.y = S.heightAt(state.x, state.z);
     state.speed = 0;
     return true;
   }
   return false;
 }
 function recoverToRoad(state) {
-  var n = window.SOLSPAN.nearestRoadPoint(state.x, state.z);
-  state.x = n.x; state.z = n.z; state.y = window.SOLSPAN.heightAt(n.x, n.z);
+  var n = S.nearestRoadPoint(state.x, state.z);
+  state.x = n.x; state.z = n.z; state.y = S.heightAt(n.x, n.z);
   state.speed = 0; state.vy = 0; state.grounded = true;
   if (state.mode === 'buggy') { state.buggyX = n.x; state.buggyZ = n.z; }
   state.battery = Math.max(0, state.battery - 10);
   return n;
 }
 function summonBuggy(state) {
-  var n = window.SOLSPAN.nearestRoadPoint(state.x, state.z);
+  var n = S.nearestRoadPoint(state.x, state.z);
   state.buggyX = n.x; state.buggyZ = n.z; state.buggyYaw = state.yaw;
   return n;
 }
 function syncPlayerMeshes(state, rig, buggy, time) {
   var u = buggy.userData;
-  buggy.position.set(state.buggyX, window.SOLSPAN.heightAt(state.buggyX, state.buggyZ), state.buggyZ);
+  buggy.position.set(state.buggyX, S.heightAt(state.buggyX, state.buggyZ), state.buggyZ);
   buggy.rotation.y = state.buggyYaw;
-  var n = window.SOLSPAN.normalAt(state.buggyX, state.buggyZ);
+  var n = S.normalAt(state.buggyX, state.buggyZ);
   u.body.rotation.x = THREE.MathUtils.clamp(-n.z * 0.55, -0.3, 0.3) + (state.mode === 'buggy' && state.speed > 1 ? -0.06 : 0);
   u.body.rotation.z = THREE.MathUtils.clamp(n.x * 0.55, -0.3, 0.3) + (state.mode === 'buggy' ? -state.steer * Math.min(1, Math.abs(state.speed) / 18) * 0.12 : 0);
   u.wheels.forEach(function (w) {
@@ -217,7 +218,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
     rig.userData.legs.forEach(function (leg) { leg.rotation.x = -1.25; });
     rig.userData.arms.forEach(function (arm) { arm.rotation.x = -55 * Math.PI / 180; });
   } else {
-    if (rig.parent !== window.SOLSPAN.scene) window.SOLSPAN.scene.add(rig);
+    if (rig.parent !== S.scene) S.scene.add(rig);
     rig.position.set(state.x, state.y, state.z);
     rig.scale.setScalar(1);
     rig.rotation.set(0, state.yaw, 0);
@@ -243,12 +244,12 @@ function syncPlayerMeshes(state, rig, buggy, time) {
     }
   });
 }
-window.SOLSPAN.createPlayerRig = createPlayerRig;
-window.SOLSPAN.createSolarBuggy = createSolarBuggy;
-window.SOLSPAN.createPlayerState = createPlayerState;
-window.SOLSPAN.updateBuggyPhysics = updateBuggyPhysics;
-window.SOLSPAN.updateFootPhysics = updateFootPhysics;
-window.SOLSPAN.toggleMountMode = toggleMountMode;
-window.SOLSPAN.recoverToRoad = recoverToRoad;
-window.SOLSPAN.summonBuggy = summonBuggy;
-window.SOLSPAN.syncPlayerMeshes = syncPlayerMeshes;
+S.createPlayerRig = createPlayerRig;
+S.createSolarBuggy = createSolarBuggy;
+S.createPlayerState = createPlayerState;
+S.updateBuggyPhysics = updateBuggyPhysics;
+S.updateFootPhysics = updateFootPhysics;
+S.toggleMountMode = toggleMountMode;
+S.recoverToRoad = recoverToRoad;
+S.summonBuggy = summonBuggy;
+S.syncPlayerMeshes = syncPlayerMeshes;

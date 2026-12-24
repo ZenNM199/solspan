@@ -1,4 +1,5 @@
 window.SOLSPAN = window.SOLSPAN || {};
+var S = window.SOLSPAN;
 var ROAD_WIDTH = 11;
 var ROAD_ROUTES = [
   { id: 'sunring', name: 'The Sun Ring', kind: 'sun', closed: true, points: [
@@ -16,8 +17,8 @@ var ROAD_ROUTES = [
   { id: 'wind', name: 'Pine Wind-Ridge', kind: 'shortcut', closed: false, points: [
     [520, 340], [565, 140], [610, -40], [645, -230], [660, -360]] }
 ];
-var roadSegments = [];  
-var roadSamples = {};   
+var roadSegments = [];
+var roadSamples = {};
 function catmull(p0, p1, p2, p3, t) {
   var t2 = t * t, t3 = t2 * t;
   return [0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
@@ -43,7 +44,7 @@ function initRoadHeights() {
   roadSegments = [];
   ROAD_ROUTES.forEach(function (route) {
     var samples = sampleRoute(route);
-    samples.forEach(function (s) { s.h = window.SOLSPAN.baseHeight(s.x, s.z); });
+    samples.forEach(function (s) { s.h = S.baseHeight(s.x, s.z); });
     for (var pass = 0; pass < 3; pass++) {
       var prev = samples.map(function (s) { return s.h; });
       samples.forEach(function (s, i) {
@@ -65,8 +66,8 @@ function initRoadHeights() {
     }
   });
   buildRoadGrid();
-  window.SOLSPAN.roadSegments = roadSegments;
-  window.SOLSPAN.roadSamples = roadSamples;
+  S.roadSegments = roadSegments;
+  S.roadSamples = roadSamples;
   return roadSegments.length;
 }
 var roadGrid = {};
@@ -99,19 +100,25 @@ function nearestRoadInfo(x, z, full) {
 function distanceToRoad(x, z) { return nearestRoadInfo(x, z).dist; }
 function nearestRoadPoint(x, z) { var n = nearestRoadInfo(x, z); return { x: n.x, z: n.z, h: n.h, dist: n.dist }; }
 function roadRibbonGeometry(samples, width, lift, kind) {
-  var pos = [], idx = [], col = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road), cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge), cDash = new THREE.Color(kind === 'shortcut' ? '#38E8FF' : '#FFF3D6');
+  var pos = [], idx = [], col = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road),
+    cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge),
+    cDash = new THREE.Color(kind === 'shortcut' ? '#38E8FF' : '#FFF3D6'),
+    cBand = new THREE.Color('#D9A45C'), cTrack = new THREE.Color('#C99A55');
   for (var i = 0; i < samples.length; i++) {
     var s = samples[i], nx = samples[Math.min(samples.length - 1, i + 1)], pv = samples[Math.max(0, i - 1)];
     var dx = nx.x - pv.x, dz = nx.z - pv.z, len = Math.hypot(dx, dz) || 1;
     var ox = -dz / len, oz = dx / len;
     var dash = Math.floor(s.dist / 15) % 2 === 0 ? cDash : cRoad;
-    [[-width / 2 - 0.9, cEdge], [-width / 2, cRoad], [-0.65, dash], [0.65, dash], [width / 2, cRoad], [width / 2 + 0.9, cEdge]].forEach(function (e) {
+    var band = i % 2 === 0 ? cBand : cRoad, band2 = i % 2 === 0 ? cRoad : cBand;
+    [[-width / 2 - 0.9, cEdge], [-width / 2, cRoad], [-3.6, band], [-1.55, cTrack],
+     [-0.85, cRoad], [-0.65, dash], [0.65, dash], [0.85, cRoad], [1.55, cTrack],
+     [3.6, band2], [width / 2, cRoad], [width / 2 + 0.9, cEdge]].forEach(function (e) {
       var vx = s.x + ox * e[0], vz = s.z + oz * e[0];
-      pos.push(vx, window.SOLSPAN.heightAt(vx, vz) + lift, vz);
+      pos.push(vx, S.heightAt(vx, vz) + lift, vz);
       col.push(e[1].r, e[1].g, e[1].b);
     });
-    if (i > 0) for (var k = 0; k < 5; k++) {
-      var a = (i - 1) * 6 + k, b = i * 6 + k;
+    if (i > 0) for (var k = 0; k < 11; k++) {
+      var a = (i - 1) * 12 + k, b = i * 12 + k;
       idx.push(a, b, a + 1, b, b + 1, a + 1);
     }
   }
@@ -132,7 +139,7 @@ function buildRoadNetwork(scene) {
   for (var d = 65; d < ring[ring.length - 1].dist; d += 65) {
     var s = ring.find(function (q) { return q.dist >= d; }); if (s) posts.push(s);
   }
-  var postGeo = window.SOLSPAN.mergeColoredGeometries([
+  var postGeo = S.mergeColoredGeometries([
     { geo: new THREE.CylinderGeometry(0.24, 0.34, 2.2, 6), color: '#EAE4D6', y: 1.1 },
     { geo: new THREE.ConeGeometry(0.34, 0.55, 6), color: '#F5B82E', y: 2.45 }
   ]);
@@ -144,12 +151,12 @@ function buildRoadNetwork(scene) {
     var dx = nx.x - s.x, dz = nx.z - s.z, len = Math.hypot(dx, dz) || 1;
     [-7, 7].forEach(function (off, k) {
       var px = s.x + (-dz / len) * off, pz = s.z + (dx / len) * off;
-      m.makeTranslation(px, window.SOLSPAN.heightAt(px, pz), pz);
+      m.makeTranslation(px, S.heightAt(px, pz), pz);
       inst.setMatrixAt(i * 2 + k, m);
     });
   });
   inst.name = 'GoldTippedPosts65m'; group.add(inst);
-  window.SOLSPAN.postInstances = posts.length * 2;
+  S.postInstances = posts.length * 2;
   scene.add(group);
   return group;
 }
@@ -158,7 +165,7 @@ function buildForkSignposts(scene) {
   var wood = new THREE.MeshLambertMaterial({ color: '#7A4A26' });
   var board = new THREE.MeshLambertMaterial({ color: '#F2E2C4' });
   (function () {
-    var fx = -655, fz = 232, fy = window.SOLSPAN.heightAt(fx, fz);
+    var fx = -655, fz = 232, fy = S.heightAt(fx, fz);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 4.5, 7), wood);
     post.position.set(fx, fy + 2.25, fz); post.castShadow = true; group.add(post);
     [['← SHADOW CUT 460m', '#38E8FF', 4.05, -1], ['SUN RIM 940m →', '#FFD859', 3.05, 1]].forEach(function (b) {
@@ -176,7 +183,7 @@ function buildForkSignposts(scene) {
     });
   })();
   [[558, 262], [-458, -438], [14, 832]].forEach(function (p) {
-    var y = window.SOLSPAN.heightAt(p[0], p[1]);
+    var y = S.heightAt(p[0], p[1]);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 4.6, 6), wood);
     post.position.set(p[0], y + 2.3, p[1]); group.add(post);
     [-1, 1].forEach(function (dir, i) {
@@ -199,15 +206,15 @@ function updateRouteRibbon(scene, fromX, fromZ, toX, toZ) {
   var mx = fromX + dx / (Math.hypot(dx, dz) || 1) * (len / 2 + 8);
   var mz = fromZ + dz / (Math.hypot(dx, dz) || 1) * (len / 2 + 8);
   routeRibbon.scale.set(1, len, 1);
-  routeRibbon.position.set(mx, window.SOLSPAN.heightAt(mx, mz) + 0.35, mz);
+  routeRibbon.position.set(mx, S.heightAt(mx, mz) + 0.35, mz);
   routeRibbon.rotation.z = Math.atan2(dx, dz) + Math.PI;
   routeRibbon.visible = len > 12;
 }
-window.SOLSPAN.ROAD_ROUTES = ROAD_ROUTES;
-window.SOLSPAN.initRoadHeights = initRoadHeights;
-window.SOLSPAN.distanceToRoad = distanceToRoad;
-window.SOLSPAN.nearestRoadPoint = nearestRoadPoint;
-window.SOLSPAN.nearestRoadInfo = nearestRoadInfo;
-window.SOLSPAN.buildRoadNetwork = buildRoadNetwork;
-window.SOLSPAN.buildForkSignposts = buildForkSignposts;
-window.SOLSPAN.updateRouteRibbon = updateRouteRibbon;
+S.ROAD_ROUTES = ROAD_ROUTES;
+S.initRoadHeights = initRoadHeights;
+S.distanceToRoad = distanceToRoad;
+S.nearestRoadPoint = nearestRoadPoint;
+S.nearestRoadInfo = nearestRoadInfo;
+S.buildRoadNetwork = buildRoadNetwork;
+S.buildForkSignposts = buildForkSignposts;
+S.updateRouteRibbon = updateRouteRibbon;

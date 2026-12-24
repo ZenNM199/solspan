@@ -1,4 +1,5 @@
 window.SOLSPAN = window.SOLSPAN || {};
+var S = window.SOLSPAN;
 function createMissionState() {
   return {
     lit: [], litSet: {}, score: 0, startTime: performance.now(), elapsed: 0,
@@ -33,12 +34,12 @@ function showMissionBanner(missions, text) {
 function updateSolarEconomy(missions, state, dt) {
   var rate;
   if (state.boosting) rate = SOLSPAN_CONFIG.solar.boostRate;
-  else if (window.SOLSPAN.inShadow(state.x, state.z)) rate = SOLSPAN_CONFIG.solar.shadowRate;
+  else if (S.inShadow(state.x, state.z)) rate = SOLSPAN_CONFIG.solar.shadowRate;
   else rate = SOLSPAN_CONFIG.solar.sunlitRate * (missions.upgrades.charge ? 1.4 : 1);
   state.battery = Math.max(0, Math.min(state.batteryCap, state.battery + rate * dt));
   state.solarRate = rate;
   state.charging = rate > 0;
-  state.inShadowNow = window.SOLSPAN.inShadow(state.x, state.z);
+  state.inShadowNow = S.inShadow(state.x, state.z);
   return rate;
 }
 function bearingToCrown(lm) {
@@ -73,7 +74,7 @@ function collectWaystone(missions, state, w) {
   } else {
     showMissionBanner(missions, 'WAYSTONE RELIC ' + n + '/18 · +250 PTS');
   }
-  var obj = window.SOLSPAN.propObjects.waystones[w.id - 1];
+  var obj = S.propObjects.waystones[w.id - 1];
   if (obj) { obj.stone.visible = false; obj.gem.visible = false; }
   return true;
 }
@@ -91,8 +92,8 @@ function alignBeacon(missions, state, lm, scene) {
   missions.lit.push(lm.id); missions.litSet[lm.id] = true;
   var points = missions.lit.length === 1 ? SOLSPAN_CONFIG.score.beaconFirst + 150 : SOLSPAN_CONFIG.score.beacon + 50;
   missions.score += points;
-  window.SOLSPAN.lockBeaconBeam(scene, lm);
-  window.SOLSPAN.clearAimPreview(scene, lm);
+  S.lockBeaconBeam(scene, lm);
+  S.clearAimPreview(scene, lm);
   state.aimBeacon = null;
   var extra = lm.id === 'lighthouse' ? ' · SALT-BRINE SHORTCUT UNLOCKED' : ' · SKY-BEAM LIT';
   showMissionBanner(missions, 'BEACON ' + missions.lit.length + '/6 ALIGNED +' + points + extra);
@@ -113,7 +114,7 @@ function updateProximityEvents(missions, state, scene, dt) {
     }
   });
   WIND_GATES.forEach(function (gate) {
-    var obj = window.SOLSPAN.propObjects.windGates[gate.id - 1];
+    var obj = S.propObjects.windGates[gate.id - 1];
     if (obj.cooldown > 0) obj.cooldown -= dt;
     if (state.mode === 'buggy' && obj.cooldown <= 0 && Math.hypot(state.x - gate.x, state.z - gate.z) < 11) {
       state.windTimer = SOLSPAN_CONFIG.buggy.windSeconds;
@@ -136,7 +137,7 @@ function updateProximityEvents(missions, state, scene, dt) {
     }
   });
   if (state.y < -1.4) {
-    window.SOLSPAN.recoverToRoad(state);
+    S.recoverToRoad(state);
     showMissionBanner(missions, 'RECOVERING TO ROAD');
     events.push('recover');
   }
@@ -149,7 +150,7 @@ function completeSolstice(missions, state, scene) {
   missions.elapsed = (performance.now() - missions.startTime) / 1000;
   missions.medal = missions.elapsed < 600 ? 'GOLD' : missions.elapsed < 840 ? 'SILVER' : 'BRONZE';
   if (missions.waystonesFound.length >= 15) missions.medal += ' · MASTER SURVEYOR';
-  window.SOLSPAN.igniteSolsticeCrown(scene);
+  S.igniteSolsticeCrown(scene);
   showMissionBanner(missions, 'SOLSTICE IGNITION · EXPEDITION COMPLETE');
   return true;
 }
@@ -164,15 +165,15 @@ function routeChoiceFor(missions, state) {
   }
   return null;
 }
-window.SOLSPAN.createMissionState = createMissionState;
-window.SOLSPAN.updateSolarEconomy = updateSolarEconomy;
-window.SOLSPAN.updateProximityEvents = updateProximityEvents;
-window.SOLSPAN.collectWaystone = collectWaystone;
-window.SOLSPAN.alignBeacon = alignBeacon;
-window.SOLSPAN.completeSolstice = completeSolstice;
-window.SOLSPAN.nextTarget = nextTarget;
-window.SOLSPAN.cycleTarget = cycleTarget;
-window.SOLSPAN.bearingToCrown = bearingToCrown;
-window.SOLSPAN.angleDiff = angleDiff;
-window.SOLSPAN.routeChoiceFor = routeChoiceFor;
-window.SOLSPAN.showMissionBanner = showMissionBanner;
+S.createMissionState = createMissionState;
+S.updateSolarEconomy = updateSolarEconomy;
+S.updateProximityEvents = updateProximityEvents;
+S.collectWaystone = collectWaystone;
+S.alignBeacon = alignBeacon;
+S.completeSolstice = completeSolstice;
+S.nextTarget = nextTarget;
+S.cycleTarget = cycleTarget;
+S.bearingToCrown = bearingToCrown;
+S.angleDiff = angleDiff;
+S.routeChoiceFor = routeChoiceFor;
+S.showMissionBanner = showMissionBanner;
