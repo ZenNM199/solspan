@@ -114,7 +114,7 @@ function terrainColor(x, z, h) {
   var bx = x + hashNoise(x * 0.6, z * 0.6) * 75, bz = z + hashNoise(z * 0.6, x * 0.6) * 75;
   var b = biomeAt(bx, bz);
   if (h < -0.4) c = new THREE.Color(P.sea).lerp(new THREE.Color('#0A6E8C'), clamp01(-h / 14));
-  else if (h <= 1.2) c = new THREE.Color(P.foam);
+  else if (h <= 1.2 + hashNoise(x * 2.2, z * 2.2) * 2.4) c = new THREE.Color(P.foam);
   else if (h <= 3.4) c = new THREE.Color('#E8D9A8'); // sand shore
   else if (inShadow(x, z) && h < 16) c = new THREE.Color(P.canyonShadow);
   else if (b.id === 'salt') {
