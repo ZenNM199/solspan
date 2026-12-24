@@ -87,30 +87,25 @@ function buildRoadGrid() {
     }
   });
 }
-function nearestRoadInfo(x, z) {
+function nearestRoadInfo(x, z, full) {
   var best = { dist: 1e9, h: 0, x: x, z: z, kind: 'sun', route: '' };
   var cell = roadGrid[Math.floor(x / 100) + ',' + Math.floor(z / 100)] || [];
-  var pool = cell.length ? cell : roadSegments.map(function (_, i) { return i; });
+  var pool = (!full && cell.length) ? cell : roadSegments.map(function (_, i) { return i; });
   for (var pi = 0; pi < pool.length; pi++) {
     var s = roadSegments[pool[pi]];
-    if (x < s.minx || x > s.maxx || z < s.minz || z > s.maxz) continue;
+    if (!full && (x < s.minx || x > s.maxx || z < s.minz || z > s.maxz)) continue;
     var dx = s.bx - s.ax, dz = s.bz - s.az, len2 = dx * dx + dz * dz || 1;
     var t = Math.max(0, Math.min(1, ((x - s.ax) * dx + (z - s.az) * dz) / len2));
     var px = s.ax + dx * t, pz = s.az + dz * t, dd = Math.hypot(x - px, z - pz);
     if (dd < best.dist) best = { dist: dd, h: s.ah + (s.bh - s.ah) * t, x: px, z: pz, kind: s.kind, route: s.route };
   }
-  if (best.dist > 90 && pool.length !== roadSegments.length) {
-    var saved = roadGrid; roadGrid = {};
-    var full = nearestRoadInfo(x, z);
-    roadGrid = saved;
-    return full;
-  }
+  if (!full && best.dist > 60) return nearestRoadInfo(x, z, true);
   return best;
 }
 function distanceToRoad(x, z) { return nearestRoadInfo(x, z).dist; }
 function nearestRoadPoint(x, z) { var n = nearestRoadInfo(x, z); return { x: n.x, z: n.z, h: n.h, dist: n.dist }; }
 function roadRibbonGeometry(samples, width, lift) {
-  var pos = [], idx = [], col = [], cRoad = new THREE.Color('#C98F3D'), cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge);
+  var pos = [], idx = [], col = [], cRoad = new THREE.Color('#96631F'), cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge);
   for (var i = 0; i < samples.length; i++) {
     var s = samples[i], nx = samples[Math.min(samples.length - 1, i + 1)], pv = samples[Math.max(0, i - 1)];
     var dx = nx.x - pv.x, dz = nx.z - pv.z, len = Math.hypot(dx, dz) || 1;

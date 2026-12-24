@@ -110,7 +110,7 @@ function updateProximityEvents(missions, state, scene, dt) {
     }
   });
   SUN_CAIRNS.forEach(function (c) {
-    if (Math.hypot(state.x - c.x, state.z - c.z) < 8 && state.battery < state.batteryCap - 1) {
+    if (Math.hypot(state.x - c.x, state.z - c.z) < 8 && (state.battery < state.batteryCap - 1 || missions.cairnsUsed.indexOf(c.id) < 0)) {
       useSunCairn(missions, state, c); events.push('cairn');
     }
   });
@@ -128,10 +128,10 @@ function updateProximityEvents(missions, state, scene, dt) {
   // Shortcut cleared: entered a shortcut corridor and reached its far landmark area.
   SHORTCUT_ROUTES.forEach(function (route) {
     if (missions.shortcutsCleared.indexOf(route.id) >= 0) return;
-    var from = landmarkById(route.from), to = landmarkById(route.to);
-    var midX = (from.x + to.x) / 2, midZ = (from.z + to.z) / 2;
+    var from = landmarkById(route.from);
+    var midX = (from.x + route.endX) / 2, midZ = (from.z + route.endZ) / 2;
     if (Math.hypot(state.x - midX, state.z - midZ) < 90) state['inShortcut_' + route.id] = true;
-    if (state['inShortcut_' + route.id] && Math.hypot(state.x - to.x, state.z - to.z) < 70) {
+    if (state['inShortcut_' + route.id] && (Math.hypot(state.x - route.endX, state.z - route.endZ) < 70 || Math.hypot(state.x - from.x, state.z - from.z) < 70)) {
       missions.shortcutsCleared.push(route.id);
       missions.score += SOLSPAN_CONFIG.score.shortcut;
       showMissionBanner(missions, route.name.toUpperCase() + ' CLEARED · +300 PTS');

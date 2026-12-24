@@ -95,10 +95,11 @@ function buildSkyArch(lm) {
 }
 function buildAstrolabeSpire(lm) {
   var g = new THREE.Group(), P = SOLSPAN_CONFIG.palette, spinners = [];
-  g.add(cyl(7, 12, lm.height * 0.78, 8, '#F7F1DE', lm.x, lm.baseY + lm.height * 0.39, lm.z));
-  g.add(cyl(13, 16, 4, 8, P.ridgeCliff, lm.x, lm.baseY + 2, lm.z));
-  [13, 9.5, 6].forEach(function (r, i) {
-    var ring = torus(r, 0.85, P.brass, lm.x, lm.baseY + lm.height * 0.86, lm.z);
+  g.add(cyl(13, 16, lm.height * 0.4, 8, '#C85A34', lm.x, lm.baseY + lm.height * 0.2, lm.z));
+  g.add(cyl(10, 13, lm.height * 0.42, 8, '#F7F1DE', lm.x, lm.baseY + lm.height * 0.6, lm.z));
+  g.add(cyl(17, 21, 4, 8, P.ridgeCliff, lm.x, lm.baseY + 2, lm.z));
+  [16, 12, 7.5].forEach(function (r, i) {
+    var ring = torus(r, 1.15, P.brass, lm.x, lm.baseY + lm.height * 0.86, lm.z);
     ring.rotation.x = i * 0.7; ring.rotation.y = i * 1.1;
     g.add(ring); spinners.push(ring);
   });
@@ -166,7 +167,7 @@ function buildHeliostatCrown(lm) {
     g.add(petal);
     g.add(box(9.6, 3, 3.8, P.brass, lm.x + Math.cos(a) * 20, lm.baseY + lm.height * 0.8, lm.z + Math.sin(a) * 20, -a));
   }
-  var prism = new THREE.Mesh(new THREE.OctahedronGeometry(17),
+  var prism = new THREE.Mesh(new THREE.OctahedronGeometry(20),
     new THREE.MeshPhongMaterial({ color: '#FFD859', emissive: 0x997711, shininess: 120, specular: 0xFFFFFF, flatShading: true }));
   prism.position.set(lm.x, lm.baseY + lm.height * 0.78, lm.z);
   prism.scale.y = 1.7; prism.name = 'SolarPrism';
@@ -203,7 +204,8 @@ function lockBeaconBeam(scene, lm) {
   var obj = landmarkObjects[lm.id];
   if (obj.beam) return obj.beam;
   var from = new THREE.Vector3(lm.x, lm.baseY + lm.height + 6, lm.z);
-  obj.beam = beamBetween(from, crownPoint(), 1.4, '#FFB800', 0.78);
+  obj.beamGlow = beamBetween(from, crownPoint(), 2.7, '#FFD859', 0.22); scene.add(obj.beamGlow);
+  obj.beam = beamBetween(from, crownPoint(), 1.4, '#FFB800', 0.95);
   obj.beam.name = 'GoldenSkyBeam_' + lm.id;
   obj.beamCore = beamBetween(from, crownPoint(), 0.7, SOLSPAN_CONFIG.palette.beamCore, 0.95);
   scene.add(obj.beam); scene.add(obj.beamCore);

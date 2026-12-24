@@ -46,6 +46,7 @@ function initScene() {
   window.SOLSPAN.camera = camera;
   window.SOLSPAN.renderer = renderer;
   window.SOLSPAN.state = playerState;
+  window.SOLSPAN.cameraCtrl = cameraCtrl;
   window.SOLSPAN.missions = missionState;
   window.SOLSPAN.initHud();
   setTimeOfDay(0.34);
@@ -251,7 +252,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [330, playerState.y + 4.6, 640], [352, playerState.y + 17, 398]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [331, playerState.y + 5.4, 642], [338, playerState.y + 12, 505]);
   } else if (n === 2) {
     // On foot at Salt-Mirror Lighthouse balcony, 4th beam just locked, buggy parked below.
     setTimeOfDay(0.38);
@@ -261,14 +262,14 @@ function stageShowcaseShot(n) {
     playerState.x = -639; playerState.z = -533; playerState.y = 48;
     playerState.displayBattery = 78; playerState.displayRate = 6;
     playerState.yaw = Math.atan2(0 - (-632), -(-220 - (-532)));
-    playerState.buggyX = -616; playerState.buggyZ = -524; playerState.buggyYaw = 0.7;
+    playerState.buggyX = -623; playerState.buggyZ = -517; playerState.buggyYaw = 0.7;
     playerState.speed = 0; playerState.battery = 78;
     playerState.aimBeacon = 'lighthouse';
     playerState.aimAngle = window.SOLSPAN.bearingToCrown(landmarkById('lighthouse'));
     playerState.routeCardHtml = '<div class="routeTitle">MIRROR DIAL · LOCKED ON CROWN (100%)</div><div>BEACON 4/6 ALIGNED · SALT-BRINE SHORTCUT UNLOCKED</div>';
     window.SOLSPAN.showMissionBanner(missionState, 'BEACON 4/6 ALIGNED +650 · SALT-BRINE SHORTCUT UNLOCKED');
     missionState.bannerUntil = Infinity;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-659, 52, -509], [-612, 57, -550]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-666, 57, -558], [-612, 41, -503]);
   } else if (n === 3) {
     // Dusk Amber Canyon fork: route choice, shadow drain, waystone glint.
     setTimeOfDay(0.72);
@@ -283,7 +284,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 54 / 3.6; playerState.battery = 58;
     playerState.displaySpeedKmh = 54; playerState.displayBattery = 58; playerState.displayRate = -5;
     playerState.inShadowNow = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-602, playerState.y + 13, 302], [-652, playerState.y + 1, 20]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-560, playerState.y + 19, 322], [-652, playerState.y + 5, 70]);
   } else if (n === 4) {
     // World Atlas at 5/6 beacons, 11/18 waystones, 2/3 shortcuts.
     setTimeOfDay(0.34);

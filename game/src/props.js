@@ -35,15 +35,16 @@ function buildWorldProps(scene) {
   var group = new THREE.Group(); group.name = 'WorldProps';
   var P = SOLSPAN_CONFIG.palette, total = 0;
   // Pine ridge + harbor cypress: trunk and canopy as two instanced meshes.
-  var trees = scatterPoints(620, function (x, z, h) {
+  var trees = scatterPoints(430, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return (b === 'ridge' && h > 26) || (b === 'harbor' && h > 6 && h < 34);
   }, 12345, [-420, 1000, -820, 980]);
+  trees.forEach(function (p) { p.s *= 1.55; });
   group.add(instanced(new THREE.CylinderGeometry(0.32, 0.5, 3.4, 6), '#6B4423', trees, 1.7, 'PineTrunks'));
   group.add(instanced(new THREE.ConeGeometry(2.7, 8.5, 8), P.ridgePine, trees, 7.4, 'PineCanopies'));
   total += trees.length * 2;
   // Harbor houses: cream walls + terracotta pyramid roofs near the village and coast road.
-  var houses = scatterPoints(150, function (x, z, h) {
+  var houses = scatterPoints(110, function (x, z, h) {
     return window.SOLSPAN.biomeAt(x, z).id === 'harbor' && z > 480 && h > 4 && h < 30;
   }, 6789, [-420, 480, 480, 980]);
   houses.forEach(function (p) { p.s *= 1.6; });
@@ -51,7 +52,7 @@ function buildWorldProps(scene) {
   group.add(instanced(new THREE.ConeGeometry(5.6, 3.6, 4), P.harborRoof, houses, 6.8, 'HarborRoofs'));
   total += houses.length * 2;
   // Canyon + caldera rocks.
-  var rocks = scatterPoints(330, function (x, z, h) {
+  var rocks = scatterPoints(220, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return b === 'canyon' || b === 'caldera';
   }, 24680, [-1020, 300, -520, 520]);
@@ -59,7 +60,7 @@ function buildWorldProps(scene) {
   total += rocks.length;
   // Salt pools glints and harbor dock posts.
   var docks = [];
-  for (var i = 0; i < 40; i++) docks.push({ x: -90 + i * 4.6, z: 985, h: 1.5, r: 0, s: 1 });
+  for (var i = 0; i < 30; i++) docks.push({ x: -70 + i * 4.6, z: 985, h: 1.5, r: 0, s: 1 });
   group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 1.4, 'DockPosts'));
   total += docks.length;
   group.add(buildWaystones());

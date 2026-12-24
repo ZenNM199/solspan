@@ -95,7 +95,9 @@ function normalAt(x, z) {
   return { x: nx / len, y: ny / len, z: nz / len };
 }
 function terrainColor(x, z, h) {
-  var P = SOLSPAN_CONFIG.palette, b = biomeAt(x, z), c;
+  var P = SOLSPAN_CONFIG.palette, c;
+  var bx = x + hashNoise(x * 0.6, z * 0.6) * 75, bz = z + hashNoise(z * 0.6, x * 0.6) * 75;
+  var b = biomeAt(bx, bz);
   if (h < -0.4) c = new THREE.Color(P.sea).lerp(new THREE.Color('#0A6E8C'), clamp01(-h / 14));
   else if (h <= 1.2) c = new THREE.Color(P.foam);                       // foam ring band
   else if (inShadow(x, z) && h < 16) c = new THREE.Color(P.canyonShadow);
@@ -103,9 +105,9 @@ function terrainColor(x, z, h) {
     var pool = Math.sin(x * 0.021) * Math.sin(z * 0.019) > 0.62;
     c = new THREE.Color(pool ? P.saltPool : P.salt);
   } else if (b.id === 'canyon') c = new THREE.Color(h > 55 ? P.canyonTerrace : P.canyonWall);
-  else if (b.id === 'ridge') c = new THREE.Color(h > 82 ? '#CFC4A8' : '#3E8F46');
-  else if (b.id === 'caldera') c = new THREE.Color(h > 118 ? '#565E70' : P.basalt);
-  else c = new THREE.Color(h > 30 ? '#D9BE7E' : '#CDB87F').lerp(new THREE.Color('#5E9E4E'), 0.35 + clamp01((h - 8) / 40) * 0.4);
+  else if (b.id === 'ridge') c = new THREE.Color(h > 82 ? '#B8A888' : '#2F7A38');
+  else if (b.id === 'caldera') c = new THREE.Color(Math.floor(h / 16) % 2 === 0 ? '#4A5262' : '#333A48').lerp(new THREE.Color(P.brass), h > 122 ? 0.22 : 0.05);
+  else c = new THREE.Color(h > 30 ? '#C9A961' : '#BFA15E').lerp(new THREE.Color('#3E7D32'), 0.58 + clamp01((h - 8) / 40) * 0.3);
   var shade = 0.8 + clamp01(h / 150) * 0.16 + hashNoise(x * 3, z * 3) * 0.035;
   return [Math.min(1, c.r * shade), Math.min(1, c.g * shade), Math.min(1, c.b * shade)];
 }

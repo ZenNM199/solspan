@@ -68,7 +68,7 @@ function drawLandmarksOnMap(ctx, size, missions, withLabels, fontPx) {
     ctx.lineWidth = 2; ctx.strokeStyle = '#0C1420'; ctx.stroke();
     if (withLabels) {
       ctx.font = '700 ' + fontPx + 'px system-ui, sans-serif';
-      var label = lm.name, w = ctx.measureText(label).width + 12;
+      var label = lm.short, w = ctx.measureText(label).width + 12;
       var lx = Math.max(4, Math.min(size - w - 4, p[0] - w / 2));
       var ly = Math.max(4, p[1] - fontPx - 14);
       ctx.fillStyle = 'rgba(12,20,32,0.82)';
@@ -124,7 +124,7 @@ function renderWorldAtlas(canvas, missions, state) {
     ctx.beginPath(); ctx.arc(p[0], p[1], found ? 5 : 3.4, 0, Math.PI * 2);
     ctx.fillStyle = found ? '#FFD859' : 'rgba(191,246,255,0.75)'; ctx.fill();
   });
-  drawLandmarksOnMap(ctx, size, missions, true, 14);
+  drawLandmarksOnMap(ctx, size, missions, true, 16);
   drawPlayerOnMap(ctx, size, state);
   ctx.restore();
   // Compass rose + scale bar 0-500-1000 m.

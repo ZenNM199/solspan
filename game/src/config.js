@@ -66,9 +66,9 @@ var SUN_CAIRNS = [
 // 3 wind-boost gates on the Pine Wind-Ridge shortcut.
 var WIND_GATES = [[565, 140], [610, -40], [645, -230]].map(function (p, i) { return { id: i + 1, x: p[0], z: p[1] }; });
 var SHORTCUT_ROUTES = [
-  { id: 'shadow', name: 'Amber Shadow Cut', label: 'SHADOW CUT', from: 'arch', to: 'monolith', length: 460, sunLength: 940, solar: -28, sunSolar: 18, sunLabel: 'SUN RIM ROAD' },
-  { id: 'salt', name: 'Salt-Brine Sprint', label: 'SALT-BRINE SPRINT', from: 'lighthouse', to: 'crown', length: 510, sunLength: 1040, solar: 12, sunSolar: 18, sunLabel: 'NORTH SUN ROAD' },
-  { id: 'wind', name: 'Pine Wind-Ridge', label: 'PINE WIND-RIDGE', from: 'astrolabe', to: 'mills', length: 640, sunLength: 980, solar: 18, sunSolar: 18, sunLabel: 'VALLEY SUN ROAD' }
+  { id: 'shadow', name: 'Amber Shadow Cut', label: 'SHADOW CUT', from: 'arch', to: 'monolith', endX: -720, endZ: -40, length: 460, sunLength: 940, solar: -28, sunSolar: 18, sunLabel: 'SUN RIM ROAD' },
+  { id: 'salt', name: 'Salt-Brine Sprint', label: 'SALT-BRINE SPRINT', from: 'lighthouse', to: 'crown', endX: -220, endZ: -240, length: 510, sunLength: 1040, solar: 12, sunSolar: 18, sunLabel: 'NORTH SUN ROAD' },
+  { id: 'wind', name: 'Pine Wind-Ridge', label: 'PINE WIND-RIDGE', from: 'astrolabe', to: 'mills', endX: 660, endZ: -360, length: 640, sunLength: 980, solar: 18, sunSolar: 18, sunLabel: 'VALLEY SUN ROAD' }
 ];
 function landmarkById(id) { for (var i = 0; i < LANDMARKS.length; i++) if (LANDMARKS[i].id === id) return LANDMARKS[i]; return null; }
 function beaconLandmarks() { return LANDMARKS.filter(function (l) { return l.beacon > 0; }); }
