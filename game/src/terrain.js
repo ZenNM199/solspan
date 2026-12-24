@@ -1,5 +1,5 @@
 // SOLSPAN terrain: procedural height, biome classification, shadow canyon, land + ocean meshes.
-// World 2400x2400 m, sea y=0, island radius ~1020 m, caldera peak 145 m, canyon floor 6 m.
+// World 2400x2400 m, sea y=0, caldera peak 145 m, canyon floor 6 m.
 window.SOLSPAN = window.SOLSPAN || {};
 function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 function smoothstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -60,8 +60,16 @@ function baseHeight(x, z) {
   var spawnD = Math.hypot(x - 0, z - 910);
   h = lerp(h, 12, (1 - smoothstep(40, 190, spawnD)) * 0.9);
   // Suncoast bay: turquoise inlet west of the cover road, foam ring at its shore.
-  var bayD = Math.pow((x - 215) / 175, 2) + Math.pow((z - 495) / 135, 2);
-  if (bayD < 1.6) h = lerp(h, -6, (1 - smoothstep(0.5, 1.5, bayD)) * 0.96);
+  var bayD = Math.pow((x - 350) / 240, 2) + Math.pow((z - 645) / 172, 2);
+  if (bayD < 1.6) { // causeway: never flood Sun Ring corridor / cover headland
+    var rd = 1e9, seg = [[170, 660, 345, 615], [345, 615, 520, 340]];
+    for (var si = 0; si < 2; si++) { var e = seg[si], dx = e[2] - e[0], dz = e[3] - e[1];
+      var t = clamp01(((x - e[0]) * dx + (z - e[1]) * dz) / (dx * dx + dz * dz));
+      rd = Math.min(rd, Math.hypot(x - e[0] - dx * t, z - e[1] - dz * t)); }
+    var pd = Math.min(Math.hypot(x - 475, z - 640), Math.hypot(x - 430, z - 560),
+      Math.hypot(x - 400, z - 520), Math.hypot(x - 210, z - 700));
+    h = lerp(h, -6, (1 - smoothstep(0.5, 1.5, bayD)) * 0.96 * smoothstep(9, 30, rd) *
+      smoothstep(10, 30, pd)); }
   // Amber Canyon: 65 m terracotta walls either side of a 6 m shadow floor.
   var sd = distToShadowLine(x, z);
   if (canyonW > 0.05 && z > -120 && z < 500) {

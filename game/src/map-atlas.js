@@ -1,5 +1,5 @@
 // SOLSPAN map: minimap + World Atlas baked 1:1 from heightAt/biomeAt/inShadow (384x384 grid).
-// Roads, shortcuts, golden beams, 7 landmarks, buggy and player are drawn over the same bake.
+// Roads, beams, landmarks drawn over the same bake.
 window.SOLSPAN = window.SOLSPAN || {};
 var bakedMapCanvas = null;
 function worldToMap(x, z, size) {

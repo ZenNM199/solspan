@@ -1,5 +1,5 @@
 // SOLSPAN audio: pure WebAudio synthesis, no files, no network.
-// Solar motor hum, wind, footsteps, beacon lock chord, waystone chime, wind-gate whoosh.
+// Motor hum, wind, footsteps, lock chord, chime, whoosh.
 window.SOLSPAN = window.SOLSPAN || {};
 var audioCtx = null, motorOsc = null, motorGain = null, windGain = null, masterGain = null;
 function initAudio() {
