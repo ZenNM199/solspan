@@ -16,7 +16,7 @@ function bakeWorldMapCanvas() {
       var x = px / grid * 2400 - 1200, z = py / grid * 2400 - 1200;
       var h = window.SOLSPAN.baseHeight(x, z);
       var c = window.SOLSPAN.terrainColor(x, z, h);
-      // Elevation contour shading from the same height function as the 3D mesh.
+      // Elevation contour shading from.
       var contour = (Math.floor(h / 18) % 2 === 0) ? 1 : 0.93;
       var i = (py * grid + px) * 4;
       img.data[i] = Math.min(255, c[0] * 255 * contour);

@@ -228,7 +228,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
     rig.userData.arms[1].rotation.x = state.aimBeacon ? -1.5 : swing * 0.8;
   }
   rig.userData.scarf.rotation.x = Math.sin(time * 7) * 0.18 - Math.min(0.5, Math.abs(state.speed) * 0.02);
-  // Rear-wheel dust above 25 km/h or hard cornering.
+  // Rear-wheel dust above 25 km/h or.
   if (state.mode === 'buggy' && (Math.abs(state.speed) * 3.6 > 25 || Math.abs(state.steer) > 0.7)) {
     var puff = u.dust[u.dustIndex++ % u.dust.length];
     puff.life = 1; puff.mesh.visible = true;

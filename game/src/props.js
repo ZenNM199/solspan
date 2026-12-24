@@ -106,7 +106,7 @@ function buildWorldProps(scene) {
     new THREE.MeshLambertMaterial({ color: '#9A6A3A' }));
   planks.position.set(356, 3.1, 523); planks.rotation.y = 0.06; planks.name = 'BayDockPlanks';
   group.add(planks);
-  // Fork waystone 5.2 m at the Amber Canyon fork left edge.
+  // Fork waystone.
   var forkStone = new THREE.Mesh(new THREE.BoxGeometry(1.7, 5.2, 0.9),
     new THREE.MeshPhongMaterial({ color: '#2AC4D6', emissive: 0x0B5566, shininess: 80, flatShading: true }));
   var fsY = window.SOLSPAN.heightAt(-678, 218);
@@ -150,7 +150,7 @@ function buildWorldProps(scene) {
   ].map(function (b) { return { x: b[0], z: b[1], h: 0, y: 0.25, r: b[2], s: b[3] }; });
   group.add(instanced(boatGeo, '#FFFFFF', boats, 0, 'BaySailboats'));
   total += boats.length;
-  // Harbor market tents east of the cover road: fill the ochre foreground.
+  // Harbor market tents.
   var tentGeo = window.SOLSPAN.mergeColoredGeometries([
     { geo: new THREE.BoxGeometry(5.4, 2.6, 5.4), color: '#FFF3DC', y: 1.3 },
     { geo: new THREE.ConeGeometry(4.6, 3.4, 4), color: '#FFFFFF', y: 4.3, ry: Math.PI / 4 },
@@ -164,6 +164,35 @@ function buildWorldProps(scene) {
   group.add(instanced(tentGeo, '#FFFFFF', tents, 0, 'HarborMarketTents',
     ['#E85D8A', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59', '#D93A2B']));
   total += tents.length;
+  // Market bunting.
+  var penGeo = new THREE.ConeGeometry(1.15, 2.3, 3);
+  penGeo.rotateZ(Math.PI); penGeo.scale(1, 1, 0.16);
+  var pens = [], poles = [];
+  for (var bs = 0; bs < 6; bs++) {
+    var bx = 398 + bs * 8, bz = 612 - bs * 30;
+    poles.push({ x: bx, z: bz, h: window.SOLSPAN.heightAt(bx, bz), r: 0, s: 1 });
+    poles.push({ x: bx + 36, z: bz - 20, h: window.SOLSPAN.heightAt(bx + 36, bz - 20), r: 0, s: 1 });
+    for (var bp = 0; bp < 13; bp++) {
+      var bt = (bp + 0.5) / 13, px = bx + 36 * bt, pz = bz - 20 * bt;
+      pens.push({ x: px, z: pz, h: 0, r: 0.5, s: 1.5,
+        y: window.SOLSPAN.heightAt(px, pz) + 8.6 - Math.sin(bt * Math.PI) * 1.7 });
+    }
+  }
+  group.add(instanced(new THREE.CylinderGeometry(0.14, 0.18, 9, 6), '#7A4A26', poles, 4.5, 'BuntingPoles'));
+  group.add(instanced(penGeo, '#FFFFFF', pens, 0, 'MarketBunting',
+    ['#E85D8A', '#FFD859', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59']));
+  total += pens.length + poles.length;
+  // Bay sun glitter.
+  var glit = [], grnd = seededRandom(24601);
+  for (var gi = 0; gi < 90; gi++) {
+    var gx = 30 + grnd() * 300, gz = 410 + grnd() * 260;
+    if (window.SOLSPAN.heightAt(gx, gz) > 0.4) continue;
+    glit.push({ x: gx, z: gz, h: 0, y: 0.42, r: grnd() * 6.28, s: 0.7 + grnd() * 1.5 });
+  }
+  var glitGeo = new THREE.CircleGeometry(1.7, 8); glitGeo.rotateX(-Math.PI / 2);
+  group.add(instanced(glitGeo, '#FFFFFF', glit, 0, 'BaySunGlitter',
+    ['#FFF6C8', '#EAFBFF', '#FFE98A', '#C8F4FF']));
+  total += glit.length;
   group.add(buildWaystones());
   group.add(buildSunCairns());
   group.add(buildWindGates());

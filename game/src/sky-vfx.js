@@ -87,7 +87,7 @@ function beamCylinder(a, b, radius, color, opacity) {
   mesh.userData.baseOpacity = opacity;
   return mesh;
 }
-// 3 concentric cylinders + flare spheres at both ends
+// 3 concentric cylinders + flare.
 function createVolumetricSunbeam(a, b, flareScale) {
   var group = new THREE.Group(); group.name = 'VolumetricSunbeam';
   group.add(beamCylinder(a, b, 1.1, '#FFFCE8', 0.95));   // white core
@@ -156,4 +156,4 @@ window.SOLSPAN.createVolumetricSunbeam = createVolumetricSunbeam;
 window.SOLSPAN.updateSkyLighting = updateSkyLighting;
 window.SOLSPAN.spawnDustBurst = spawnDustBurst;
 window.SOLSPAN.updateSunbeamPulse = updateSunbeamPulse;
-// Merged/additive geometry only: no shaders
+// Merged/additive geometry only.

@@ -130,7 +130,7 @@ function buildRoadNetwork(scene) {
     var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24, route.kind), mat); // branch offset +0.24, no Z-fight
     mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh);
   });
-  // Gold-tipped stone posts 2.2 m tall every 65 m
+  // Gold-tipped posts.
   var ring = roadSamples.sunring, posts = [];
   for (var d = 65; d < ring[ring.length - 1].dist; d += 65) {
     var s = ring.find(function (q) { return q.dist >= d; }); if (s) posts.push(s);
@@ -160,7 +160,7 @@ function buildForkSignposts(scene) {
   var group = new THREE.Group(); group.name = 'ForkSignposts';
   var wood = new THREE.MeshLambertMaterial({ color: '#7A4A26' });
   var board = new THREE.MeshLambertMaterial({ color: '#F2E2C4' });
-  // Amber Canyon fork: 4.5 m wooden signpost
+  // Amber Canyon fork.
   (function () {
     var fx = -655, fz = 232, fy = window.SOLSPAN.heightAt(fx, fz);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 4.5, 7), wood);
@@ -192,7 +192,7 @@ function buildForkSignposts(scene) {
   scene.add(group);
   return group;
 }
-// Glowing guide ribbon toward the active target
+// Guide ribbon.
 var routeRibbon = null;
 function updateRouteRibbon(scene, fromX, fromZ, toX, toZ) {
   if (!routeRibbon) {

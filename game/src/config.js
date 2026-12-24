@@ -41,7 +41,7 @@ var BIOMES = [
   { id: 'ridge', name: 'EMERALD PINE RIDGE', x0: 220, x1: 1000, z0: -820, z1: 440, elev: [24, 112], ground: '#56A65A', accent: '#1E5941' },
   { id: 'caldera', name: 'OBSIDIAN CALDERA', cx: 0, cz: -220, radius: 300, elev: [55, 145], ground: '#3E4454', accent: '#F5B82E' }
 ];
-// 7 landmarks: coordinates, base elevation and height are exac
+// 7 landmarks.
 var LANDMARKS = [
   { id: 'harbor', name: 'Harbor Sundial Gate', short: 'Harbor Sundial', x: 0, z: 740, baseY: 14, height: 48, beacon: 1, kind: 'sundial' },
   { id: 'arch', name: 'Terracotta Sky-Arch', short: 'Terracotta Arch', x: -560, z: 420, baseY: 36, height: 62, beacon: 2, kind: 'skyarch' },
@@ -51,17 +51,17 @@ var LANDMARKS = [
   { id: 'monolith', name: 'Canyon Monolith Bridge', short: 'Canyon Monolith', x: -720, z: -40, baseY: 54, height: 64, beacon: 6, kind: 'monolith' },
   { id: 'crown', name: 'Great Heliostat Crown', short: 'Crown', x: 0, z: -220, baseY: 145, height: 110, beacon: 0, kind: 'crown' }
 ];
-// 18 waystone relics, 4.5 m turquoise monoliths at scenic edges.
+// 18 waystone relics.
 var WAYSTONES = [
   [-120, 860], [210, 700], [430, 560], [-330, 640], [-700, 470], [-620, 180],
   [-760, -160], [-520, -420], [-820, -700], [-300, -760], [90, -640], [420, -560],
   [700, -120], [610, 90], [760, 300], [400, 520], [-90, 300], [150, -60]
 ].map(function (p, i) { return { id: i + 1, x: p[0], z: p[1], height: 4.5 }; });
-// 6 roadside sun-cairns: full charge + reveal shortcut line on the atlas.
+// 6 roadside sun-cairns.
 var SUN_CAIRNS = [
   [60, 800], [-420, 500], [-680, 120], [-460, -470], [560, 40], [180, -300]
 ].map(function (p, i) { return { id: i + 1, x: p[0], z: p[1] }; });
-// 3 wind-boost gates on the Pine Wind-Ridge shortcut.
+// 3 wind gates.
 var WIND_GATES = [[565, 140], [610, -40], [645, -230]].map(function (p, i) { return { id: i + 1, x: p[0], z: p[1] }; });
 var SHORTCUT_ROUTES = [
   { id: 'shadow', name: 'Amber Shadow Cut', label: 'SHADOW CUT', from: 'arch', to: 'monolith', endX: -720, endZ: -40, length: 460, sunLength: 940, solar: -28, sunSolar: 18, sunLabel: 'SUN RIM ROAD' },

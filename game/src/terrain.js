@@ -37,7 +37,7 @@ function biomeAt(x, z) {
 function baseHeight(x, z) {
   var r = Math.hypot(x, z);
   var th = Math.atan2(z, x);
-  // Coast radius per rejudge: 3 deep bays + 2 firm headlands
+  // Coast radius per rejudge.
   var coastR = 960 + 115 * Math.sin(3 * th - 0.4) + 75 * Math.cos(5 * th + 0.8) + 45 * Math.sin(2 * th + 1.2);
   var coast = 1 - smoothstep(coastR - 90, coastR + 90, r);
   var lagoon = Math.exp(-(Math.pow(x + 760, 2) + Math.pow(z + 760, 2)) / (2 * 190 * 190));
@@ -79,7 +79,7 @@ function baseHeight(x, z) {
   var terraced = Math.round(cone / 14) * 14;
   h = Math.max(h, lerp(cone, terraced, 0.35) * (1 - smoothstep(430, 620, dc)) + h * smoothstep(430, 620, dc));
   if (dc < 70) h = lerp(h, 145, 1 - smoothstep(24, 70, dc));
-  // Landmark pads at locked base elevations.
+  // Landmark pads at locked base.
   for (var i = 0; i < LANDMARKS.length; i++) {
     var lm = LANDMARKS[i]; if (lm.id === 'crown') continue;
     var dd = Math.hypot(x - lm.x, z - lm.z);
@@ -153,7 +153,7 @@ function buildOceanMesh(scene) {
   scene.add(mesh);
   return mesh;
 }
-// Gradient sky dome: zenith -> horizon -> warm fog band
+// Gradient sky dome.
 function buildSkyDome(scene) {
   var geo = new THREE.SphereGeometry(3400, 24, 14);
   var mat = new THREE.ShaderMaterial({

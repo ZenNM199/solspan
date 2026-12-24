@@ -23,9 +23,9 @@ function torus(r, tube, color, x, y, z) {
     new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0xFFE9A8 }));
   m.position.set(x, y, z); m.castShadow = true; return m;
 }
-// Wide stone ramp (3.6 m, max 22 deg) with visual steps only:
+// Wide stone ramp (3.
 function buildRamp(group, lm, dirX, dirZ, topY) {
-  // Wide stone ramp (3.6 m) with visual step blocks
+  // Wide stone ramp (3.
   var run = 44, rise = Math.max(4, topY - lm.baseY);
   var len = Math.hypot(run, rise), ang = Math.atan2(rise, run);
   var midX = lm.x + dirX * 26, midZ = lm.z + dirZ * 26;
@@ -302,7 +302,7 @@ function updateLandmarkAnimations(time, litIds) {
       obj.orb.scale.setScalar(pulse);
       obj.halo.scale.setScalar(pulse * (1 + Math.sin(time * 2.1) * 0.12));
     }
-    // beam pulse lives in sky-vfx updateSunbeamPulse (3 additive layers + flares)
+    // beam pulse lives in sky-vfx.
   });
 }
 window.SOLSPAN.landmarkObjects = landmarkObjects;

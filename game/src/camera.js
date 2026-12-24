@@ -1,5 +1,5 @@
 // SOLSPAN camera.
-// Foot: 5.8 m behind, 2.7 m up, +0.9 m right shoulder. FOV 54, boost widens to 60.
+// Foot.
 window.SOLSPAN = window.SOLSPAN || {};
 function createCameraController(camera) {
   return {

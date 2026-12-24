@@ -124,7 +124,7 @@ function updateProximityEvents(missions, state, scene, dt) {
       events.push('wind');
     }
   });
-  // Shortcut cleared: entered a shortcut corridor and reached it
+  // Shortcut cleared.
   SHORTCUT_ROUTES.forEach(function (route) {
     if (missions.shortcutsCleared.indexOf(route.id) >= 0) return;
     var from = landmarkById(route.from);
@@ -156,7 +156,7 @@ function completeSolstice(missions, state, scene) {
   return true;
 }
 function routeChoiceFor(missions, state) {
-  // Forks: Amber Canyon fork, Pine ridge fork, salt fork.
+  // Forks.
   var forks = [
     { x: -660, z: 230, target: 'CANYON MONOLITH', route: SHORTCUT_ROUTES[0] },
     { x: 545, z: 250, target: 'AQUEDUCT MILLS', route: SHORTCUT_ROUTES[2] },
