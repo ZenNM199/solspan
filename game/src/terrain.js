@@ -13,7 +13,7 @@ function boxWeight(x, z, x0, x1, z0, z1, feather) {
   return smoothstep(x0 - feather, x0 + feather, x) * (1 - smoothstep(x1 - feather, x1 + feather, x)) *
          smoothstep(z0 - feather, z0 + feather, z) * (1 - smoothstep(z1 - feather, z1 + feather, z));
 }
-// Distance to the Amber Shadow Cut centreline (arch -> monolith through the canyon floor).
+// Distance to the Amber Shadow Cut centreline (arch -> monolit
 var SHADOW_LINE = [[-560, 420], [-625, 300], [-655, 170], [-690, 60], [-720, -40]];
 function distToShadowLine(x, z) {
   var best = 1e9;
@@ -39,7 +39,7 @@ function biomeAt(x, z) {
 function baseHeight(x, z) {
   var r = Math.hypot(x, z);
   var th = Math.atan2(z, x);
-  // Coast radius per rejudge: 3 deep bays + 2 firm headlands, never a plain circle.
+  // Coast radius per rejudge: 3 deep bays + 2 firm headlands
   var coastR = 960 + 115 * Math.sin(3 * th - 0.4) + 75 * Math.cos(5 * th + 0.8) + 45 * Math.sin(2 * th + 1.2);
   var coast = 1 - smoothstep(coastR - 90, coastR + 90, r);
   var lagoon = Math.exp(-(Math.pow(x + 760, 2) + Math.pow(z + 760, 2)) / (2 * 190 * 190));
@@ -59,8 +59,9 @@ function baseHeight(x, z) {
   h = lerp(h, 15 + hashNoise(x, z) * 6 + Math.max(0, 700 - z) * 0.012, harborW * 0.75);
   var spawnD = Math.hypot(x - 0, z - 910);
   h = lerp(h, 12, (1 - smoothstep(40, 190, spawnD)) * 0.9);
-  // Suncoast bay: turquoise inlet west of the cover road, foam ring at its shore.
-  var bayD = Math.pow((x - 290) / 295, 2) + Math.pow((z - 615) / 205, 2);
+  // Suncoast bay: turquoise inlet west of the cover road
+  var bayD = Math.pow((x - 250) / 340, 2) + Math.pow((z - 560) / 250, 2);
+  bayD *= 1 + hashNoise(x * 6, z * 6) * 0.3; // organic shore
   if (bayD < 1.6) { // causeway: never flood Sun Ring corridor / cover headland
     var rd = 1e9, seg = [[170, 660, 345, 615], [345, 615, 520, 340]];
     for (var si = 0; si < 2; si++) { var e = seg[si], dx = e[2] - e[0], dz = e[3] - e[1];
@@ -91,7 +92,7 @@ function baseHeight(x, z) {
   }
   return h;
 }
-// Final height: base terrain flattened toward the road spline (design risk fix #1).
+// Final height: base terrain flattened toward the road spline
 function heightAt(x, z) {
   var h = baseHeight(x, z);
   if (window.SOLSPAN.roadSegments && window.SOLSPAN.roadSegments.length) {
@@ -116,7 +117,7 @@ function terrainColor(x, z, h) {
   else if (h <= 1.2) c = new THREE.Color(P.foam);                       // foam ring band
   else if (inShadow(x, z) && h < 16) c = new THREE.Color(P.canyonShadow);
   else if (b.id === 'salt') {
-    // 3 organic ellipse salt lakes (140x65, 110x50, 90x42 m), warm salt at edges.
+    // 3 organic ellipse salt lakes (140x65
     var lakes = [[-760, -650, 70, 32.5], [-430, -760, 55, 25], [-320, -430, 45, 21]];
     var pool = lakes.some(function (L) {
       return Math.pow((x - L[0]) / L[2], 2) + Math.pow((z - L[1]) / L[3], 2) < 1;
@@ -157,7 +158,7 @@ function buildOceanMesh(scene) {
   scene.add(mesh);
   return mesh;
 }
-// Gradient sky dome: zenith -> horizon -> warm fog band, day and dusk uniforms.
+// Gradient sky dome: zenith -> horizon -> warm fog band
 function buildSkyDome(scene) {
   var geo = new THREE.SphereGeometry(3400, 24, 14);
   var mat = new THREE.ShaderMaterial({

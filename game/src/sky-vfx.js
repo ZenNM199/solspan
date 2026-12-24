@@ -7,8 +7,8 @@ function skySeeded(seed) {
   var s = seed >>> 0;
   return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
-// Merge transformed geometries into one vertex-coloured geometry (no addon needed).
-// parts: [{geo, color, x,y,z, rx,ry,rz, sx,sy,sz}] — one draw call per merged mesh.
+// Merge transformed geometries into one vertex-coloured geomet
+// parts: [{geo, color, x,y,z, rx,ry,rz, sx,sy,sz}] — one draw
 function mergeColoredGeometries(parts) {
   var pos = [], nor = [], col = [];
   parts.forEach(function (p) {
@@ -91,7 +91,7 @@ function beamCylinder(a, b, radius, color, opacity) {
   mesh.userData.baseOpacity = opacity;
   return mesh;
 }
-// 3 concentric cylinders + flare spheres at both ends, exactly per rejudge numbers.
+// 3 concentric cylinders + flare spheres at both ends
 function createVolumetricSunbeam(a, b, flareScale) {
   var group = new THREE.Group(); group.name = 'VolumetricSunbeam';
   group.add(beamCylinder(a, b, 1.1, '#FFFCE8', 0.95));   // white core
@@ -161,4 +161,4 @@ window.SOLSPAN.createVolumetricSunbeam = createVolumetricSunbeam;
 window.SOLSPAN.updateSkyLighting = updateSkyLighting;
 window.SOLSPAN.spawnDustBurst = spawnDustBurst;
 window.SOLSPAN.updateSunbeamPulse = updateSunbeamPulse;
-// Merged/additive geometry only: no shaders, no downloads, no instance cost.
+// Merged/additive geometry only: no shaders

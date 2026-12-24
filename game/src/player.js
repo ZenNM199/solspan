@@ -48,7 +48,7 @@ function createSolarBuggy() {
   var wheel2 = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.06, 8, 20),
     new THREE.MeshLambertMaterial({ color: '#3E4454' }));
   wheel2.position.set(0, 1.42, -0.28); wheel2.rotation.x = -0.5; body.add(wheel2);
-  // Solar sail low behind the seat, never over or covering the driver (Hermes risk 3).
+  // Solar sail low behind the seat
   var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail);
   [-0.82, 0.82].forEach(function (off) {
     sail.add(part(new THREE.BoxGeometry(1.05, 0.08, 1.05), '#1E88E5', off, 0, 0));
@@ -157,7 +157,7 @@ function updateFootPhysics(state, input, dt, camYaw) {
   state.x = Math.max(-1150, Math.min(1150, state.x));
   state.z = Math.max(-1150, Math.min(1150, state.z));
   var ground = window.SOLSPAN.heightAt(state.x, state.z);
-  // Landmark balcony / dial terraces: standing near a dial lifts the surveyor to its terrace.
+  // Landmark balcony / dial terraces: standing near a dial lifts
   if (state.terraceY != null && Math.hypot(state.x - state.terraceX, state.z - state.terraceZ) < 17) {
     ground = Math.max(ground, state.terraceY);
   }

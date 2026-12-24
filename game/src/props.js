@@ -68,7 +68,7 @@ function houseGeometry() {
 function buildWorldProps(scene) {
   var group = new THREE.Group(); group.name = 'WorldProps';
   var total = 0;
-  // 3-tier pines (3 canopy greens) on the ridge, slim cypress at Suncoast Harbor.
+  // 3-tier pines (3 canopy greens) on the ridge
   var trees = scatterPoints(340, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return (b === 'ridge' && h > 26) || (b === 'harbor' && h > 6 && h < 34);
@@ -83,7 +83,7 @@ function buildWorldProps(scene) {
   });
   if (cypress.length) group.add(instanced(cypressGeometry(), '#3B7A4A', cypress, 0, 'HarborCypress'));
   total += trees.length;
-  // Mediterranean harbor houses near the village, bay shore and coast road.
+  // Mediterranean harbor houses near the village
   var houses = scatterPoints(84, function (x, z, h) {
     return window.SOLSPAN.biomeAt(x, z).id === 'harbor' && z > 430 && h > 4 && h < 30;
   }, 6789, [-420, 560, 430, 980]);
@@ -91,7 +91,7 @@ function buildWorldProps(scene) {
   group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'MediterraneanHouses',
     ['#FFFFFF', '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4']));
   total += houses.length;
-  // Canyon + caldera rocks, base locked 0.35 m into the ground, never floating.
+  // Canyon + caldera rocks, base locked 0.35 m into the ground,
   var rocks = scatterPoints(120, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return b === 'canyon' || b === 'caldera';
@@ -121,6 +121,18 @@ function buildWorldProps(scene) {
     new THREE.MeshBasicMaterial({ color: '#38E8FF', transparent: true, opacity: 0.22,
       blending: THREE.AdditiveBlending, depthWrite: false }));
   forkHalo.position.set(-678, fsY + 5.6, 218); group.add(forkHalo);
+  // Shore rocks: organic bay waterline.
+  var shore = [], srnd = seededRandom(13579);
+  for (var si2 = 0; si2 < 44; si2++) {
+    var ang = Math.PI * (0.55 + srnd() * 1.15);
+    var sx = 250 + Math.cos(ang) * 300 * (0.92 + srnd() * 0.16);
+    var sz = 560 + Math.sin(ang) * 220 * (0.92 + srnd() * 0.16);
+    if (window.SOLSPAN.distanceToRoad(sx, sz) < 16) continue;
+    var ss = 0.8 + srnd() * 1.1;
+    shore.push({ x: sx, z: sz, h: 0, y: Math.max(window.SOLSPAN.heightAt(sx, sz), -0.5) + 1.4 * ss, r: srnd() * 6.28, s: ss });
+  }
+  group.add(instanced(new THREE.DodecahedronGeometry(1.9, 0), '#8A7A66', shore, 0, 'BayShoreRocks'));
+  total += shore.length;
   group.add(buildWaystones());
   group.add(buildSunCairns());
   group.add(buildWindGates());

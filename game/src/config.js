@@ -42,7 +42,7 @@ var BIOMES = [
   { id: 'ridge', name: 'EMERALD PINE RIDGE', x0: 220, x1: 1000, z0: -820, z1: 440, elev: [24, 112], ground: '#56A65A', accent: '#1E5941' },
   { id: 'caldera', name: 'OBSIDIAN CALDERA', cx: 0, cz: -220, radius: 300, elev: [55, 145], ground: '#3E4454', accent: '#F5B82E' }
 ];
-// 7 landmarks: coordinates, base elevation and height are exact design values.
+// 7 landmarks: coordinates, base elevation and height are exac
 var LANDMARKS = [
   { id: 'harbor', name: 'Harbor Sundial Gate', short: 'Harbor Sundial', x: 0, z: 740, baseY: 14, height: 48, beacon: 1, kind: 'sundial' },
   { id: 'arch', name: 'Terracotta Sky-Arch', short: 'Terracotta Arch', x: -560, z: 420, baseY: 36, height: 62, beacon: 2, kind: 'skyarch' },

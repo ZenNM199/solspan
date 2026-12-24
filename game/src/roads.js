@@ -3,7 +3,7 @@
 window.SOLSPAN = window.SOLSPAN || {};
 var ROAD_WIDTH = 11;
 // Control points per route. The Sun Ring links all 6 outer beacons in a loop;
-// two spiral branches climb the Obsidian Caldera from south (0,120) and west (-220,-240).
+// two spiral branches climb the Obsidian Caldera from south (0
 var ROAD_ROUTES = [
   { id: 'sunring', name: 'The Sun Ring', kind: 'sun', closed: true, points: [
     [0, 910], [0, 740], [170, 660], [345, 615], [520, 340], [640, 60], [660, -360],
@@ -43,7 +43,7 @@ function sampleRoute(route) {
   }
   return out;
 }
-// Heights come from terrain baseHeight, smoothed along the route so ribbons never float or sink.
+// Heights come from terrain baseHeight
 function initRoadHeights() {
   roadSegments = [];
   ROAD_ROUTES.forEach(function (route) {
@@ -133,7 +133,7 @@ function buildRoadNetwork(scene) {
     var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24), mat); // branch offset +0.24, no Z-fight
     mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh);
   });
-  // Gold-tipped stone posts 2.2 m tall every 65 m, both sides of the Sun Ring.
+  // Gold-tipped stone posts 2.2 m tall every 65 m
   var ring = roadSamples.sunring, posts = [];
   for (var d = 65; d < ring[ring.length - 1].dist; d += 65) {
     var s = ring.find(function (q) { return q.dist >= d; }); if (s) posts.push(s);
@@ -163,7 +163,7 @@ function buildForkSignposts(scene) {
   var group = new THREE.Group(); group.name = 'ForkSignposts';
   var wood = new THREE.MeshLambertMaterial({ color: '#7A4A26' });
   var board = new THREE.MeshLambertMaterial({ color: '#F2E2C4' });
-  // Amber Canyon fork: 4.5 m wooden signpost, two contrast arrow boards with text.
+  // Amber Canyon fork: 4.5 m wooden signpost
   (function () {
     var fx = -655, fz = 232, fy = window.SOLSPAN.heightAt(fx, fz);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 4.5, 7), wood);
@@ -195,7 +195,7 @@ function buildForkSignposts(scene) {
   scene.add(group);
   return group;
 }
-// Glowing guide ribbon toward the active target, updated as the player moves.
+// Glowing guide ribbon toward the active target
 var routeRibbon = null;
 function updateRouteRibbon(scene, fromX, fromZ, toX, toZ) {
   if (!routeRibbon) {

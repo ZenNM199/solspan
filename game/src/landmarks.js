@@ -24,9 +24,9 @@ function torus(r, tube, color, x, y, z) {
     new THREE.MeshPhongMaterial({ color: color, shininess: 70, specular: 0xFFE9A8 }));
   m.position.set(x, y, z); m.castShadow = true; return m;
 }
-// Wide stone ramp (3.6 m, max 22 deg) with visual steps only: collision is the smooth slope.
+// Wide stone ramp (3.6 m, max 22 deg) with visual steps only:
 function buildRamp(group, lm, dirX, dirZ, topY) {
-  // Wide stone ramp (3.6 m) with visual step blocks, smooth slope collision in play.
+  // Wide stone ramp (3.6 m) with visual step blocks
   var run = 44, rise = Math.max(4, topY - lm.baseY);
   var len = Math.hypot(run, rise), ang = Math.atan2(rise, run);
   var midX = lm.x + dirX * 26, midZ = lm.z + dirZ * 26;

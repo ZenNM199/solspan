@@ -125,7 +125,7 @@ function updateProximityEvents(missions, state, scene, dt) {
       events.push('wind');
     }
   });
-  // Shortcut cleared: entered a shortcut corridor and reached its far landmark area.
+  // Shortcut cleared: entered a shortcut corridor and reached it
   SHORTCUT_ROUTES.forEach(function (route) {
     if (missions.shortcutsCleared.indexOf(route.id) >= 0) return;
     var from = landmarkById(route.from);
