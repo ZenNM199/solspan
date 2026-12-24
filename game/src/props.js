@@ -1,4 +1,3 @@
-// SOLSPAN props.
 window.SOLSPAN = window.SOLSPAN || {};
 var propObjects = { waystones: [], cairns: [], windGates: [] };
 function seededRandom(seed) {
@@ -65,7 +64,7 @@ function houseGeometry() {
   ]);
 }
 function buildWorldProps(scene) {
-  var group = new THREE.Group(); group.name = 'WorldProps';
+  var group = new THREE.Group(); group.name = 'WorldProps'; var hAt = window.SOLSPAN.heightAt;
   var total = 0;
   var trees = scatterPoints(340, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
@@ -92,7 +91,7 @@ function buildWorldProps(scene) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return b === 'canyon' || b === 'caldera';
   }, 24680, [-1020, 300, -520, 520]);
-  rocks.forEach(function (p) { p.y = window.SOLSPAN.heightAt(p.x, p.z) + 2.6 * p.s - 0.35; });
+  rocks.forEach(function (p) { p.y = hAt(p.x, p.z) + 2.6 * p.s - 0.35; });
   group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38', rocks, 0, 'CanyonRocks'));
   total += rocks.length;
   var docks = [];
@@ -106,10 +105,9 @@ function buildWorldProps(scene) {
     new THREE.MeshLambertMaterial({ color: '#9A6A3A' }));
   planks.position.set(356, 3.1, 523); planks.rotation.y = 0.06; planks.name = 'BayDockPlanks';
   group.add(planks);
-  // Fork waystone.
   var forkStone = new THREE.Mesh(new THREE.BoxGeometry(1.7, 5.2, 0.9),
     new THREE.MeshPhongMaterial({ color: '#2AC4D6', emissive: 0x0B5566, shininess: 80, flatShading: true }));
-  var fsY = window.SOLSPAN.heightAt(-678, 218);
+  var fsY = hAt(-678, 218);
   forkStone.position.set(-678, fsY + 2.6, 218); forkStone.rotation.y = 0.6;
   forkStone.name = 'ForkWaystone52m'; forkStone.castShadow = true; group.add(forkStone);
   var forkHalo = new THREE.Mesh(new THREE.SphereGeometry(2.6, 14, 10),
@@ -123,7 +121,7 @@ function buildWorldProps(scene) {
     var sz = 560 + Math.sin(ang) * 220 * (0.92 + srnd() * 0.16);
     if (window.SOLSPAN.distanceToRoad(sx, sz) < 16) continue;
     var ss = 0.8 + srnd() * 1.1;
-    shore.push({ x: sx, z: sz, h: 0, y: Math.max(window.SOLSPAN.heightAt(sx, sz), -0.5) + 1.4 * ss, r: srnd() * 6.28, s: ss });
+    shore.push({ x: sx, z: sz, h: 0, y: Math.max(hAt(sx, sz), -0.5) + 1.4 * ss, r: srnd() * 6.28, s: ss });
   }
   group.add(instanced(new THREE.DodecahedronGeometry(1.9, 0), '#8A7A66', shore, 0, 'BayShoreRocks'));
   total += shore.length;
@@ -150,7 +148,6 @@ function buildWorldProps(scene) {
   ].map(function (b) { return { x: b[0], z: b[1], h: 0, y: 0.25, r: b[2], s: b[3] }; });
   group.add(instanced(boatGeo, '#FFFFFF', boats, 0, 'BaySailboats'));
   total += boats.length;
-  // Harbor market tents.
   var tentGeo = window.SOLSPAN.mergeColoredGeometries([
     { geo: new THREE.BoxGeometry(5.4, 2.6, 5.4), color: '#FFF3DC', y: 1.3 },
     { geo: new THREE.ConeGeometry(4.6, 3.4, 4), color: '#FFFFFF', y: 4.3, ry: Math.PI / 4 },
@@ -161,38 +158,61 @@ function buildWorldProps(scene) {
     var d = window.SOLSPAN.distanceToRoad(x, z); return d > 17 && d < 52;
   }, 424242, [395, 580, 430, 625]);
   tents.forEach(function (p) { p.s *= 2.45; });
+  [[387,591,2.0],[400,568,2.2],[414,544,2.1],[428,520,1.9]].forEach(function (p) {
+    tents.push({ x: p[0], z: p[1], h: hAt(p[0], p[1]), r: 0.5, s: p[2] }); });
   group.add(instanced(tentGeo, '#FFFFFF', tents, 0, 'HarborMarketTents',
     ['#E85D8A', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59', '#D93A2B']));
   total += tents.length;
-  // Market bunting.
-  var penGeo = new THREE.ConeGeometry(1.15, 2.3, 3);
+  var crates = [];
+  for (var ci = 0; ci < 18; ci++) { var cx2 = 372 + ci * 4.2 + (ci % 3) * 5, cz2 = 600 - ci * 5.0;
+    crates.push({ x: cx2, z: cz2, h: hAt(cx2, cz2) + 1.1, r: ci * 0.7, s: 1.9 + (ci % 3) * 0.5 }); }
+  group.add(instanced(new THREE.BoxGeometry(2.3, 2.3, 2.3), '#FFFFFF', crates, 0, 'Crates',
+    ['#C97B3D', '#E85D8A', '#2AC4D6', '#FFD859', '#3B8B59']));
+  total += crates.length;
+  var umbGeo = window.SOLSPAN.mergeColoredGeometries([
+    { geo: new THREE.CylinderGeometry(0.14, 0.18, 7.5, 6), color: '#7A4A26', y: 3.75 },
+    { geo: new THREE.ConeGeometry(5.2, 1.9, 9), color: '#FFFFFF', y: 7.9 }]);
+  var umbs = [[392,586],[407,561],[422,537],[437,513],[380,598]].map(function (p) {
+    return { x: p[0], z: p[1], h: hAt(p[0], p[1]), r: 0.4, s: 1.35 }; });
+  group.add(instanced(umbGeo, '#FFFFFF', umbs, 0, 'Umbrellas',
+    ['#D93A2B', '#FFD859', '#2AC4D6', '#E85D8A', '#FF8A3D']));
+  total += umbs.length;
+  var penGeo = new THREE.ConeGeometry(1.8, 3.6, 3);
   penGeo.rotateZ(Math.PI); penGeo.scale(1, 1, 0.16);
   var pens = [], poles = [];
   for (var bs = 0; bs < 6; bs++) {
-    var bx = 398 + bs * 8, bz = 612 - bs * 30;
-    poles.push({ x: bx, z: bz, h: window.SOLSPAN.heightAt(bx, bz), r: 0, s: 1 });
-    poles.push({ x: bx + 36, z: bz - 20, h: window.SOLSPAN.heightAt(bx + 36, bz - 20), r: 0, s: 1 });
+    var bx = 380 + bs * 9, bz = 602 - bs * 28;
+    poles.push({ x: bx, z: bz, h: hAt(bx, bz), r: 0, s: 1 });
+    poles.push({ x: bx + 36, z: bz - 20, h: hAt(bx + 36, bz - 20), r: 0, s: 1 });
     for (var bp = 0; bp < 13; bp++) {
       var bt = (bp + 0.5) / 13, px = bx + 36 * bt, pz = bz - 20 * bt;
-      pens.push({ x: px, z: pz, h: 0, r: 0.5, s: 1.5,
-        y: window.SOLSPAN.heightAt(px, pz) + 8.6 - Math.sin(bt * Math.PI) * 1.7 });
+      pens.push({ x: px, z: pz, h: 0, r: 0.5, s: 2.1,
+        y: hAt(px, pz) + 10.6 - Math.sin(bt * Math.PI) * 2.1 });
     }
   }
-  group.add(instanced(new THREE.CylinderGeometry(0.14, 0.18, 9, 6), '#7A4A26', poles, 4.5, 'BuntingPoles'));
+  group.add(instanced(new THREE.CylinderGeometry(0.16, 0.2, 11.5, 6), '#7A4A26', poles, 5.75, 'BuntingPoles'));
   group.add(instanced(penGeo, '#FFFFFF', pens, 0, 'MarketBunting',
     ['#E85D8A', '#FFD859', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59']));
   total += pens.length + poles.length;
-  // Bay sun glitter.
   var glit = [], grnd = seededRandom(24601);
   for (var gi = 0; gi < 90; gi++) {
     var gx = 30 + grnd() * 300, gz = 410 + grnd() * 260;
-    if (window.SOLSPAN.heightAt(gx, gz) > 0.4) continue;
+    if (hAt(gx, gz) > 0.4) continue;
     glit.push({ x: gx, z: gz, h: 0, y: 0.42, r: grnd() * 6.28, s: 0.7 + grnd() * 1.5 });
   }
   var glitGeo = new THREE.CircleGeometry(1.7, 8); glitGeo.rotateX(-Math.PI / 2);
   group.add(instanced(glitGeo, '#FFFFFF', glit, 0, 'BaySunGlitter',
     ['#FFF6C8', '#EAFBFF', '#FFE98A', '#C8F4FF']));
   total += glit.length;
+  var spits = [[292,576,1.9],[252,562,1.6],[308,545,1.45],[214,548,1.7],[332,528,1.3],[176,530,1.5],[262,512,1.2]
+    ].map(function (p) { return { x: p[0], z: p[1], h: 0, y: 0.5, r: p[0] * 0.01, s: p[2] }; });
+  var spitGeo = new THREE.CircleGeometry(9, 11); spitGeo.rotateX(-Math.PI / 2);
+  group.add(instanced(spitGeo, '#FFFFFF', spits.map(function (p) {
+    return { x: p.x, z: p.z, h: 0, y: 0.34, r: p.r, s: p.s * 1.45 }; }), 0, 'Foam2'));
+  group.add(instanced(spitGeo, '#F2D492', spits, 0, 'Spits'));
+  group.add(instanced(new THREE.DodecahedronGeometry(2.1, 0), '#8A7A66', spits.map(function (p) {
+    return { x: p.x + 7, z: p.z - 4, h: 0, y: 1.1, r: p.r * 3, s: p.s }; }), 0, 'Rocks2'));
+  total += spits.length * 3;
   group.add(buildWaystones());
   group.add(buildSunCairns());
   group.add(buildWindGates());

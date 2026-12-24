@@ -1,4 +1,3 @@
-// SOLSPAN main.
 window.SOLSPAN = window.SOLSPAN || {};
 var scene, camera, renderer, sunLight, hemiLight, skyDome, oceanMesh;
 var playerState, missionState, cameraCtrl, surveyorRig, solarBuggy;
@@ -13,7 +12,6 @@ function initScene() {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = THREE.PCFShadowMap;
-  // No sRGB output wash.
   document.getElementById('game').appendChild(renderer.domElement);
   hemiLight = new THREE.HemisphereLight(SOLSPAN_CONFIG.light.hemiSky, SOLSPAN_CONFIG.light.hemiGround, SOLSPAN_CONFIG.light.hemiIntensity);
   scene.add(hemiLight);
@@ -107,7 +105,6 @@ function interact() {
     if (window.SOLSPAN.toggleMountMode(playerState)) window.SOLSPAN.playMountClick();
     return;
   }
-  // On foot.
   if (missionState.lit.length >= 6 && Math.hypot(playerState.x - 0, playerState.z - (-220)) < 42) {
     if (window.SOLSPAN.completeSolstice(missionState, playerState, scene)) {
       window.SOLSPAN.playVictoryFanfare();
@@ -244,7 +241,6 @@ function stageShowcaseShot(n) {
   document.getElementById('intro').style.display = 'none';
   resetForShot();
   if (n === 1) {
-    // Cover.
     setTimeOfDay(0.34);
     lightBeacons(['harbor', 'arch']);
     missionState.score = 1550; missionState.targetId = 'astrolabe';
@@ -261,7 +257,6 @@ function stageShowcaseShot(n) {
     playerState.inShadowNow = false; playerState.charging = true;
     window.SOLSPAN.setShowcaseCamera(cameraCtrl, [356, playerState.y + 2.80, 615], [370, playerState.y + 11, 432]);
   } else if (n === 2) {
-    // On foot, lighthouse balcony, 4th.
     setTimeOfDay(0.38);
     lightBeacons(['harbor', 'arch', 'astrolabe', 'lighthouse']);
     missionState.score = 3100; missionState.targetId = 'mills';
@@ -279,7 +274,6 @@ function stageShowcaseShot(n) {
     window.SOLSPAN.aimMirrorBeam(scene, landmarkById('lighthouse'), playerState.aimAngle);
     window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-637.5, 49.6, -523.5], [-613, 53.5, -540]);
   } else if (n === 3) {
-    // Dusk canyon fork.
     setTimeOfDay(0.72);
     lightBeacons(['harbor', 'arch']);
     missionState.score = 1900; missionState.targetId = 'monolith';
@@ -300,7 +294,6 @@ function stageShowcaseShot(n) {
     playerState.inShadowNow = true;
     window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-636.5, playerState.y + 3.7, 250.5], [-662, playerState.y + 12, 180]);
   } else if (n === 4) {
-    // World Atlas at 5/6 beacons, 11/18.
     setTimeOfDay(0.34);
     lightBeacons(['harbor', 'arch', 'astrolabe', 'mills', 'lighthouse']);
     missionState.score = 4200; missionState.targetId = 'monolith';

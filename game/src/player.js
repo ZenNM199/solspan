@@ -1,4 +1,3 @@
-// SOLSPAN player.
 window.SOLSPAN = window.SOLSPAN || {};
 function part(geo, color, x, y, z) {
   var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color }));
@@ -34,16 +33,16 @@ function createPlayerRig() {
 function createSolarBuggy() {
   var P = SOLSPAN_CONFIG.palette;
   var buggy = new THREE.Group(); buggy.name = 'SOL4SolarSailBuggy';
-  var body = new THREE.Group(); body.name = 'BuggyBody'; body.position.y = 0.12; buggy.add(body); // chassis +0.12, tyres touch road
+  var body = new THREE.Group(); body.name = 'BuggyBody'; body.position.y = 0.12; buggy.add(body);
   body.add(part(new THREE.BoxGeometry(2.2, 0.55, 3.8), P.buggy, 0, 0.72, 0));
-  body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25)); // nose
+  body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25));
   [-1.02, 1.02].forEach(function (off) {
     body.add(part(new THREE.BoxGeometry(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35));
     var rail = part(new THREE.CylinderGeometry(0.07, 0.07, 2.3, 6), '#3E4454', off, 1.85, 0.3);
     rail.rotation.x = Math.PI / 2; body.add(rail);
   });
-  body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#24365E', 0, 1.28, 1.05)); // seat back
-  body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95), '#24365E', 0, 0.98, 0.62)); // seat
+  body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#24365E', 0, 1.28, 1.05));
+  body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95), '#24365E', 0, 0.98, 0.62));
   var wheel2 = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.06, 8, 20),
     new THREE.MeshLambertMaterial({ color: '#3E4454' }));
   wheel2.position.set(0, 1.42, -0.28); wheel2.rotation.x = -0.5; body.add(wheel2);
@@ -216,7 +215,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
     rig.rotation.set(0, 0, 0);
     if (rig.parent !== u.body) u.body.add(rig);
     rig.userData.legs.forEach(function (leg) { leg.rotation.x = -1.25; });
-    rig.userData.arms.forEach(function (arm) { arm.rotation.x = -55 * Math.PI / 180; }); // hands on wheel
+    rig.userData.arms.forEach(function (arm) { arm.rotation.x = -55 * Math.PI / 180; });
   } else {
     if (rig.parent !== window.SOLSPAN.scene) window.SOLSPAN.scene.add(rig);
     rig.position.set(state.x, state.y, state.z);
@@ -228,7 +227,6 @@ function syncPlayerMeshes(state, rig, buggy, time) {
     rig.userData.arms[1].rotation.x = state.aimBeacon ? -1.5 : swing * 0.8;
   }
   rig.userData.scarf.rotation.x = Math.sin(time * 7) * 0.18 - Math.min(0.5, Math.abs(state.speed) * 0.02);
-  // Rear-wheel dust above 25 km/h or.
   if (state.mode === 'buggy' && (Math.abs(state.speed) * 3.6 > 25 || Math.abs(state.steer) > 0.7)) {
     var puff = u.dust[u.dustIndex++ % u.dust.length];
     puff.life = 1; puff.mesh.visible = true;

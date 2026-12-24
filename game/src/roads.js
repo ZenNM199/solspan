@@ -1,4 +1,3 @@
-// SOLSPAN roads.
 window.SOLSPAN = window.SOLSPAN || {};
 var ROAD_WIDTH = 11;
 var ROAD_ROUTES = [
@@ -17,8 +16,8 @@ var ROAD_ROUTES = [
   { id: 'wind', name: 'Pine Wind-Ridge', kind: 'shortcut', closed: false, points: [
     [520, 340], [565, 140], [610, -40], [645, -230], [660, -360]] }
 ];
-var roadSegments = [];   // {ax,az,bx,bz,ah,bh,kind,route,minx,maxx,minz,maxz}
-var roadSamples = {};    // route id -> [{x,z,h,dist}]
+var roadSegments = [];  
+var roadSamples = {};   
 function catmull(p0, p1, p2, p3, t) {
   var t2 = t * t, t3 = t2 * t;
   return [0.5 * ((2 * p1[0]) + (-p0[0] + p2[0]) * t + (2 * p0[0] - 5 * p1[0] + 4 * p2[0] - p3[0]) * t2 + (-p0[0] + 3 * p1[0] - 3 * p2[0] + p3[0]) * t3),
@@ -40,7 +39,6 @@ function sampleRoute(route) {
   }
   return out;
 }
-// Heights come from terrain baseHeight
 function initRoadHeights() {
   roadSegments = [];
   ROAD_ROUTES.forEach(function (route) {
@@ -125,12 +123,11 @@ function roadRibbonGeometry(samples, width, lift, kind) {
 }
 function buildRoadNetwork(scene) {
   var group = new THREE.Group(); group.name = 'SunRingRoads';
-  var mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); // flat ochre #E5B869 exactly, no light wash
+  var mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   ROAD_ROUTES.forEach(function (route) {
-    var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24, route.kind), mat); // branch offset +0.24, no Z-fight
+    var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24, route.kind), mat);
     mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh);
   });
-  // Gold-tipped posts.
   var ring = roadSamples.sunring, posts = [];
   for (var d = 65; d < ring[ring.length - 1].dist; d += 65) {
     var s = ring.find(function (q) { return q.dist >= d; }); if (s) posts.push(s);
@@ -160,7 +157,6 @@ function buildForkSignposts(scene) {
   var group = new THREE.Group(); group.name = 'ForkSignposts';
   var wood = new THREE.MeshLambertMaterial({ color: '#7A4A26' });
   var board = new THREE.MeshLambertMaterial({ color: '#F2E2C4' });
-  // Amber Canyon fork.
   (function () {
     var fx = -655, fz = 232, fy = window.SOLSPAN.heightAt(fx, fz);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 4.5, 7), wood);
@@ -192,7 +188,6 @@ function buildForkSignposts(scene) {
   scene.add(group);
   return group;
 }
-// Guide ribbon.
 var routeRibbon = null;
 function updateRouteRibbon(scene, fromX, fromZ, toX, toZ) {
   if (!routeRibbon) {

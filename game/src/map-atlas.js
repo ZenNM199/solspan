@@ -1,4 +1,3 @@
-// SOLSPAN map-atlas.
 window.SOLSPAN = window.SOLSPAN || {};
 var bakedMapCanvas = null;
 function worldToMap(x, z, size) {
@@ -16,7 +15,6 @@ function bakeWorldMapCanvas() {
       var x = px / grid * 2400 - 1200, z = py / grid * 2400 - 1200;
       var h = window.SOLSPAN.baseHeight(x, z);
       var c = window.SOLSPAN.terrainColor(x, z, h);
-      // Elevation contour shading from.
       var contour = (Math.floor(h / 18) % 2 === 0) ? 1 : 0.93;
       var i = (py * grid + px) * 4;
       img.data[i] = Math.min(255, c[0] * 255 * contour);
@@ -72,7 +70,7 @@ function drawLandmarksOnMap(ctx, size, missions, withLabels, fontPx) {
       var ly = Math.max(4, p[1] - fontPx - 14);
       ctx.fillStyle = 'rgba(12,20,32,0.82)';
       ctx.beginPath();
-      if (ctx.roundRect) ctx.roundRect(lx, ly, w, fontPx + 8, 6); else ctx.rect(lx, ly, w, fontPx + 8); // pad 4px 10px
+      if (ctx.roundRect) ctx.roundRect(lx, ly, w, fontPx + 8, 6); else ctx.rect(lx, ly, w, fontPx + 8);
       ctx.fill();
       ctx.fillStyle = '#FFF6E0'; ctx.textBaseline = 'middle';
       ctx.fillText(label, lx + 10, ly + (fontPx + 8) / 2);
@@ -126,7 +124,6 @@ function renderWorldAtlas(canvas, missions, state) {
   drawLandmarksOnMap(ctx, size, missions, true, 17);
   drawPlayerOnMap(ctx, size, state);
   ctx.restore();
-  // Compass rose + scale bar 0-500-1000 m.
   var cx = size - 52, cy = 52;
   ctx.beginPath(); ctx.arc(cx, cy, 30, 0, Math.PI * 2);
   ctx.fillStyle = 'rgba(12,20,32,0.78)'; ctx.fill();

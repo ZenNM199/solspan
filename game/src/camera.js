@@ -1,5 +1,3 @@
-// SOLSPAN camera.
-// Foot.
 window.SOLSPAN = window.SOLSPAN || {};
 function createCameraController(camera) {
   return {
@@ -55,7 +53,7 @@ function updateHorizonCamera(ctrl, state, dt) {
   var camX = px - Math.sin(yaw) * dist + Math.cos(yaw) * shoulder;
   var camZ = pz + Math.cos(yaw) * dist + Math.sin(yaw) * shoulder;
   var camY = py + height + ctrl.orbitPitch * 7;
-  camY = Math.max(camY, window.SOLSPAN.heightAt(camX, camZ) + 1.6); // anti-clip
+  camY = Math.max(camY, window.SOLSPAN.heightAt(camX, camZ) + 1.6);
   cam.position.lerp(new THREE.Vector3(camX, camY, camZ), Math.min(1, dt * 6 + 0.25));
   var lookX = px + Math.sin(yaw) * (state.mode === 'buggy' ? C.lookAhead : 9);
   var lookZ = pz - Math.cos(yaw) * (state.mode === 'buggy' ? C.lookAhead : 9);

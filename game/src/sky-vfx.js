@@ -1,4 +1,3 @@
-// SOLSPAN sky-vfx.
 window.SOLSPAN = window.SOLSPAN || {};
 var skyVfxState = { clouds: null, sun: null, halos: [], beams: [], dust: [], dustIndex: 0 };
 function skySeeded(seed) {
@@ -31,10 +30,10 @@ function buildCloudLayer(scene) {
   var rnd = skySeeded(90210), parts = [];
   for (var i = 0; i < 16; i++) {
     var ang = i / 16 * Math.PI * 2 + rnd() * 0.35;
-    var rad = 500 + rnd() * 800;                       // radius 500-1300 m
+    var rad = 500 + rnd() * 800;                      
     var cx = Math.cos(ang) * rad, cz = Math.sin(ang) * rad;
-    var cy = 230 + rnd() * 80;                         // y = 230-310 m
-    var puffs = 3 + Math.floor(rnd() * 3);             // 3-5 per cluster
+    var cy = 230 + rnd() * 80;                        
+    var puffs = 3 + Math.floor(rnd() * 3);            
     for (var j = 0; j < puffs; j++) {
       var pr = 26 + rnd() * 34;
       parts.push({
@@ -87,12 +86,11 @@ function beamCylinder(a, b, radius, color, opacity) {
   mesh.userData.baseOpacity = opacity;
   return mesh;
 }
-// 3 concentric cylinders + flare.
 function createVolumetricSunbeam(a, b, flareScale) {
   var group = new THREE.Group(); group.name = 'VolumetricSunbeam';
-  group.add(beamCylinder(a, b, 1.1, '#FFFCE8', 0.95));   // white core
-  group.add(beamCylinder(a, b, 3.2, '#FFD859', 0.55));   // gold sheath
-  group.add(beamCylinder(a, b, 6.8, '#FFAE2B', 0.20));   // warm aura
+  group.add(beamCylinder(a, b, 1.1, '#FFFCE8', 0.95));  
+  group.add(beamCylinder(a, b, 3.2, '#FFD859', 0.55));  
+  group.add(beamCylinder(a, b, 6.8, '#FFAE2B', 0.20));  
   [[a, 9 * (flareScale || 1)], [b, 18 * (flareScale || 1)]].forEach(function (f) {
     var flare = new THREE.Mesh(new THREE.SphereGeometry(f[1], 18, 14),
       new THREE.MeshBasicMaterial({ color: '#FFD859', transparent: true, opacity: 0.65,
@@ -100,6 +98,16 @@ function createVolumetricSunbeam(a, b, flareScale) {
     flare.position.copy(f[0]); flare.userData.baseOpacity = 0.65;
     flare.name = 'BeamFlare'; group.add(flare);
   });
+  var motes = new THREE.InstancedMesh(new THREE.SphereGeometry(3.4, 8, 6),
+    new THREE.MeshBasicMaterial({ color: '#FFE98A', transparent: true, opacity: 0.9,
+      blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 36);
+  var mm = new THREE.Matrix4(), mr = skySeeded(777);
+  for (var mi = 0; mi < 36; mi++) {
+    var mt = (mi + 0.5) / 36, mp = a.clone().lerp(b, mt);
+    mp.x += (mr() - 0.5) * 5; mp.y += (mr() - 0.5) * 5; mp.z += (mr() - 0.5) * 5;
+    var ms = 0.7 + mr() * 0.9; mm.makeScale(ms, ms, ms); mm.setPosition(mp);
+    motes.setMatrixAt(mi, mm); }
+  motes.name = 'BeamGoldMotes'; group.add(motes);
   skyVfxState.beams.push(group);
   return group;
 }
@@ -156,4 +164,3 @@ window.SOLSPAN.createVolumetricSunbeam = createVolumetricSunbeam;
 window.SOLSPAN.updateSkyLighting = updateSkyLighting;
 window.SOLSPAN.spawnDustBurst = spawnDustBurst;
 window.SOLSPAN.updateSunbeamPulse = updateSunbeamPulse;
-// Merged/additive geometry only.

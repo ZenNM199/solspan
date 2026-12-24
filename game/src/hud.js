@@ -1,4 +1,3 @@
-// SOLSPAN hud.
 window.SOLSPAN = window.SOLSPAN || {};
 var hudEls = {};
 function el(id) { return document.getElementById(id); }

@@ -1,4 +1,3 @@
-// SOLSPAN terrain.
 window.SOLSPAN = window.SOLSPAN || {};
 function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 function smoothstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -37,7 +36,6 @@ function biomeAt(x, z) {
 function baseHeight(x, z) {
   var r = Math.hypot(x, z);
   var th = Math.atan2(z, x);
-  // Coast radius per rejudge.
   var coastR = 960 + 115 * Math.sin(3 * th - 0.4) + 75 * Math.cos(5 * th + 0.8) + 45 * Math.sin(2 * th + 1.2);
   var coast = 1 - smoothstep(coastR - 90, coastR + 90, r);
   var lagoon = Math.exp(-(Math.pow(x + 760, 2) + Math.pow(z + 760, 2)) / (2 * 190 * 190));
@@ -49,17 +47,15 @@ function baseHeight(x, z) {
   var canyonW = boxWeight(x, z, -1020, -240, -340, 520, 150);
   hills += canyonW * (30 + Math.abs(hashNoise(x * 0.8, z * 0.8)) * 26);
   var h = hills * coast - (1 - coast) * 16;
-  // Mirror Salt Flats: near-flat 1.5-10 m.
   var saltW = boxWeight(x, z, -940, -140, -960, -280, 130);
   h = lerp(h, 4.5 + hashNoise(x * 2, z * 2) * 1.6, saltW * 0.92);
   var harborW = boxWeight(x, z, -420, 480, 320, 980, 150);
   h = lerp(h, 15 + hashNoise(x, z) * 6 + Math.max(0, 700 - z) * 0.012, harborW * 0.75);
   var spawnD = Math.hypot(x - 0, z - 910);
   h = lerp(h, 12, (1 - smoothstep(40, 190, spawnD)) * 0.9);
-  // Suncoast bay inlet
   var bayD = Math.pow((x - 250) / 340, 2) + Math.pow((z - 560) / 250, 2);
   bayD *= 1 + hashNoise(x * 6, z * 6) * 0.45;
-  if (bayD < 1.6) { // causeway: never flood Sun Ring corridor / cover headland
+  if (bayD < 1.6) {
     var rd = 1e9, seg = [[170, 660, 345, 615], [345, 615, 520, 340]];
     for (var si = 0; si < 2; si++) { var e = seg[si], dx = e[2] - e[0], dz = e[3] - e[1];
       var t = clamp01(((x - e[0]) * dx + (z - e[1]) * dz) / (dx * dx + dz * dz));
@@ -79,7 +75,6 @@ function baseHeight(x, z) {
   var terraced = Math.round(cone / 14) * 14;
   h = Math.max(h, lerp(cone, terraced, 0.35) * (1 - smoothstep(430, 620, dc)) + h * smoothstep(430, 620, dc));
   if (dc < 70) h = lerp(h, 145, 1 - smoothstep(24, 70, dc));
-  // Landmark pads at locked base.
   for (var i = 0; i < LANDMARKS.length; i++) {
     var lm = LANDMARKS[i]; if (lm.id === 'crown') continue;
     var dd = Math.hypot(x - lm.x, z - lm.z);
@@ -109,10 +104,9 @@ function terrainColor(x, z, h) {
   var b = biomeAt(bx, bz);
   if (h < -0.4) c = new THREE.Color(P.sea).lerp(new THREE.Color('#0A6E8C'), clamp01(-h / 14));
   else if (h <= 1.2 + hashNoise(x * 2.2, z * 2.2) * 2.4) c = new THREE.Color(P.foam);
-  else if (h <= 3.4) c = new THREE.Color('#E8D9A8'); // sand shore
+  else if (h <= 3.4) c = new THREE.Color('#E8D9A8');
   else if (inShadow(x, z) && h < 16) c = new THREE.Color(P.canyonShadow);
   else if (b.id === 'salt') {
-    // 3 organic ellipse salt lakes (140x65
     var lakes = [[-760, -650, 70, 32.5], [-430, -760, 55, 25], [-320, -430, 45, 21]];
     var pool = lakes.some(function (L) {
       return Math.pow((x - L[0]) / L[2], 2) + Math.pow((z - L[1]) / L[3], 2) < 1;
@@ -153,7 +147,6 @@ function buildOceanMesh(scene) {
   scene.add(mesh);
   return mesh;
 }
-// Gradient sky dome.
 function buildSkyDome(scene) {
   var geo = new THREE.SphereGeometry(3400, 24, 14);
   var mat = new THREE.ShaderMaterial({
