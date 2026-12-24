@@ -260,7 +260,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [352, playerState.y + 9, 628], [415, playerState.y + 5, 340]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [355, playerState.y + 7, 624], [375, playerState.y + 6, 320]);
   } else if (n === 2) {
     // On foot, lighthouse balcony, 4th beam locked, buggy parked below.
     setTimeOfDay(0.38);
@@ -299,7 +299,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 54 / 3.6; playerState.battery = 58;
     playerState.displaySpeedKmh = 54; playerState.displayBattery = 58; playerState.displayRate = -5;
     playerState.inShadowNow = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-634, playerState.y + 4.5, 256], [-664, playerState.y + 14, 176]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-635, playerState.y + 4.2, 254], [-663, playerState.y + 13, 178]);
   } else if (n === 4) {
     // World Atlas at 5/6 beacons, 11/18 waystones, 2/3 shortcuts.
     setTimeOfDay(0.34);
