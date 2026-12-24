@@ -1,14 +1,10 @@
 // SOLSPAN sky-vfx: stylized sky, 3D clouds, sun disc, volumetric sunbeams, dust.
-// File ke-13 per rejudge Hermes: 16 cloud clusters, sun azimuth -38 deg elevation
-// +24 deg, beams are 3 concentric additive cylinders with tower flare spheres.
 window.SOLSPAN = window.SOLSPAN || {};
 var skyVfxState = { clouds: null, sun: null, halos: [], beams: [], dust: [], dustIndex: 0 };
 function skySeeded(seed) {
   var s = seed >>> 0;
   return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 }
-// Merge transformed geometries into one vertex-coloured geomet
-// parts: [{geo, color, x,y,z, rx,ry,rz, sx,sy,sz}] — one draw
 function mergeColoredGeometries(parts) {
   var pos = [], nor = [], col = [];
   parts.forEach(function (p) {
@@ -125,7 +121,6 @@ function updateSunbeamPulse(time) {
     }
   });
 }
-// Dusk: sun sinks and warms, clouds take the orange band, halos strengthen.
 function updateSkyLighting(dusk) {
   if (skyVfxState.sun) {
     var az = (-38 - dusk * 26) * Math.PI / 180, el = (24 - dusk * 17) * Math.PI / 180;

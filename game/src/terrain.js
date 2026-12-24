@@ -1,5 +1,4 @@
 // SOLSPAN terrain: procedural height, biome classification, shadow canyon, land + ocean meshes.
-// World 2400x2400 m, sea y=0, caldera peak 145 m, canyon floor 6 m.
 window.SOLSPAN = window.SOLSPAN || {};
 function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 function smoothstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -13,7 +12,6 @@ function boxWeight(x, z, x0, x1, z0, z1, feather) {
   return smoothstep(x0 - feather, x0 + feather, x) * (1 - smoothstep(x1 - feather, x1 + feather, x)) *
          smoothstep(z0 - feather, z0 + feather, z) * (1 - smoothstep(z1 - feather, z1 + feather, z));
 }
-// Distance to the Amber Shadow Cut centreline (arch -> monolit
 var SHADOW_LINE = [[-560, 420], [-625, 300], [-655, 170], [-690, 60], [-720, -40]];
 function distToShadowLine(x, z) {
   var best = 1e9;
@@ -54,7 +52,6 @@ function baseHeight(x, z) {
   // Mirror Salt Flats: near-flat 1.5-10 m.
   var saltW = boxWeight(x, z, -940, -140, -960, -280, 130);
   h = lerp(h, 4.5 + hashNoise(x * 2, z * 2) * 1.6, saltW * 0.92);
-  // Suncoast Harbor: gentle 2-38 m, village terrace near spawn at 12 m.
   var harborW = boxWeight(x, z, -420, 480, 320, 980, 150);
   h = lerp(h, 15 + hashNoise(x, z) * 6 + Math.max(0, 700 - z) * 0.012, harborW * 0.75);
   var spawnD = Math.hypot(x - 0, z - 910);
@@ -71,14 +68,12 @@ function baseHeight(x, z) {
       Math.hypot(x - 400, z - 520), Math.hypot(x - 210, z - 700));
     h = lerp(h, -6, (1 - smoothstep(0.5, 1.5, bayD)) * 0.96 * smoothstep(9, 30, rd) *
       smoothstep(10, 30, pd)); }
-  // Amber Canyon: 65 m terracotta walls either side of a 6 m shadow floor.
   var sd = distToShadowLine(x, z);
   if (canyonW > 0.05 && z > -120 && z < 500) {
     var wall = 62 * Math.exp(-Math.pow((sd - 105) / 62, 2));
     h += wall * canyonW;
     h = lerp(h, 6, (1 - smoothstep(26, 58, sd)) * canyonW);
   }
-  // Obsidian Caldera: terraced cone to the 145 m Crown terrace.
   var dc = Math.hypot(x, z + 220);
   var cone = 145 * Math.exp(-Math.pow(dc / 235, 2)) + 30 * Math.exp(-Math.pow(dc / 430, 2));
   var terraced = Math.round(cone / 14) * 14;
@@ -92,7 +87,6 @@ function baseHeight(x, z) {
   }
   return h;
 }
-// Final height: base terrain flattened toward the road spline
 function heightAt(x, z) {
   var h = baseHeight(x, z);
   if (window.SOLSPAN.roadSegments && window.SOLSPAN.roadSegments.length) {

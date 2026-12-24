@@ -1,5 +1,4 @@
-// SOLSPAN props: instanced trees, harbor houses, canyon rocks, waystones, sun-cairns, wind gates.
-// Total instances locked at <= 1400 for the 7.8 GB VM and headless screenshot budget.
+// SOLSPAN props: instanced trees, houses, rocks, boats, waystones, cairns, wind gates.
 window.SOLSPAN = window.SOLSPAN || {};
 var propObjects = { waystones: [], cairns: [], windGates: [] };
 function seededRandom(seed) {
@@ -91,7 +90,6 @@ function buildWorldProps(scene) {
   group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'MediterraneanHouses',
     ['#FFFFFF', '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4']));
   total += houses.length;
-  // Canyon + caldera rocks, base locked 0.35 m into the ground,
   var rocks = scatterPoints(120, function (x, z, h) {
     var b = window.SOLSPAN.biomeAt(x, z).id;
     return b === 'canyon' || b === 'caldera';
@@ -133,6 +131,25 @@ function buildWorldProps(scene) {
   }
   group.add(instanced(new THREE.DodecahedronGeometry(1.9, 0), '#8A7A66', shore, 0, 'BayShoreRocks'));
   total += shore.length;
+  var bushes = scatterPoints(110, function (x, z) {
+    return window.SOLSPAN.distanceToRoad(x, z) < 38;
+  }, 97531, [330, 600, 370, 555]);
+  bushes.forEach(function (p) { p.s *= 1.35; p.y = p.h + 0.55 * p.s; });
+  group.add(instanced(new THREE.IcosahedronGeometry(1.05, 0), '#2B744E', bushes, 0,
+    'RoadsideFlowerBushes', ['#2B744E', '#3B8B59', '#E85D8A', '#FFD859', '#FF8A3D', '#2B744E']));
+  total += bushes.length;
+  var boatGeo = window.SOLSPAN.mergeColoredGeometries([
+    { geo: new THREE.BoxGeometry(3.2, 1.4, 10), color: '#8A4A26', y: 0.8 },
+    { geo: new THREE.ConeGeometry(1.7, 4.4, 4), color: '#8A4A26', y: 0.8, z: -7, rx: -Math.PI / 2, ry: Math.PI / 4 },
+    { geo: new THREE.CylinderGeometry(0.16, 0.2, 11, 6), color: '#5A3A1E', y: 6.4 },
+    { geo: new THREE.ConeGeometry(3.1, 9.6, 3), color: '#FFF6E0', y: 6.6, z: 1.8, sx: 0.16, sz: 0.72 },
+    { geo: new THREE.ConeGeometry(2.2, 7.4, 3), color: '#FF8A3D', y: 5.4, z: -2.6, sx: 0.16, sz: 0.66 }
+  ]);
+  var boats = [[150, 505, 0.7, 2.6], [225, 565, 2.4, 3.1], [95, 445, 1.2, 2.1],
+    [270, 475, 2.9, 2.3], [175, 625, 0.2, 1.9], [290, 590, 1.8, 1.7]
+  ].map(function (b) { return { x: b[0], z: b[1], h: 0, y: 0.25, r: b[2], s: b[3] }; });
+  group.add(instanced(boatGeo, '#FFFFFF', boats, 0, 'BaySailboats'));
+  total += boats.length;
   group.add(buildWaystones());
   group.add(buildSunCairns());
   group.add(buildWindGates());

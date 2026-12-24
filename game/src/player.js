@@ -1,5 +1,4 @@
 // SOLSPAN player: Surveyor character, SOL-4 solar buggy, driving + foot physics, mount transitions.
-// Buggy 66 km/h normal, 88 km/h boost, limp 18 km/h; foot walk 6.5 m/s, sprint 11 m/s, jump vy 9.2.
 window.SOLSPAN = window.SOLSPAN || {};
 function part(geo, color, x, y, z) {
   var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color }));
@@ -145,7 +144,6 @@ function updateFootPhysics(state, input, dt, camYaw) {
     mx /= len; mz /= len;
     var sin = Math.sin(camYaw), cos = Math.cos(camYaw);
     var wx = mx * cos - mz * sin, wz = -mx * sin - mz * cos;
-    // Camera-relative: forward on screen is -Z rotated by camYaw.
     wx = Math.sin(camYaw) * (-mz) + Math.cos(camYaw) * mx;
     wz = -Math.cos(camYaw) * (-mz) + Math.sin(camYaw) * mx;
     state.x += wx * speed * dt;
@@ -157,7 +155,6 @@ function updateFootPhysics(state, input, dt, camYaw) {
   state.x = Math.max(-1150, Math.min(1150, state.x));
   state.z = Math.max(-1150, Math.min(1150, state.z));
   var ground = window.SOLSPAN.heightAt(state.x, state.z);
-  // Landmark balcony / dial terraces: standing near a dial lifts
   if (state.terraceY != null && Math.hypot(state.x - state.terraceX, state.z - state.terraceZ) < 17) {
     ground = Math.max(ground, state.terraceY);
   }

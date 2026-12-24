@@ -1,9 +1,6 @@
 // SOLSPAN roads: Sun Ring spline, caldera branches, 3 shortcuts, ribbon meshes, signposts.
-// Road width 11 m, ochre #E5B869 with cream edge #FAF0D7, distance posts every 140 m.
 window.SOLSPAN = window.SOLSPAN || {};
 var ROAD_WIDTH = 11;
-// Control points per route. The Sun Ring links all 6 outer beacons in a loop;
-// two spiral branches climb the Obsidian Caldera from south (0
 var ROAD_ROUTES = [
   { id: 'sunring', name: 'The Sun Ring', kind: 'sun', closed: true, points: [
     [0, 910], [0, 740], [170, 660], [345, 615], [520, 340], [640, 60], [660, -360],
@@ -56,7 +53,6 @@ function initRoadHeights() {
         s.h = (a + prev[i] * 2 + b) / 4;
       });
     }
-    // Landmark terraces and spawn keep their locked base elevations.
     LANDMARKS.forEach(function (lm) {
       samples.forEach(function (s) {
         var dd = Math.hypot(s.x - lm.x, s.z - lm.z);
