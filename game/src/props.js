@@ -4,7 +4,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   while (out.length<count&&guard++<count*60){var x = b[0]+rnd()*(b[1]-b[0]), z = b[2]+rnd()*(b[3]-b[2]); var h = S.heightAt(x, z);
   if (h<2.2)continue; if (S.distanceToRoad(x, z)<13)continue; var nearLm = LANDMARKS.some(function (lm){return Math.hypot(x-lm.x,
   z-lm.z)<46; }); if (nearLm)continue; if (accept(x, z, h, rnd))out.push({x:x, z:z, h:h, r:rnd()*Math.PI*2, s:0.5+rnd()*0.45});
-  }return out; }function wallTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#FFF8EA'; c.fillRect(0, 0, n, n); for (var i = 0;
+  }return out; }function groundY(x, z, r){return Math.min(S.heightAt(x, z), S.heightAt(x+r, z), S.heightAt(x-r, z), S.heightAt(x, z+r), S.heightAt(x, z-r)); }function slopeDiff(x, z, r){var h = S.heightAt(x, z); return Math.max(Math.abs(S.heightAt(x+r, z)-h), Math.abs(S.heightAt(x-r, z)-h), Math.abs(S.heightAt(x, z+r)-h), Math.abs(S.heightAt(x, z-r)-h)); }function wallTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#FFF8EA'; c.fillRect(0, 0, n, n); for (var i = 0;
   i<900; i++){c.fillStyle = 'rgba(150,110,70,0.10)'; c.fillRect((i*53)%n, (i*97)%n, 2, 2); }c.strokeStyle = 'rgba(122,74,38,0.30)';
   c.lineWidth = 3; c.strokeRect(4, 4, n-8, n-8); c.fillStyle = 'rgba(45,110,150,0.55)'; c.fillRect(82, 34, 26, 36);
   c.strokeStyle = 'rgba(90,55,30,0.65)'; c.strokeRect(82, 34, 26, 36); c.beginPath(); c.moveTo(95, 34); c.lineTo(95, 70); c.stroke();
@@ -44,16 +44,16 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   980]); houses.forEach(function (p){p.s*=1.55; }); group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'Houses', ['#FFFFFF',
   '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4'])); total+=houses.length; var rocks = scatterPoints(100, function (x, z,
   h){var b = S.biomeAt(x, z).id; return b==='canyon'||b==='caldera'; }, 24680, [-1020, 300, -520, 520]);
-  rocks.forEach(function (p){p.y = hAt(p.x, p.z)+2.6*p.s-0.35; }); group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38',
+  rocks = rocks.filter(function (p){return slopeDiff(p.x, p.z, 4)<9; }); rocks.forEach(function (p){p.y = groundY(p.x, p.z, 3*p.s)+1.1*p.s-0.8; }); group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38',
   rocks, 0, 'Rocks')); total+=rocks.length; var docks = []; for (var i = 0; i<28; i++){var dx = 352+(i%2)*9, dz = 468+Math.floor(i/2)*11;
   docks.push({x:dx, z:dz, h:0, y:1.6, r:0, s:1}); }group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 0,
   'DockPosts')); total+=docks.length; var planks = new THREE.Mesh(new THREE.BoxGeometry(11, 0.35, 124),
   new THREE.MeshLambertMaterial({color:'#9A6A3A'})); planks.position.set(356, 3.1, 523); planks.rotation.y = 0.06;
   planks.name = 'BayDockPlanks'; group.add(planks); var forkStone = new THREE.Mesh(new THREE.BoxGeometry(1.7, 5.2, 0.9),
-  new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); var fsY = hAt(-678, 218);
-  forkStone.position.set(-678, fsY+2.6, 218); forkStone.rotation.y = 0.6; forkStone.name = 'ForkWaystone52m'; group.add(forkStone);
+  new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); var fsY = groundY(-678, 218, 5);
+  forkStone.position.set(-678, fsY+1.4, 218); forkStone.rotation.y = 0.6; forkStone.name = 'ForkWaystone52m'; group.add(forkStone);
   var forkHalo = new THREE.Mesh(new THREE.SphereGeometry(1.8, 14, 10), new THREE.MeshBasicMaterial({color:'#38E8FF', transparent:true,
-  opacity:0.22, blending:THREE.AdditiveBlending, depthWrite:false})); forkHalo.position.set(-678, fsY+5.6, 218); group.add(forkHalo);
+  opacity:0.22, blending:THREE.AdditiveBlending, depthWrite:false})); forkHalo.position.set(-678, fsY+4.4, 218); group.add(forkHalo);
   var shore = [], srnd = seededRandom(13579); for (var si2 = 0; si2<44; si2++){var ang = Math.PI*(0.55+srnd()*1.15);
   var sx = 250+Math.cos(ang)*300*(0.92+srnd()*0.16); var sz = 560+Math.sin(ang)*220*(0.92+srnd()*0.16); if (S.distanceToRoad(sx,
   sz)<16)continue; var ss = 0.7+srnd()*0.9; shore.push({x:sx, z:sz, h:0, y:Math.max(hAt(sx, sz), -0.5)+1.4*ss, r:srnd()*6.28, s:ss});
@@ -101,26 +101,25 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   total+=mile.length+slabs.length; var lampGeo = S.mergeColoredGeometries([{geo:new THREE.CylinderGeometry(0.14, 0.18, 5.6, 6),
   color:'#4A3420', y:2.8}, {geo:new THREE.SphereGeometry(0.62, 10, 8), color:'#FFD859', y:5.9}]); var lamps = []; for (var li = 0; li<16;
   li++){var lx = 366+(li%2)*26, lz = 470+Math.floor(li/2)*22; lamps.push({x:lx, z:lz, h:hAt(lx, lz), r:0, s:1.15});
-  }group.add(instanced(lampGeo, '#FFFFFF', lamps, 0, 'DockLamps')); total+=lamps.length; var mill = new THREE.Group(), millY = hAt(384,
-  542); mill.position.set(384, millY, 542); var tower = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 5.4, 32, 10),
-  new THREE.MeshLambertMaterial({color:'#F2E2C4'})); tower.position.y = 16; tower.castShadow = true; mill.add(tower);
-  var cap = new THREE.Mesh(new THREE.ConeGeometry(4.4, 5, 10), new THREE.MeshLambertMaterial({color:'#D6633B'})); cap.position.y = 34.5;
-  mill.add(cap); for (var bi = 0; bi<4; bi++){var blade = new THREE.Mesh(new THREE.BoxGeometry(1.9, 19, 0.18),
-  new THREE.MeshLambertMaterial({color:'#FFF6E0'})); var holder = new THREE.Group(); blade.position.y = 9.5; holder.add(blade);
-  holder.rotation.z = bi*Math.PI/2+0.5; holder.position.set(0, 29, -4.8); mill.add(holder); }mill.name = 'HarborWindmill'; group.add(mill);
+  }group.add(instanced(lampGeo, '#FFFFFF', lamps, 0, 'DockLamps')); total+=lamps.length; var mill = new THREE.Group(), millY = hAt(372,
+  532); mill.position.set(372, millY, 532); var tower = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.8, 25, 10),
+  new THREE.MeshLambertMaterial({color:'#F2E2C4'})); tower.position.y = 12.5; tower.castShadow = true; mill.add(tower);
+  var cap = new THREE.Mesh(new THREE.ConeGeometry(4.4, 5, 10), new THREE.MeshLambertMaterial({color:'#D6633B'})); cap.position.y = 27;
+  mill.add(cap); for (var bi = 0; bi<4; bi++){var blade = new THREE.Mesh(new THREE.BoxGeometry(1.7, 13.5, 0.18),
+  new THREE.MeshLambertMaterial({color:'#FFF6E0'})); var holder = new THREE.Group(); blade.position.y = 6.75; holder.add(blade);
+  holder.rotation.z = bi*Math.PI/2+0.5; holder.position.set(0, 22.5, -4.4); mill.add(holder); }mill.name = 'HarborWindmill'; group.add(mill);
   var fg = [], cr = [], bu = []; for (var fi = 0; fi<112; fi++){var fx = 252+(fi*37)%228, fz = 502+(fi*53)%178;
   if (S.distanceToRoad(fx, fz)>7)fg.push({x:fx, z:fz, h:hAt(fx, fz), r:fi*1.7, s:0.62+(fi%5)*0.24}); }group.add(instanced(new THREE.IcosahedronGeometry(1.15, 0),
   '#3B8B59', fg, 0.45, 'HarborForeground', ['#2F7D3B', '#75A83A', '#4B9944', '#D69E36', '#FF8A3D', '#C96F5A']));
   var canyonFg = []; for (var cfi = 0; cfi<210; cfi++){var cfx = cfi%2?-636+(cfi*29)%78:-764+(cfi*31)%92, cfz = 132+(cfi*53)%216;
-  if (S.distanceToRoad(cfx, cfz)>9)canyonFg.push({x:cfx, z:cfz, h:hAt(cfx, cfz), r:cfi*1.31, s:1.05+(cfi%5)*0.45}); }
-  group.add(instanced(new THREE.DodecahedronGeometry(1.25, 0), '#B85A34', canyonFg, 0.35, 'CanyonForeground',
+  if (S.distanceToRoad(cfx, cfz)>9)canyonFg.push({x:cfx, z:cfz, h:groundY(cfx, cfz, 4), r:cfi*1.31, s:1.05+(cfi%5)*0.45}); }
+  canyonFg = canyonFg.filter(function (p){return slopeDiff(p.x, p.z, 4)<24; }); group.add(instanced(new THREE.DodecahedronGeometry(1.25, 0), '#B85A34', canyonFg, -0.55, 'CanyonForeground',
   ['#8A3B22', '#D97742', '#E8A24B', '#3B8B59', '#7CD4EC', '#F2E2C4'])); total+=canyonFg.length;
   var canyonSpires = []; for (var csi = 0; csi<202; csi++){var csx = -628+(csi*23)%76, csz = 178+(csi*41)%168;
-  if (S.distanceToRoad(csx, csz)>11)canyonSpires.push({x:csx, z:csz, h:hAt(csx, csz), y:hAt(csx, csz)+3.2, r:csi*0.9,
-  s:1, sx:1.6+(csi%3)*0.6, sy:3.8+(csi%4)*1.1, sz:1.6+(csi%3)*0.6}); }
-  var spireGeo = S.mergeColoredGeometries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k){return{geo:new THREE.ConeGeometry(1.15-k*0.08, 0.34, 7),
-  color:k%2?'#8A5A3A':'#FFFFFF', y:-1.15+k*0.27, ry:k*0.45}; }));
-  group.add(instanced(spireGeo, '#7CD4EC', canyonSpires, 0, 'CanyonCrystalSpires',
+  if (S.distanceToRoad(csx, csz)>11)canyonSpires.push({x:csx, z:csz, h:hAt(csx, csz), y:groundY(csx, csz, 4)+0.6, r:csi*0.9,
+  s:1, sx:2.1+(csi%3)*0.7, sy:3.0+(csi%4)*0.7, sz:2.1+(csi%3)*0.7}); }
+  var spireGeo = S.mergeColoredGeometries([0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k){return{geo:new THREE.OctahedronGeometry(0.62-(k%3)*0.12, 0), color:k%2?'#8A5A3A':'#FFFFFF', x:(k%3-1)*0.75, z:((k/3|0)-1)*0.7, y:-0.6+(k%3)*0.55, sx:1.15, sy:1.7, sz:1.15, ry:k*0.8, rz:(k%3-1)*0.22}; }));
+  for (var sfi = 0; sfi<20; sfi++){var sfx = -606+(sfi*17)%52, sfz = 238+(sfi*23)%58; canyonSpires.push({x:sfx, z:sfz, h:groundY(sfx, sfz, 3), y:groundY(sfx, sfz, 3)+0.4, r:sfi*1.3, s:1, sx:1.5+(sfi%3)*0.5, sy:2.4+(sfi%4)*0.6, sz:1.5+(sfi%3)*0.5}); } canyonSpires = canyonSpires.filter(function (p){return slopeDiff(p.x, p.z, 4)<24; }); group.add(instanced(spireGeo, '#7CD4EC', canyonSpires, 0, 'CanyonCrystalSpires',
   ['#38E8FF', '#FFD859', '#FF8A3D', '#F2E2C4', '#3B8B59', '#E0B8E8'])); total+=canyonSpires.length;
   for (var ci2 = 0; ci2<44; ci2++){var cx2 = -790+(ci2*47)%190, cz2 = -560+(ci2*61)%150;
   cr.push({x:cx2, z:cz2, h:hAt(cx2, cz2), r:ci2, s:0.32+(ci2%3)*0.18}); }group.add(instanced(new THREE.OctahedronGeometry(0.9, 0),
@@ -135,11 +134,11 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   var headGeo = S.mergeColoredGeometries([{geo:new THREE.SphereGeometry(0.34, 10, 8), color:'#E8B08A', y:2.05},
   {geo:new THREE.CylinderGeometry(0.62, 0.72, 0.14, 10), color:'#FFCC33', y:2.32}, {geo:new THREE.CylinderGeometry(0.05, 0.05, 2.3, 5),
   color:'#5A3A1E', x:0.62, y:1.15}, {geo:new THREE.SphereGeometry(0.2, 8, 6), color:'#FFD859', x:0.62, y:2.35}]);
-  var robes = S.NPCS.map(function (n){return{x:n.x, z:n.z, h:S.heightAt(n.x, n.z), r:0.6, s:1.8}; }); group.add(instanced(robeGeo,
+  var robes = S.NPCS.map(function (n){return{x:n.x, z:n.z, h:S.heightAt(n.x, n.z), r:0.6, s:2.25}; }); group.add(instanced(robeGeo,
   '#FFFFFF', robes, 0, 'NpcRobes')); group.add(instanced(headGeo, '#FFFFFF', robes, 0, 'NpcHeads')); return group;
   }function buildWaystones(){var group = new THREE.Group(); group.name = 'Waystones';
   WAYSTONES.forEach(function (w){var y = S.heightAt(w.x, w.z); var stone = new THREE.Mesh(new THREE.BoxGeometry(1.5, w.height, 0.8),
-  new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); stone.position.set(w.x, y+w.height/2,
+  new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); stone.position.set(w.x, y+w.height/2-2.7,
   w.z); stone.rotation.y = w.id*0.7; stone.name = 'WaystoneRelic_'+w.id; var gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.75),
   new THREE.MeshBasicMaterial({color:'#BFF6FF'})); gem.position.set(w.x, y+w.height+0.9, w.z); group.add(stone); group.add(gem);
   propObjects.waystones.push({data:w, stone:stone, gem:gem, y:y}); }); return group;

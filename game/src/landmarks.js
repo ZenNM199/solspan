@@ -61,8 +61,8 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   lm.baseY+bh*(i+0.5), lm.z)); }g.add(cyl(13.5, 13.5, 2.0, 16, P.brass, lm.x, 47, lm.z)); var rail = torus(13.3, 0.32, P.brass, lm.x, 49.6,
   lm.z); rail.rotation.x = Math.PI/2; g.add(rail); g.userData.balconyDial = addMirrorDial(g, lm, lm.x+7, 48, lm.z+6); g.add(cyl(8.5, 8.5,
   2.2, 8, P.brass, lm.x, lm.baseY+lm.height*0.86+1, lm.z)); g.add(cyl(4.2, 5, 7, 8, '#FFF3B0', lm.x, lm.baseY+lm.height*0.86+5.5, lm.z));
-  g.add(cone(6, 8, 8, '#D95B38', lm.x, lm.baseY+lm.height+1, lm.z)); for (var s = 0; s<26; s++){var a = s/26*Math.PI*4, rr = 10.5-s*0.12;
-  g.add(box(3.2, 0.8, 2.0, '#C9BCA0', lm.x+Math.cos(a)*rr, lm.baseY+2+s*1.75, lm.z+Math.sin(a)*rr, -a)); }g.add(cyl(26, 30, 1.2, 28,
+  g.add(cone(6, 8, 8, '#D95B38', lm.x, lm.baseY+lm.height+1, lm.z)); for (var s = 0; s<26; s++){var a = s/26*Math.PI*4, rr = 7.6-s*0.09;
+  g.add(box(3.6, 0.8, 2.6, '#C9BCA0', lm.x+Math.cos(a)*rr, lm.baseY+2+s*1.75, lm.z+Math.sin(a)*rr, -a)); }g.add(cyl(26, 30, 1.2, 28,
   P.saltPool, lm.x, lm.baseY+0.4, lm.z)); return g; }function buildMonolithBridge(lm){var g = new THREE.Group(),
   P = SOLSPAN_CONFIG.palette; g.add(box(9, lm.height, 9, P.canyonWall, lm.x, lm.baseY+lm.height/2, lm.z)); g.add(box(13, 5, 13,
   P.canyonTerrace, lm.x, lm.baseY+lm.height+2, lm.z)); g.add(cone(8, 10, 4, P.basalt, lm.x, lm.baseY+lm.height+9, lm.z));
