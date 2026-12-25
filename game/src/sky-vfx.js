@@ -117,7 +117,7 @@ function updateSunbeamPulse(time) {
     if (p.life > 0) {
       p.life -= 0.022;
       p.mesh.position.y += 0.05; p.mesh.scale.multiplyScalar(1.035);
-      p.mesh.material.opacity = Math.max(0, p.life * 0.45);
+      p.mesh.material.opacity = Math.max(0, p.life * 0.16);
       if (p.life <= 0) p.mesh.visible = false;
     }
   });
@@ -138,15 +138,15 @@ function spawnDustBurst(scene, x, y, z) {
   for (var i = 0; i < 2; i++) {
     var puff = skyVfxState.dust[skyVfxState.dustIndex++ % 24];
     if (!puff) {
-      puff = { mesh: new THREE.Mesh(new THREE.SphereGeometry(0.85, 9, 7),
-        new THREE.MeshBasicMaterial({ color: '#E8C98F', transparent: true, opacity: 0.45, depthWrite: false })),
+      puff = { mesh: new THREE.Mesh(new THREE.SphereGeometry(0.65, 9, 7),
+        new THREE.MeshBasicMaterial({ color: '#E8C996', transparent: true, opacity: 0.16, depthWrite: false })),
         life: 0 };
       skyVfxState.dust.push(puff); scene.add(puff.mesh);
     }
     puff.life = 1; puff.mesh.visible = true;
     puff.mesh.position.set(x + (i ? 1.05 : -1.05), y, z);
     puff.mesh.scale.setScalar(1);
-    puff.mesh.material.opacity = 0.45;
+    puff.mesh.material.opacity = 0.16;
   }
   return 2;
 }

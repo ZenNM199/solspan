@@ -9,7 +9,6 @@ function createMissionState() {
     plannedRoute: 'sun', forkShownFor: ''
   };
 }
-function litCount(missions) { return missions.lit.length; }
 function nextTarget(missions, state) {
   var best = null, bestD = 1e18;
   beaconLandmarks().forEach(function (lm) {

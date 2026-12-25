@@ -39,8 +39,6 @@ function createSolarBuggy() {
   body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25));
   [-1.02, 1.02].forEach(function (off) {
     body.add(part(new THREE.BoxGeometry(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35));
-    var rail = part(new THREE.CylinderGeometry(0.07, 0.07, 2.3, 6), '#3E4454', off, 1.85, 0.3);
-    rail.rotation.x = Math.PI / 2; body.add(rail);
   });
   body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#24365E', 0, 1.28, 1.05));
   body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95), '#24365E', 0, 0.98, 0.62));
@@ -79,9 +77,9 @@ function createSolarBuggy() {
     wheels.push({ holder: holder, tyre: tyre, front: w[2] });
   });
   var dust = [];
-  for (var d = 0; d < 26; d++) {
-    var puff = new THREE.Mesh(new THREE.SphereGeometry(0.42, 8, 6),
-      new THREE.MeshBasicMaterial({ color: '#E8D9B0', transparent: true, opacity: 0 }));
+  for (var d = 0; d < 4; d++) {
+    var puff = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 6),
+      new THREE.MeshBasicMaterial({ color: '#E8C996', transparent: true, opacity: 0 }));
     puff.visible = false; buggy.add(puff); dust.push({ mesh: puff, life: 0 });
   }
   buggy.userData = { body: body, wheels: wheels, leds: leds, sail: sail, flag: flag, dust: dust, dustIndex: 0 };
@@ -239,7 +237,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
       p.life -= 0.03;
       p.mesh.position.z += 0.12; p.mesh.position.y += 0.03;
       p.mesh.scale.multiplyScalar(1.04);
-      p.mesh.material.opacity = Math.max(0, p.life * 0.45);
+      p.mesh.material.opacity = Math.max(0, p.life * 0.16);
       if (p.life <= 0) p.mesh.visible = false;
     }
   });
