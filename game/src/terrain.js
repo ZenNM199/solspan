@@ -28,7 +28,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   dc)); if (dc<70)h = lerp(h, 145, 1-smoothstep(24, 70, dc)); for (var i = 0; i<LANDMARKS.length; i++){var lm = LANDMARKS[i];
   if (lm.id==='crown')continue; var dd = Math.hypot(x-lm.x, z-lm.z); if (dd<110)h = lerp(h, lm.baseY, (1-smoothstep(38, 110, dd))*0.92);
   }return h; }function heightAt(x, z){var h = baseHeight(x, z); if (S.roadSegments&&S.roadSegments.length){var n = S.nearestRoadInfo(x, z);
-  if (n.dist<26){var w = 1-smoothstep(10, 22, n.dist); h = lerp(h, n.h, w*w*0.96); }}return h; }function normalAt(x, z){var e = 2.5,
+  if (n.dist<42){var w = 1-smoothstep(8, 34, n.dist); h = lerp(h, n.h, w*w*0.96); }}return h; }function normalAt(x, z){var e = 2.5,
   hl = heightAt(x-e, z), hr = heightAt(x+e, z), hd = heightAt(x, z-e), hu = heightAt(x, z+e); var nx = hl-hr, nz = hd-hu, ny = 2*e,
   len = Math.hypot(nx, ny, nz)||1; return{x:nx/len, y:ny/len, z:nz/len}; }function terrainColor(x, z, h){var P = SOLSPAN_CONFIG.palette, c;
   var bx = x+hashNoise(x*0.6, z*0.6)*75, bz = z+hashNoise(z*0.6, x*0.6)*75; var b = biomeAt(bx, bz);

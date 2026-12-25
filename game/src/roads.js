@@ -1,6 +1,6 @@
 var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', name:'The Sun Ring', kind:'sun', closed:true, points:[[0,
   910], [0, 740], [170, 660], [345, 615], [520, 340], [640, 60], [660, -360], [430, -610], [90, -700], [-330, -680], [-640, -540], [-730,
-  -300], [-720, -40], [-690, 220], [-560, 420], [-330, 640], [-120, 830]]}, {id:'caldera-south', name:'Caldera South Spiral', kind:'sun',
+  -300], [-720, -40], [-660, 240], [-560, 420], [-330, 640], [-120, 830]]}, {id:'caldera-south', name:'Caldera South Spiral', kind:'sun',
   closed:false, points:[[0, 120], [120, 40], [190, -90], [150, -210], [40, -300], [-60, -270], [-30, -190]]}, {id:'caldera-west',
   name:'Caldera West Spiral', kind:'sun', closed:false, points:[[-220, -240], [-150, -330], [-40, -360], [60, -300], [40, -190], [-30,
   -170]]}, {id:'shadow', name:'Amber Shadow Cut', kind:'shortcut', closed:false, points:[[-560, 420], [-625, 300], [-655, 170], [-690, 60],
@@ -79,7 +79,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var mat = new THREE.MeshBasicMaterial({map:roadTex(), vertexColors:true, side:THREE.DoubleSide, polygonOffset:true,
   polygonOffsetFactor:-2, polygonOffsetUnits:-2});
   ROAD_ROUTES.forEach(function (route){var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24, route.kind, route.closed),
-  mat); mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh); }); var ring = roadSamples.sunring, posts = [];
+  mat); mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh); });var ring = roadSamples.sunring, posts = [];
   for (var d = 65; d<ring[ring.length-1].dist; d+=65){var s = ring.find(function (q){return q.dist>=d; }); if (s)posts.push(s);
   }var postGeo = S.mergeColoredGeometries([{geo:new THREE.CylinderGeometry(0.24, 0.34, 2.2, 6), color:'#EAE4D6', y:1.1},
   {geo:new THREE.ConeGeometry(0.34, 0.55, 6), color:'#F5B82E', y:2.45}]); var inst = new THREE.InstancedMesh(postGeo,
