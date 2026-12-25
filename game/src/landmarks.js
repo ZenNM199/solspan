@@ -221,7 +221,7 @@ function buildHeliostatCrown(lm) {
   prism.scale.y = 1.7; prism.name = 'SolarPrism';
   g.add(prism); spinners.push(prism);
   var prismHalo = new THREE.Mesh(new THREE.SphereGeometry(24, 20, 16),
-    new THREE.MeshBasicMaterial({ color: '#FFD859', transparent: true, opacity: 0.30,
+    new THREE.MeshBasicMaterial({ color: '#FFD859', transparent: true, opacity: 0.32,
       blending: THREE.AdditiveBlending, depthWrite: false }));
   prismHalo.position.copy(prism.position); g.add(prismHalo);
   var ring = torus(30, 1.2, P.brass, lm.x, lm.baseY + lm.height * 0.55, lm.z);
