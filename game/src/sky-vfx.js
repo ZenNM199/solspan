@@ -99,7 +99,7 @@ function createVolumetricSunbeam(a, b, flareScale) {
     flare.name = 'Flare'; group.add(flare);
   });
   var motes = new THREE.InstancedMesh(new THREE.SphereGeometry(2.4, 8, 6),
-    new THREE.MeshBasicMaterial({ color: '#FFE98A', transparent: true, opacity: 0.60,
+    new THREE.MeshBasicMaterial({ color: '#FFE98A', transparent: true, opacity: 0.62,
       blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 64);
   var mm = new THREE.Matrix4(), mr = skySeeded(777);
   for (var mi = 0; mi < 64; mi++) {
