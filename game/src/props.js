@@ -31,7 +31,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:new THREE.BoxGeometry(1.4, 2.8, 0.22), color:'#3A2A1E', x:1.6, y:2.3, z:3.04}, {geo:new THREE.CylinderGeometry(0.7, 0.7, 0.22, 12),
   color:'#3A2A1E', x:1.6, y:3.7, z:3.04, rx:Math.PI/2}, {geo:new THREE.BoxGeometry(0.7, 1.6, 0.7), color:'#A85A38', x:2.2, y:8.6,
   z:-1.2}]); }function buildWorldProps(scene){var group = new THREE.Group(); group.name = 'WorldProps'; var hAt = S.heightAt;
-  var total = 0; var trees = scatterPoints(340, function (x, z, h){var b = S.biomeAt(x, z).id;
+  var total = 0; var trees = scatterPoints(300, function (x, z, h){var b = S.biomeAt(x, z).id;
   return (b==='ridge'&&h>26)||(b==='harbor'&&h>6&&h<34); }, 12345, [-420, 1000, -820, 980]);
   trees = trees.filter(function (p){return Math.hypot(p.x-490, p.z-610)>85; }); trees.forEach(function (p){p.s = Math.min(1.42,
   Math.max(0.78, p.s*1.55)); p.tilt = true; }); var pines = trees.filter(function (p){return S.biomeAt(p.x, p.z).id==='ridge'; });
@@ -40,9 +40,9 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   if (subset.length)group.add(instanced(pineGeometry(c), c, subset, 0, 'PineTrees3Tier_'+i)); }); ['#2F7D3B', '#4B9944', '#75A83A',
   '#D69E36'].forEach(function (c, i){var subset = cypress.filter(function (_, j){return j%4===i; });
   if (subset.length)group.add(instanced(cypressGeometry(c), c, subset, 0, 'Cypress_'+i)); }); total+=trees.length;
-  var houses = scatterPoints(84, function (x, z, h){return S.biomeAt(x, z).id==='harbor'&&z>430&&h>4&&h<30; }, 6789, [-420, 560, 430,
+  var houses = scatterPoints(64, function (x, z, h){return S.biomeAt(x, z).id==='harbor'&&z>430&&h>4&&h<30; }, 6789, [-420, 560, 430,
   980]); houses.forEach(function (p){p.s*=1.55; }); group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'Houses', ['#FFFFFF',
-  '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4'])); total+=houses.length; var rocks = scatterPoints(120, function (x, z,
+  '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4'])); total+=houses.length; var rocks = scatterPoints(100, function (x, z,
   h){var b = S.biomeAt(x, z).id; return b==='canyon'||b==='caldera'; }, 24680, [-1020, 300, -520, 520]);
   rocks.forEach(function (p){p.y = hAt(p.x, p.z)+2.6*p.s-0.35; }); group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38',
   rocks, 0, 'Rocks')); total+=rocks.length; var docks = []; for (var i = 0; i<28; i++){var dx = 352+(i%2)*9, dz = 468+Math.floor(i/2)*11;
@@ -59,7 +59,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   sz)<16)continue; var ss = 0.7+srnd()*0.9; shore.push({x:sx, z:sz, h:0, y:Math.max(hAt(sx, sz), -0.5)+1.4*ss, r:srnd()*6.28, s:ss});
   }shore.slice(0, 20).forEach(function (q, k){var c = [[70, 612], [128, 662], [205, 700], [42, 545]][k/5|0]; q.x = c[0]+(k%5-2)*9;
   q.z = c[1]+(k%2)*8-4; q.y = 0.25; q.sx = 2.4; q.sy = 0.7; q.sz = 2.1; }); group.add(instanced(new THREE.DodecahedronGeometry(1.9, 0),
-  '#5B6B5E', shore, 0, 'ShoreRocks', ['#5B6B5E', '#7C7362'])); total+=shore.length; var bushes = scatterPoints(110, function (x,
+  '#5B6B5E', shore, 0, 'ShoreRocks', ['#5B6B5E', '#7C7362'])); total+=shore.length; var bushes = scatterPoints(96, function (x,
   z){return S.distanceToRoad(x, z)<38; }, 97531, [330, 600, 370, 555]); bushes.forEach(function (p){p.s*=1.50; p.y = p.h+0.55*p.s; });
   group.add(instanced(new THREE.IcosahedronGeometry(1.05, 0), '#2B744E', bushes, 0, 'RoadsideFlowerBushes', ['#2B744E', '#3B8B59',
   '#C96F5A', '#3B8B59', '#FF8A3D', '#2B744E'])); total+=bushes.length;
@@ -82,7 +82,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   'Umbrellas', ['#D93A2B', '#FFD859', '#2D6E96', '#C96F5A', '#FF8A3D'])); total+=umbs.length; var penGeo = new THREE.ConeGeometry(1.8, 3.6,
   3); penGeo.rotateZ(Math.PI); penGeo.scale(1, 1, 0.16); var pens = [], poles = []; for (var bs = 0; bs<6; bs++){var bx = 380+bs*9,
   bz = 602-bs*28; poles.push({x:bx, z:bz, h:hAt(bx, bz), r:0, s:1}); poles.push({x:bx+36, z:bz-20, h:hAt(bx+36, bz-20), r:0, s:1});
-  for (var bp = 0; bp<13; bp++){var bt = (bp+0.5)/13, px = bx+36*bt, pz = bz-20*bt; pens.push({x:px, z:pz, h:0, r:0.5, s:0.75, y:hAt(px,
+  for (var bp = 0; bp<7; bp++){var bt = (bp+0.5)/7, px = bx+36*bt, pz = bz-20*bt; pens.push({x:px, z:pz, h:0, r:0.5, s:0.75, y:hAt(px,
   pz)+10.6-Math.sin(bt*Math.PI)*2.1}); }}group.add(instanced(new THREE.CylinderGeometry(0.16, 0.2, 11.5, 6), '#7A4A26', poles, 5.75,
   'BuntingPoles')); group.add(instanced(penGeo, '#FFFFFF', pens, 0, 'Bunting', ['#C96F5A', '#FFD859', '#2D6E96', '#FF8A3D', '#7A6A9A',
   '#3B8B59'])); total+=pens.length+poles.length; var chv = [], edge = [], mile = [], ring = S.roadSamples.sunring; for (var ri = 0;
@@ -108,9 +108,20 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   mill.add(cap); for (var bi = 0; bi<4; bi++){var blade = new THREE.Mesh(new THREE.BoxGeometry(1.9, 19, 0.18),
   new THREE.MeshLambertMaterial({color:'#FFF6E0'})); var holder = new THREE.Group(); blade.position.y = 9.5; holder.add(blade);
   holder.rotation.z = bi*Math.PI/2+0.5; holder.position.set(0, 29, -4.8); mill.add(holder); }mill.name = 'HarborWindmill'; group.add(mill);
-  var fg = [], cr = [], bu = []; for (var fi = 0; fi<72; fi++){var fx = 292+(fi*37)%168, fz = 548+(fi*53)%118;
-  fg.push({x:fx, z:fz, h:hAt(fx, fz), r:fi*1.7, s:0.5+(fi%4)*0.22}); }group.add(instanced(new THREE.IcosahedronGeometry(1.15, 0),
-  '#3B8B59', fg, 0.45, 'HarborForeground', ['#2F7D3B', '#75A83A', '#4B9944', '#D69E36']));
+  var fg = [], cr = [], bu = []; for (var fi = 0; fi<112; fi++){var fx = 252+(fi*37)%228, fz = 502+(fi*53)%178;
+  if (S.distanceToRoad(fx, fz)>7)fg.push({x:fx, z:fz, h:hAt(fx, fz), r:fi*1.7, s:0.62+(fi%5)*0.24}); }group.add(instanced(new THREE.IcosahedronGeometry(1.15, 0),
+  '#3B8B59', fg, 0.45, 'HarborForeground', ['#2F7D3B', '#75A83A', '#4B9944', '#D69E36', '#FF8A3D', '#C96F5A']));
+  var canyonFg = []; for (var cfi = 0; cfi<210; cfi++){var cfx = cfi%2?-636+(cfi*29)%78:-764+(cfi*31)%92, cfz = 132+(cfi*53)%216;
+  if (S.distanceToRoad(cfx, cfz)>9)canyonFg.push({x:cfx, z:cfz, h:hAt(cfx, cfz), r:cfi*1.31, s:1.05+(cfi%5)*0.45}); }
+  group.add(instanced(new THREE.DodecahedronGeometry(1.25, 0), '#B85A34', canyonFg, 0.35, 'CanyonForeground',
+  ['#8A3B22', '#D97742', '#E8A24B', '#3B8B59', '#7CD4EC', '#F2E2C4'])); total+=canyonFg.length;
+  var canyonSpires = []; for (var csi = 0; csi<202; csi++){var csx = -628+(csi*23)%76, csz = 178+(csi*41)%168;
+  if (S.distanceToRoad(csx, csz)>11)canyonSpires.push({x:csx, z:csz, h:hAt(csx, csz), y:hAt(csx, csz)+3.2, r:csi*0.9,
+  s:1, sx:1.6+(csi%3)*0.6, sy:3.8+(csi%4)*1.1, sz:1.6+(csi%3)*0.6}); }
+  var spireGeo = S.mergeColoredGeometries([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (k){return{geo:new THREE.ConeGeometry(1.15-k*0.08, 0.34, 7),
+  color:k%2?'#8A5A3A':'#FFFFFF', y:-1.15+k*0.27, ry:k*0.45}; }));
+  group.add(instanced(spireGeo, '#7CD4EC', canyonSpires, 0, 'CanyonCrystalSpires',
+  ['#38E8FF', '#FFD859', '#FF8A3D', '#F2E2C4', '#3B8B59', '#E0B8E8'])); total+=canyonSpires.length;
   for (var ci2 = 0; ci2<44; ci2++){var cx2 = -790+(ci2*47)%190, cz2 = -560+(ci2*61)%150;
   cr.push({x:cx2, z:cz2, h:hAt(cx2, cz2), r:ci2, s:0.32+(ci2%3)*0.18}); }group.add(instanced(new THREE.OctahedronGeometry(0.9, 0),
   '#EAF6F8', cr, 0.7, 'SaltCrystals', ['#FFFFFF', '#AFCFD8', '#7CD4EC']));

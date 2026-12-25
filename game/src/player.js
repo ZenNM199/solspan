@@ -25,7 +25,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   rig.add(glider); var thermalRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.14, 8, 32),
   new THREE.MeshBasicMaterial({color:'#FFD24D', transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false}));
   thermalRing.rotation.x = Math.PI/2.3; thermalRing.position.y = 1.1; thermalRing.visible = false; rig.add(thermalRing);
-  rig.userData = {legs:legs, arms:arms, scarf:scarf, lamp:lamp, robe:robe, glider:glider, thermalRing:thermalRing}; return rig;
+  rig.traverse(function (o){o.castShadow = false; }); rig.userData = {legs:legs, arms:arms, scarf:scarf, lamp:lamp, robe:robe, glider:glider, thermalRing:thermalRing}; return rig;
   }function solarTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#164E8C'; c.fillRect(0, 0, n, n); for (var x = 0; x<=n;
   x+=16){c.fillStyle = '#FFD24D'; c.fillRect(x, 0, 2, n); }for (var y = 0; y<=n; y+=16){c.fillStyle = '#7CD4EC'; c.fillRect(0, y, n, 2);
   }c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(0, 0, n, 26); }, 1, 1); }function createSolarBuggy(){var P = SOLSPAN_CONFIG.palette;
