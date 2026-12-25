@@ -10,13 +10,13 @@ var SOLSPAN_CONFIG = {
   palette: {
     skyZenith: '#1B75C4', skyHorizon: '#7CD4EC', fogWarm: '#FFE3A8', fogDay: '#D8ECF2',
     duskZenith: '#2B3B6E', duskHorizon: '#F48C42', fogDusk: '#E8A878',
-    sea: '#0E8FA8', foam: '#EAFBFF',
+    sea: '#0B7E9C', foam: '#EAFBFF',
     harborStone: '#F2E2C4', harborRoof: '#D95B38', harborTree: '#3B7A4A',
     canyonWall: '#C85A34', canyonTerrace: '#E89B4B', canyonShadow: '#3A355C',
-    salt: '#DCEAE9', saltPool: '#2AC4D6',
+    salt: '#C9DEDC', saltPool: '#2AC4D6',
     ridgeGrass: '#56A65A', ridgePine: '#1E5941', ridgeCliff: '#EAE4D6',
     basalt: '#3E4454', brass: '#F5B82E',
-    road: '#E5B869', roadEdge: '#FAF0D7',
+    road: '#DFA856', roadEdge: '#FAF0D7',
     beam: '#FFD859', beamCore: '#FFFCE6', beaconIdle: '#38E8FF',
     buggy: '#FF6B2B', buggyCream: '#FFF4E0', batteryLed: '#2AF5D2',
     robe: '#1E56D9', robeWhite: '#FFFFFF', sunHat: '#FFCC33'
