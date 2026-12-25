@@ -172,12 +172,12 @@ function buildForkSignposts(scene) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96;
       var cx = cv.getContext('2d');
       cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96);
-      cx.font = '900 52px system-ui, sans-serif'; cx.fillStyle = b[1];
+      cx.font = '900 44px system-ui, sans-serif'; cx.fillStyle = b[1];
       cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256, 50);
       var tex = new THREE.CanvasTexture(cv);
-      var boardMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 1.05, 0.18),
+      var boardMesh = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.95, 0.18),
         [wood, wood, wood, wood, new THREE.MeshBasicMaterial({ map: tex }), wood]);
-      boardMesh.position.set(fx + b[3] * 1.9, fy + b[2], fz);
+      boardMesh.position.set(fx + b[3] * 2.45, fy + b[2], fz);
       boardMesh.rotation.y = 0.18; boardMesh.castShadow = true;
       boardMesh.name = 'ForkBoard'; group.add(boardMesh);
     });
@@ -187,8 +187,8 @@ function buildForkSignposts(scene) {
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 4.6, 6), wood);
     post.position.set(p[0], y + 2.3, p[1]); group.add(post);
     [-1, 1].forEach(function (dir, i) {
-      var b = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.85, 0.16), board);
-      b.position.set(p[0] + dir * 1.6, y + 4.1 - i * 1.0, p[1]);
+      var b = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.8, 0.16), board);
+      b.position.set(p[0] + dir * 2.0, y + 4.1 - i * 1.0, p[1]);
       b.rotation.y = dir * 0.5; group.add(b);
     });
   });

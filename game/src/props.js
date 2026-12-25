@@ -111,7 +111,7 @@ function buildWorldProps(scene) {
   var fsY = hAt(-678, 218);
   forkStone.position.set(-678, fsY + 2.6, 218); forkStone.rotation.y = 0.6;
   forkStone.name = 'ForkWaystone52m'; forkStone.castShadow = true; group.add(forkStone);
-  var forkHalo = new THREE.Mesh(new THREE.SphereGeometry(2.6, 14, 10),
+  var forkHalo = new THREE.Mesh(new THREE.SphereGeometry(1.8, 14, 10),
     new THREE.MeshBasicMaterial({ color: '#38E8FF', transparent: true, opacity: 0.22,
       blending: THREE.AdditiveBlending, depthWrite: false }));
   forkHalo.position.set(-678, fsY + 5.6, 218); group.add(forkHalo);
@@ -121,7 +121,7 @@ function buildWorldProps(scene) {
     var sx = 250 + Math.cos(ang) * 300 * (0.92 + srnd() * 0.16);
     var sz = 560 + Math.sin(ang) * 220 * (0.92 + srnd() * 0.16);
     if (S.distanceToRoad(sx, sz) < 16) continue;
-    var ss = 1.0 + srnd() * 1.5;
+    var ss = 0.7 + srnd() * 0.9;
     shore.push({ x: sx, z: sz, h: 0, y: Math.max(hAt(sx, sz), -0.5) + 1.4 * ss, r: srnd() * 6.28, s: ss });
   }
   group.add(instanced(new THREE.DodecahedronGeometry(1.9, 0), '#8A7A66', shore, 0, 'ShoreRocks'));
@@ -133,7 +133,7 @@ function buildWorldProps(scene) {
   var bushes = scatterPoints(110, function (x, z) {
     return S.distanceToRoad(x, z) < 38;
   }, 97531, [330, 600, 370, 555]);
-  bushes.forEach(function (p) { p.s *= 2.20; p.y = p.h + 0.55 * p.s; });
+  bushes.forEach(function (p) { p.s *= 1.50; p.y = p.h + 0.55 * p.s; });
   group.add(instanced(new THREE.IcosahedronGeometry(1.05, 0), '#2B744E', bushes, 0,
     'RoadsideFlowerBushes', ['#2B744E', '#3B8B59', '#E85D8A', '#FFD859', '#FF8A3D', '#2B744E']));
   total += bushes.length;
@@ -158,8 +158,8 @@ function buildWorldProps(scene) {
   var tents = scatterPoints(30, function (x, z) {
     var d = S.distanceToRoad(x, z); return d > 17 && d < 52;
   }, 424242, [395, 580, 430, 625]);
-  tents.forEach(function (p) { p.s *= 2.00; });
-  [[387,591,1.7],[400,568,1.8],[414,544,1.7],[428,520,1.6]].forEach(function (p) {
+  tents.forEach(function (p) { p.s *= 1.40; });
+  [[387,591,1.2],[400,568,1.25],[414,544,1.2],[428,520,1.15]].forEach(function (p) {
     tents.push({ x: p[0], z: p[1], h: hAt(p[0], p[1]), r: 0.5, s: p[2] }); });
   group.add(instanced(tentGeo, '#FFFFFF', tents, 0, 'Tents',
     ['#E85D8A', '#2AC4D6', '#FF8A3D', '#7C5CD6', '#3B8B59', '#D93A2B']));
@@ -174,7 +174,7 @@ function buildWorldProps(scene) {
     { geo: new THREE.CylinderGeometry(0.14, 0.18, 7.5, 6), color: '#7A4A26', y: 3.75 },
     { geo: new THREE.ConeGeometry(5.2, 1.9, 9), color: '#FFFFFF', y: 7.9 }]);
   var umbs = [[392,586],[407,561],[422,537],[437,513],[380,598]].map(function (p) {
-    return { x: p[0], z: p[1], h: hAt(p[0], p[1]), r: 0.4, s: 1.25 }; });
+    return { x: p[0], z: p[1], h: hAt(p[0], p[1]), r: 0.4, s: 0.90 }; });
   group.add(instanced(umbGeo, '#FFFFFF', umbs, 0, 'Umbrellas',
     ['#D93A2B', '#FFD859', '#2AC4D6', '#E85D8A', '#FF8A3D']));
   total += umbs.length;
@@ -187,7 +187,7 @@ function buildWorldProps(scene) {
     poles.push({ x: bx + 36, z: bz - 20, h: hAt(bx + 36, bz - 20), r: 0, s: 1 });
     for (var bp = 0; bp < 13; bp++) {
       var bt = (bp + 0.5) / 13, px = bx + 36 * bt, pz = bz - 20 * bt;
-      pens.push({ x: px, z: pz, h: 0, r: 0.5, s: 1.10,
+      pens.push({ x: px, z: pz, h: 0, r: 0.5, s: 0.75,
         y: hAt(px, pz) + 10.6 - Math.sin(bt * Math.PI) * 2.1 });
     }
   }
@@ -223,10 +223,10 @@ function buildWorldProps(scene) {
     var rox = -rdz / rdl, roz = rdx / rdl, rhd = Math.atan2(rdx, rdz);
     if (ri % 2 === 0) [-1, 1].forEach(function (sg) {
       var qx = ra.x + rox * sg * 1.45, qz = ra.z + roz * sg * 1.45;
-      chv.push({ x: qx, z: qz, h: 0, y: hAt(qx, qz) + 0.34, r: rhd + sg * 0.6, s: 1.60 });
+      chv.push({ x: qx, z: qz, h: 0, y: hAt(qx, qz) + 0.34, r: rhd + sg * 0.6, s: 1.10 });
       var ex = ra.x + rox * sg * 8.6, ez = ra.z + roz * sg * 8.6;
       if (ra.z < 608 && hAt(ex, ez) > 1.5)
-        edge.push({ x: ex, z: ez, h: 0, y: hAt(ex, ez) + 0.7, r: ri * sg, s: 2.40 });
+        edge.push({ x: ex, z: ez, h: 0, y: hAt(ex, ez) + 0.7, r: ri * sg, s: 1.60 });
     });
   }
   group.add(instanced(new THREE.BoxGeometry(0.95, 0.14, 5.2), '#FFF3D6', chv, 0, 'Chevrons'));
@@ -286,9 +286,9 @@ function buildWindGates() {
       var post = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 11, 7),
         new THREE.MeshLambertMaterial({ color: '#7A4A26' }));
       post.position.set(off, 5.5, 0); post.castShadow = true; g.add(post);
-      var flag = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 1.7),
+      var flag = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.2),
         new THREE.MeshBasicMaterial({ color: '#D93A2B', side: THREE.DoubleSide }));
-      flag.position.set(off + (off < 0 ? 2.3 : -2.3), 10.2, 0);
+      flag.position.set(off + (off < 0 ? 1.6 : -1.6), 10.2, 0);
       flag.name = 'WindFlag'; g.add(flag);
     });
     var beam = new THREE.Mesh(new THREE.BoxGeometry(13, 0.7, 0.7),

@@ -35,12 +35,12 @@ function buildCloudLayer(scene) {
     var cy = 230 + rnd() * 80;
     var puffs = 3 + Math.floor(rnd() * 3);
     for (var j = 0; j < puffs; j++) {
-      var pr = 26 + rnd() * 34;
+      var pr = 15 + rnd() * 19;
       parts.push({
         geo: new THREE.IcosahedronGeometry(pr, 1),
         color: j === puffs - 1 ? '#CBE7F5' : '#FFFDF5',
         x: cx + (j - (puffs - 1) / 2) * pr * 1.15, y: cy + (rnd() - 0.5) * 12,
-        z: cz + (rnd() - 0.5) * 36, ry: rnd() * Math.PI, sy: 0.42
+        z: cz + (rnd() - 0.5) * 36, ry: rnd() * Math.PI, sy: 0.55
       });
     }
   }
