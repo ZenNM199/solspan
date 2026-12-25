@@ -59,7 +59,7 @@ function setTimeOfDay(t) {
     skyDome.material.uniforms.warm.value.set(P.fogWarm).lerp(new THREE.Color(P.fogDusk), dusk);
   }
   scene.fog.color.set(P.fogDay).lerp(new THREE.Color(P.fogDusk), dusk);
-  scene.fog.density = SOLSPAN_CONFIG.fogDensityDay * (1 + dusk * 0.25);
+  scene.fog.density = SOLSPAN_CONFIG.fogDensityDay + dusk * 0.0002;
   if (window.SOLSPAN.updateSkyLighting) window.SOLSPAN.updateSkyLighting(dusk);
   var ang = (t - 0.25) * Math.PI * 1.15;
   sunLight.position.set(Math.cos(ang) * 420, 260 + Math.cos(ang) * 160, -260);

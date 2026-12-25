@@ -6,12 +6,15 @@ function part(geo, color, x, y, z) {
 function createPlayerRig() {
   var P = SOLSPAN_CONFIG.palette;
   var rig = new THREE.Group(); rig.name = 'Surveyor';
-  var robe = part(new THREE.CylinderGeometry(0.34, 0.52, 1.15, 10), P.robe, 0, 0.95, 0); rig.add(robe);
+  var robe = part(new THREE.CylinderGeometry(0.28, 0.45, 1.15, 12), P.robe, 0, 0.95, 0); rig.add(robe);
   var chest = part(new THREE.BoxGeometry(0.72, 0.5, 0.42), P.robeWhite, 0, 1.42, 0); rig.add(chest);
   var head = part(new THREE.SphereGeometry(0.31, 16, 12), '#F2C49B', 0, 1.86, 0); rig.add(head);
-  var hatBrim = part(new THREE.CylinderGeometry(0.74, 0.78, 0.1, 18), P.sunHat, 0, 2.04, 0); rig.add(hatBrim);
+  var hatPts = [[0.01,0.16],[0.34,0.15],[0.58,0.07],[0.78,-0.03],[0.86,-0.10]].map(function(q){return new THREE.Vector2(q[0],q[1]);});
+  var hatBrim = part(new THREE.LatheGeometry(hatPts, 20), P.sunHat, 0, 2.04, 0); rig.add(hatBrim);
   var hatTop = part(new THREE.CylinderGeometry(0.34, 0.4, 0.3, 14), P.sunHat, 0, 2.2, 0); rig.add(hatTop);
   var pack = part(new THREE.BoxGeometry(0.55, 0.75, 0.3), '#B87333', 0, 1.35, 0.36); rig.add(pack);
+  var packLamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 9), new THREE.MeshBasicMaterial({ color: '#FFD859' }));
+  packLamp.position.set(0, 1.52, 0.56); rig.add(packLamp);
   var antenna = part(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), '#3E4454', 0.28, 2.15, 0.36); rig.add(antenna);
   var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8), new THREE.MeshBasicMaterial({ color: '#38E8FF' }));
   lamp.position.set(0.28, 2.74, 0.36); rig.add(lamp);
@@ -30,6 +33,14 @@ function createPlayerRig() {
   rig.userData = { legs: legs, arms: arms, scarf: scarf, lamp: lamp, robe: robe };
   return rig;
 }
+function solarTex() {
+  return S.canvasTex(128, function (c, n) {
+    c.fillStyle = '#164E8C'; c.fillRect(0, 0, n, n);
+    for (var x = 0; x <= n; x += 16) { c.fillStyle = '#FFD24D'; c.fillRect(x, 0, 2, n); }
+    for (var y = 0; y <= n; y += 16) { c.fillStyle = '#7CD4EC'; c.fillRect(0, y, n, 2); }
+    c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(0, 0, n, 26);
+  }, 1, 1);
+}
 function createSolarBuggy() {
   var P = SOLSPAN_CONFIG.palette;
   var buggy = new THREE.Group(); buggy.name = 'SOL4SolarSailBuggy';
@@ -46,7 +57,9 @@ function createSolarBuggy() {
   wheel2.position.set(0, 1.42, -0.28); wheel2.rotation.x = -0.5; body.add(wheel2);
   var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail);
   [-0.82, 0.82].forEach(function (off) {
-    sail.add(part(new THREE.BoxGeometry(1.05, 0.08, 1.05), '#1E88E5', off, 0, 0));
+    var panel = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.08, 1.05),
+      new THREE.MeshLambertMaterial({ map: solarTex() }));
+    panel.position.set(off, 0, 0); panel.castShadow = true; sail.add(panel);
     sail.add(part(new THREE.BoxGeometry(1.13, 0.05, 0.09), '#FFD24D', off, 0.03, -0.52));
     sail.add(part(new THREE.BoxGeometry(1.13, 0.05, 0.09), '#FFD24D', off, 0.03, 0.52));
     sail.add(part(new THREE.BoxGeometry(0.07, 0.1, 1.02), '#7CD4EC', off, 0.02, 0));
@@ -66,14 +79,33 @@ function createSolarBuggy() {
   var wheels = [];
   [[-1.05, -1.32, true], [1.05, -1.32, true], [-1.05, 1.32, false], [1.05, 1.32, false]].forEach(function (w) {
     var holder = new THREE.Group(); holder.position.set(w[0], 0.52, w[1]);
-    var tyre = new THREE.Mesh(new THREE.CylinderGeometry(0.52, 0.52, 0.42, 18),
+    var tyre = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.54, 20),
       new THREE.MeshLambertMaterial({ color: '#1C1F26' }));
     tyre.rotation.z = Math.PI / 2; tyre.castShadow = true; holder.add(tyre);
-    var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.46, 12),
+    var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.58, 14),
       new THREE.MeshLambertMaterial({ color: '#F5B82E' }));
     hub.rotation.z = Math.PI / 2; holder.add(hub);
     buggy.add(holder);
     wheels.push({ holder: holder, tyre: tyre, front: w[2] });
+  });
+  [-1.05, 1.05].forEach(function (fx) {
+    [-1.32, 1.32].forEach(function (fz) {
+      var fender = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.13, 8, 18, Math.PI),
+        new THREE.MeshLambertMaterial({ color: P.buggyCream }));
+      fender.position.set(fx, 0.56, fz); fender.rotation.y = Math.PI / 2;
+      fender.castShadow = true; body.add(fender);
+    });
+  });
+  var rollBar = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.09, 8, 20, Math.PI),
+    new THREE.MeshLambertMaterial({ color: '#3E4454' }));
+  rollBar.position.set(0, 1.18, 0.92); rollBar.castShadow = true; body.add(rollBar);
+  var flames = [];
+  [-0.55, 0.55].forEach(function (fx) {
+    var flame = new THREE.Mesh(new THREE.ConeGeometry(0.24, 1.5, 10),
+      new THREE.MeshBasicMaterial({ color: '#FFB82E', transparent: true, opacity: 0.9,
+        blending: THREE.AdditiveBlending, depthWrite: false }));
+    flame.position.set(fx, 0.68, 2.65); flame.rotation.x = Math.PI / 2;
+    flame.visible = false; body.add(flame); flames.push(flame);
   });
   var dust = [];
   for (var d = 0; d < 4; d++) {
@@ -81,7 +113,7 @@ function createSolarBuggy() {
       new THREE.MeshBasicMaterial({ color: '#E8C996', transparent: true, opacity: 0 }));
     puff.visible = false; buggy.add(puff); dust.push({ mesh: puff, life: 0 });
   }
-  buggy.userData = { body: body, wheels: wheels, leds: leds, sail: sail, flag: flag, dust: dust, dustIndex: 0 };
+  buggy.userData = { body: body, wheels: wheels, leds: leds, sail: sail, flag: flag, dust: dust, dustIndex: 0, flames: flames };
   return buggy;
 }
 function createPlayerState() {
@@ -207,6 +239,7 @@ function syncPlayerMeshes(state, rig, buggy, time) {
   u.leds.forEach(function (led, i) { led.material.color.set(i < lit ? '#2AF5D2' : '#274B4A'); });
   u.sail.rotation.x = -0.3 - (state.charging ? 0.12 : 0);
   u.flag.rotation.y = Math.sin(time * 6) * 0.4;
+  if (u.flames) u.flames.forEach(function (fl) { fl.visible = !!state.boosting; fl.scale.set(1, 1 + Math.sin(time * 31) * 0.22, 1); });
   if (state.mode === 'buggy') {
     rig.position.set(0, 1.02, 0.55);
     rig.scale.setScalar(SOLSPAN_CONFIG.foot.surveyorScaleInBuggy);

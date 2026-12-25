@@ -26,12 +26,12 @@ function buildRamp(group, lm, dirX, dirZ, topY) {
   var run = 44, rise = Math.max(4, topY - lm.baseY);
   var len = Math.hypot(run, rise), ang = Math.atan2(rise, run);
   var midX = lm.x + dirX * 26, midZ = lm.z + dirZ * 26;
-  var slab = box(3.6, 1.4, len, '#EAE4D6', midX, lm.baseY + rise / 2, midZ, Math.atan2(dirX, dirZ));
-  slab.rotation.order = 'YXZ'; slab.rotation.x = ang;
+  var slab = box(3.6, 1.4, len, '#B98A5E', midX, lm.baseY + rise / 2, midZ, Math.atan2(dirX, dirZ));
+  slab.rotation.order = 'YXZ'; slab.rotation.x = ang; slab.castShadow = false;
   group.add(slab);
   for (var i = 0; i < 16; i++) {
     var t = i / 15, d = 44 - t * 36;
-    var step = box(3.6, 0.55, 2.4, i % 2 ? '#D95B38' : '#EAE4D6',
+    var step = box(3.6, 0.55, 2.4, i % 2 ? '#D95B38' : '#C9A06B',
       lm.x + dirX * d, lm.baseY + rise * t + 0.7, lm.z + dirZ * d, Math.atan2(dirX, dirZ));
     group.add(step);
   }
@@ -178,10 +178,10 @@ function buildMonolithBridge(lm) {
     var arch = new THREE.Mesh(new THREE.TorusGeometry(17, 2.7, 8, 24, Math.PI),
       mat('#A85A38'));
     arch.position.set(lm.x + 30 + off * Math.cos(0.45), lm.baseY + lm.height * 0.62 - 17, lm.z + 18 - off * Math.sin(0.45));
-    arch.rotation.y = 0.45; arch.castShadow = true; g.add(arch);
+    arch.rotation.y = 0.45; arch.castShadow = false; g.add(arch);
     [-17, 17].forEach(function (e) {
       var px = arch.position.x + e * 0.9, pz = arch.position.z - e * 0.435, py = S.heightAt(px, pz);
-      g.add(box(3.8, 76.7 - py, 3.8, '#6E3A24', px, (76.7 + py) / 2, pz));
+      g.add(box(3.8, 82.7 - py, 3.8, '#6E3A24', px, (76.7 + py - 6) / 2, pz));
     });
   });
   for (var wi = 0; wi < 4; wi++)

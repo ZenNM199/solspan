@@ -99,7 +99,7 @@ function nearestRoadInfo(x, z, full) {
 function distanceToRoad(x, z) { return nearestRoadInfo(x, z).dist; }
 function nearestRoadPoint(x, z) { var n = nearestRoadInfo(x, z); return { x: n.x, z: n.z, h: n.h, dist: n.dist }; }
 function roadRibbonGeometry(samples, width, lift, kind) {
-  var pos = [], idx = [], col = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road),
+  var pos = [], idx = [], col = [], uv = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road),
     cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge),
     cDash = new THREE.Color(kind === 'shortcut' ? '#38E8FF' : '#FFE07A').lerp(cRoad,kind[1]>'t'?.25:0),
     cBand = new THREE.Color('#D9A45C'), cTrack = new THREE.Color('#C99A55');
@@ -114,7 +114,7 @@ function roadRibbonGeometry(samples, width, lift, kind) {
      [3.6, band2], [width / 2, cRoad], [width / 2 + 0.9, cEdge]].forEach(function (e) {
       var vx = s.x + ox * e[0], vz = s.z + oz * e[0];
       pos.push(vx, S.heightAt(vx, vz) + lift, vz);
-      col.push(e[1].r, e[1].g, e[1].b);
+      col.push(e[1].r, e[1].g, e[1].b); uv.push((e[0] / width) + 0.5, s.dist / 15);
     });
     if (i > 0) for (var k = 0; k < 11; k++) {
       var a = (i - 1) * 12 + k, b = i * 12 + k;
@@ -124,12 +124,28 @@ function roadRibbonGeometry(samples, width, lift, kind) {
   var g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
   g.setIndex(idx); g.computeVertexNormals();
   return g;
 }
+function roadTex() {
+  return S.canvasTex(256, function (c, n) {
+    c.fillStyle = '#F7EBD2'; c.fillRect(0, 0, n, n);
+    for (var i = 0; i < 260; i++) {
+      var x = (i * 67) % n, y = (i * 113) % n;
+      c.fillStyle = i % 3 ? 'rgba(120,90,55,0.16)' : 'rgba(255,255,255,0.20)';
+      c.beginPath(); c.ellipse(x, y, 7 + i % 5, 4 + i % 3, i, 0, 7); c.fill();
+    }
+    c.fillStyle = 'rgba(90,60,30,0.20)'; c.fillRect(58, 0, 28, n); c.fillRect(170, 0, 28, n);
+    c.fillStyle = 'rgba(255,224,122,0.92)';
+    c.beginPath(); c.moveTo(104, 52); c.lineTo(128, 24); c.lineTo(152, 52);
+    c.lineTo(152, 76); c.lineTo(128, 50); c.lineTo(104, 76); c.closePath(); c.fill();
+    c.fillStyle = 'rgba(70,45,25,0.28)'; c.fillRect(0, 0, 12, n); c.fillRect(n - 12, 0, 12, n);
+  }, 1, 1);
+}
 function buildRoadNetwork(scene) {
   var group = new THREE.Group(); group.name = 'SunRingRoads';
-  var mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  var mat = new THREE.MeshBasicMaterial({ map: roadTex(), vertexColors: true, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   ROAD_ROUTES.forEach(function (route) {
     var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24, route.kind), mat);
     mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh);
@@ -182,7 +198,7 @@ function buildForkSignposts(scene) {
   })();
   var sp = [[-646, 240], [-664, 228], [-684, 212], [-702, 190], [-716, 162], [-726, 130], [-732, 96]]
     .map(function (p, i) { return { x: p[0], z: p[1], dist: i * 30 }; });
-  group.add(new THREE.Mesh(roadRibbonGeometry(sp, 13, 1.0, 'sun'),
+  group.add(new THREE.Mesh(roadRibbonGeometry(sp, 13, 0.42, 'sun'),
     new THREE.MeshBasicMaterial({ vertexColors: 1, side: 2 })));
   [[558, 262], [-458, -438], [14, 832]].forEach(function (p) {
     var y = S.heightAt(p[0], p[1]);
