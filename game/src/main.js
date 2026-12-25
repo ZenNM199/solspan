@@ -262,10 +262,10 @@ function stageShowcaseShot(n) {
     lightBeacons(['harbor', 'arch', 'astrolabe', 'lighthouse']);
     missionState.score = 3100; missionState.targetId = 'mills';
     playerState.mode = 'foot';
-    playerState.x = -670; playerState.z = -510; playerState.y = 7;
+    playerState.x = -736; playerState.z = -500; playerState.y = window.SOLSPAN.heightAt(-736, -500);
     playerState.displayBattery = 78; playerState.displayRate = 6;
     playerState.yaw = Math.atan2(0 - (-632), -(-220 - (-532)));
-    playerState.buggyX = -622; playerState.buggyZ = -517; playerState.buggyYaw = 1.1;
+    playerState.buggyX = -729; playerState.buggyZ = -489; playerState.buggyYaw = 1.1;
     playerState.speed = 0; playerState.battery = 78;
     playerState.aimBeacon = 'lighthouse';
     playerState.aimAngle = window.SOLSPAN.bearingToCrown(landmarkById('lighthouse'));
@@ -273,7 +273,7 @@ function stageShowcaseShot(n) {
     window.SOLSPAN.showMissionBanner(missionState, 'BEACON 4/6 ALIGNED +650 · SALT-BRINE SHORTCUT UNLOCKED');
     missionState.bannerUntil = Infinity;
     window.SOLSPAN.aimMirrorBeam(scene, landmarkById('lighthouse'), playerState.aimAngle);
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-679, 10, -501], [-579, 18, -522], 63);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-758, playerState.y + 1.2, -500], [-658, playerState.y + 20.6, -500], 36);
   } else if (n === 3) {
     setTimeOfDay(0.72);
     lightBeacons(['harbor', 'arch']);
