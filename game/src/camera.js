@@ -20,8 +20,8 @@ function bindCameraMouse(ctrl, dom) {
     if (window.SOLSPAN.onCameraDrag) window.SOLSPAN.onCameraDrag(dx);
   });
 }
-function setShowcaseCamera(ctrl, pos, look) {
-  ctrl.showcase = { pos: pos, look: look };
+function setShowcaseCamera(ctrl, pos, look, fov) {
+  ctrl.showcase = { pos: pos, look: look, fov: fov };
 }
 function setAimCamera(ctrl, state, lm) {
   var dx = lm.x - state.x, dz = lm.z - state.z;
@@ -33,7 +33,8 @@ function updateHorizonCamera(ctrl, state, dt) {
   if (ctrl.showcase) {
     cam.position.set(ctrl.showcase.pos[0], ctrl.showcase.pos[1], ctrl.showcase.pos[2]);
     cam.lookAt(ctrl.showcase.look[0], ctrl.showcase.look[1], ctrl.showcase.look[2]);
-    if (Math.abs(cam.fov - C.fov) > 0.01) { cam.fov = C.fov; cam.updateProjectionMatrix(); }
+    var sf = ctrl.showcase.fov || C.fov;
+    if (Math.abs(cam.fov - sf) > 0.01) { cam.fov = sf; cam.updateProjectionMatrix(); }
     return;
   }
   if (ctrl.orbitTimer > 0) ctrl.orbitTimer -= dt;

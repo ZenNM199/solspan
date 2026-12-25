@@ -242,20 +242,20 @@ function stageShowcaseShot(n) {
   resetForShot();
   if (n === 1) {
     setTimeOfDay(0.34);
-    lightBeacons(['harbor', 'arch']);
-    missionState.score = 1550; missionState.targetId = 'astrolabe';
+    lightBeacons(['harbor', 'arch', 'astrolabe']);
+    missionState.score = 2150; missionState.targetId = 'mills';
     playerState.mode = 'buggy';
-    playerState.x = 359; playerState.z = 601; playerState.yaw = Math.atan2(520 - 359, -(340 - 601));
-    playerState.buggyX = 359; playerState.buggyZ = 601; playerState.buggyYaw = playerState.yaw;
-    playerState.y = window.SOLSPAN.heightAt(359, 601);
-    playerState.routeCardHtml = '<div class="routeTitle">NEXT: ASTROLABE SPIRE · 305m</div>' +
+    playerState.x = 348; playerState.z = 622; playerState.yaw = 0.26;
+    playerState.buggyX = 348; playerState.buggyZ = 622; playerState.buggyYaw = playerState.yaw;
+    playerState.y = window.SOLSPAN.heightAt(348, 622);
+    playerState.routeCardHtml = '<div class="routeTitle">NEXT: AQUEDUCT MILLS · 1030m</div>' +
       '<div style="color:#5CE6B8">SUN ROAD ACTIVE · +6%/s SOLAR</div>' +
-      '<div style="color:#FFD859">ALT AHEAD: WIND-RIDGE SHORTCUT</div>';
-    window.SOLSPAN.spawnDustBurst(scene, 359, playerState.y + 0.55, 604.4);
+      '<div style="color:#FFD859">ALT AHEAD: PINE WIND-RIDGE</div>';
+    window.SOLSPAN.spawnDustBurst(scene, 348, playerState.y + 0.55, 625.4);
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [356, playerState.y + 2.80, 615], [370, playerState.y + 11, 432]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [338, playerState.y + 6.30, 652], [322, playerState.y + 15, 470], 63);
   } else if (n === 2) {
     setTimeOfDay(0.38);
     skyDome.material.uniforms.zenith.value.set('#1C559A');
@@ -263,7 +263,7 @@ function stageShowcaseShot(n) {
     lightBeacons(['harbor', 'arch', 'astrolabe', 'lighthouse']);
     missionState.score = 3100; missionState.targetId = 'mills';
     playerState.mode = 'foot';
-    playerState.x = -634; playerState.z = -526; playerState.y = 48;
+    playerState.x = -652; playerState.z = -546; playerState.y = 48;
     playerState.displayBattery = 78; playerState.displayRate = 6;
     playerState.yaw = Math.atan2(0 - (-632), -(-220 - (-532)));
     playerState.buggyX = -622; playerState.buggyZ = -517; playerState.buggyYaw = 1.1;
@@ -274,7 +274,7 @@ function stageShowcaseShot(n) {
     window.SOLSPAN.showMissionBanner(missionState, 'BEACON 4/6 ALIGNED +650 · SALT-BRINE SHORTCUT UNLOCKED');
     missionState.bannerUntil = Infinity;
     window.SOLSPAN.aimMirrorBeam(scene, landmarkById('lighthouse'), playerState.aimAngle);
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-637.5, 49.6, -523.5], [-613, 53.5, -540]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-680, 54, -540], [-580, 56, -532]);
   } else if (n === 3) {
     setTimeOfDay(0.72);
     lightBeacons(['harbor', 'arch']);
@@ -282,7 +282,7 @@ function stageShowcaseShot(n) {
     missionState.plannedRoute = 'shortcut';
     missionState.upgrades.radar = true;
     playerState.mode = 'buggy';
-    playerState.x = -640; playerState.z = 244; playerState.yaw = Math.atan2(-720 - (-640), -(-40 - 244));
+    playerState.x = -640; playerState.z = 244; playerState.yaw = Math.atan2(-80, 284);
     playerState.buggyX = -640; playerState.buggyZ = 244; playerState.buggyYaw = playerState.yaw;
     playerState.y = window.SOLSPAN.heightAt(-640, 244) + 0.12;
     playerState.routeCardHtml = '<div class="routeTitle routeTitleBig">ROUTE CHOICE · CANYON MONOLITH</div>' +
@@ -294,7 +294,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 54 / 3.6; playerState.battery = 58;
     playerState.displaySpeedKmh = 54; playerState.displayBattery = 58; playerState.displayRate = -5;
     playerState.inShadowNow = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-636.5, playerState.y + 3.7, 250.5], [-662, playerState.y + 12, 180]);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-622, playerState.y + 7, 262], [-665, playerState.y + 10, 175]);
   } else if (n === 4) {
     setTimeOfDay(0.34);
     lightBeacons(['harbor', 'arch', 'astrolabe', 'mills', 'lighthouse']);

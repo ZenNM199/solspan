@@ -180,6 +180,10 @@ function buildMonolithBridge(lm) {
       mat('#A85A38'));
     arch.position.set(lm.x + 30 + off * Math.cos(0.45), lm.baseY + lm.height * 0.62 - 17, lm.z + 18 - off * Math.sin(0.45));
     arch.rotation.y = 0.45; arch.castShadow = true; g.add(arch);
+    [-17, 17].forEach(function (e) {
+      var px = arch.position.x + e * 0.9, pz = arch.position.z - e * 0.435, py = S.heightAt(px, pz);
+      g.add(box(2.2, 76.7 - py, 2.2, '#6E3A24', px, (76.7 + py) / 2, pz));
+    });
   });
   for (var wi = 0; wi < 4; wi++)
     g.add(box(1.6, 2.6, 0.4, '#FFD859', lm.x, lm.baseY + 14 + wi * 13, lm.z + 4.7));
