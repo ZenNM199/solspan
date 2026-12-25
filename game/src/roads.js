@@ -166,9 +166,9 @@ function buildForkSignposts(scene) {
   var board = new THREE.MeshLambertMaterial({ color: '#F2E2C4' });
   (function () {
     var fx = -655, fz = 232, fy = S.heightAt(fx, fz);
-    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 4.5, 7), wood);
-    post.position.set(fx, fy + 2.25, fz); post.castShadow = true; group.add(post);
-    [['← SHADOW CUT 460m', '#38E8FF', 4.05, -1], ['SUN RIM 940m →', '#FFD859', 3.05, 1]].forEach(function (b) {
+    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 5.5, 7), wood);
+    post.position.set(fx, fy + 2.75, fz); post.castShadow = true; group.add(post);
+    [['← SHADOW CUT 460m', '#38E8FF', 4.65, -1], ['SUN RIM 940m →', '#FFD859', 3.65, 1]].forEach(function (b) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96;
       var cx = cv.getContext('2d');
       cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96);
