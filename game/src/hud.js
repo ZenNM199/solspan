@@ -9,12 +9,12 @@ function initHud() {
    'victory', 'victoryBody', 'intro'].forEach(function (id) { hudEls[id] = el(id); });
   return hudEls;
 }
-function compassText(yawDeg, target, dist, waystoneDist, radar) {
+function compassText(yawDeg, target, dist, relicDist, radar) {
   var dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
   var deg = ((Math.round(yawDeg) % 360) + 360) % 360;
   var dir = dirs[Math.round(deg / 45) % 8];
   var text = dir + ' ' + ('00' + deg).slice(-3) + '° · ◆ ' + target.short.toUpperCase() + ' ' + Math.round(dist) + 'm';
-  if (radar && waystoneDist != null && waystoneDist < 180) text += ' · ◇ WAYSTONE ' + Math.round(waystoneDist) + 'm';
+  if (radar && relicDist != null && relicDist < 180) text += ' · ◇ RELIC ' + Math.round(relicDist) + 'm';
   return text;
 }
 function taskListHtml(missions, state) {
@@ -38,14 +38,14 @@ function updateHud(missions, state, camYaw) {
   if (!hudEls.compass) initHud();
   var target = landmarkById(missions.targetId) || nextTarget(missions, state);
   var dist = Math.hypot(state.x - target.x, state.z - target.z);
-  var nearestWaystone = null;
+  var nearestRelic = null;
   WAYSTONES.forEach(function (w) {
     if (missions.waystonesFound.indexOf(w.id) >= 0) return;
     var d = Math.hypot(state.x - w.x, state.z - w.z);
-    if (nearestWaystone == null || d < nearestWaystone) nearestWaystone = d;
+    if (nearestRelic == null || d < nearestRelic) nearestRelic = d;
   });
   var yawDeg = (state.mode === 'buggy' ? state.buggyYaw : state.yaw) * 180 / Math.PI;
-  hudEls.compass.textContent = compassText(yawDeg, target, dist, nearestWaystone, missions.upgrades.radar);
+  hudEls.compass.textContent = compassText(yawDeg, target, dist, nearestRelic, missions.upgrades.radar);
   var bannerActive = missions.banner && performance.now() < missions.bannerUntil;
   hudEls.bannerMain.textContent = bannerActive ? missions.banner : SOLSPAN_CONFIG.bannerMain;
   hudEls.bannerSub.textContent = bannerActive ? (missions.bannerSub || 'SOLSPAN · ' + missions.lit.length + '/6 BEACONS LIT') : SOLSPAN_CONFIG.bannerSubShort;
@@ -117,27 +117,28 @@ function showVictorySummary(missions) {
     '<div class="big">EXPEDITION COMPLETE</div>' +
     '<div>6/6 SUN-BEACONS ALIGNED · SOLSTICE IGNITION</div>' +
     '<div>SCORE ' + missions.score.toLocaleString('en-US') + ' PTS · TIME ' + mins + ':' + ('0' + secs).slice(-2) + '</div>' +
-    '<div>WAYSTONES ' + missions.waystonesFound.length + '/18 · SHORTCUTS ' + missions.shortcutsCleared.length + '/3</div>' +
+    '<div>RELICS ' + missions.waystonesFound.length + '/18 · SHORTCUTS ' + missions.shortcutsCleared.length + '/3</div>' +
     '<div class="medal">' + missions.medal + '</div>' +
     '<div class="small">PRESS R TO KEEP EXPLORING THE LIT ISLAND</div>';
   hudEls.victory.style.display = 'flex';
 }
 function updateAtlasPanel(missions, state) {
   if (!hudEls.atlasProgress) initHud();
-  var tier = missions.upgrades.radar ? 'TIER 3 BUGGY'
-    : missions.upgrades.speed ? 'TIER 2 BUGGY'
-    : missions.upgrades.battery ? 'TIER 1 BUGGY' : 'SOL-4 STANDARD BUGGY';
+  var m = missions;
+  var tier = m.upgrades.radar ? 'TIER 3 BUGGY'
+    : m.upgrades.speed ? 'TIER 2 BUGGY'
+    : m.upgrades.battery ? 'TIER 1 BUGGY' : 'SOL-4 STANDARD BUGGY';
   hudEls.atlasProgress.innerHTML =
     '<div class="atlasCardTitle">EXPEDITION PROGRESS</div>' +
-    '<div style="font-size:22px;font-weight:900;color:#FFD859">' + missions.lit.length + ' / 6 BEACONS LIT</div>' +
-    '<div style="font-size:16px;font-weight:800">' + missions.waystonesFound.length + ' / 18 WAYSTONES · ' + tier + '</div>' +
-    '<div>' + missions.shortcutsCleared.length + ' / 3 SHORTCUTS CLEARED</div>' +
-    '<div style="font-size:18px;font-weight:800">SCORE ' + missions.score.toLocaleString('en-US') + ' PTS</div>';
+    '<div class="sunRoute" style="font-size:24px">' + m.lit.length + ' / 6 BEACONS LIT</div>' +
+    '<div style="font-size:18px;font-weight:800">' + m.waystonesFound.length + ' / 18 RELICS · ' + tier + '</div>' +
+    '<div>' + m.shortcutsCleared.length + ' / 3 SHORTCUTS CLEARED</div>' +
+    '<div style="font-size:18px;font-weight:800">SCORE ' + m.score.toLocaleString('en-US') + ' PTS</div>';
   var r = SHORTCUT_ROUTES[0];
   hudEls.atlasRoute.innerHTML =
     '<div class="atlasCardTitle">ROUTE PLANNER · NEXT BEACON</div>' +
-    '<div class="sunRoute" style="font-size:15px;font-weight:800">SUN ROAD ' + r.sunLength + 'm · +' + r.sunSolar + '% SOLAR</div>' +
-    '<div class="shadowRoute" style="font-size:15px;font-weight:800">SHADOW CUT ' + r.length + 'm · ' + r.solar + '% SOLAR</div>' +
+    '<div class="sunRoute" style="font-size:17px">SUN ROAD ' + r.sunLength + 'm · +' + r.sunSolar + '% SOLAR</div>' +
+    '<div class="shadowRoute" style="font-size:17px">SHADOW CUT ' + r.length + 'm · ' + r.solar + '% SOLAR</div>' +
     '<button id="atlasReturn" type="button">[M] RETURN TO VALLEY</button>';
   var btn = document.getElementById('atlasReturn');
   if (btn) btn.onclick = function () { if (S.toggleAtlas) S.toggleAtlas(false); };

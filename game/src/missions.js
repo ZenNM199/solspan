@@ -55,23 +55,24 @@ function collectWaystone(missions, state, w) {
   missions.waystonesFound.push(w.id);
   missions.score += SOLSPAN_CONFIG.score.waystone;
   var n = missions.waystonesFound.length;
+  var t = 'RELIC ' + n + '/18 · ';
   if (n >= 3 && !missions.upgrades.battery) {
     missions.upgrades.battery = true; state.batteryCap = 125;
-    showMissionBanner(missions, 'WAYSTONE ' + n + '/18 · +25% SOLAR BATTERY');
+    showMissionBanner(missions, t + '+25% SOLAR BATTERY');
   } else if (n >= 6 && !missions.upgrades.speed) {
     missions.upgrades.speed = true;
-    showMissionBanner(missions, 'WAYSTONE ' + n + '/18 · +12% TOP SPEED');
+    showMissionBanner(missions, t + '+12% TOP SPEED');
   } else if (n >= 9 && !missions.upgrades.radar) {
     missions.upgrades.radar = true;
-    showMissionBanner(missions, 'WAYSTONE ' + n + '/18 · COMPASS RADAR ONLINE');
+    showMissionBanner(missions, t + 'COMPASS RADAR ONLINE');
   } else if (n >= 12 && !missions.upgrades.charge) {
     missions.upgrades.charge = true;
-    showMissionBanner(missions, 'WAYSTONE ' + n + '/18 · +40% SOLAR CHARGE');
+    showMissionBanner(missions, t + '+40% SOLAR CHARGE');
   } else if (n >= 15) {
     missions.upgrades.master = n >= 18;
-    showMissionBanner(missions, 'WAYSTONE ' + n + '/18 · MASTER SURVEYOR');
+    showMissionBanner(missions, t + 'MASTER SURVEYOR');
   } else {
-    showMissionBanner(missions, 'WAYSTONE RELIC ' + n + '/18 · +250 PTS');
+    showMissionBanner(missions, t + '+250 PTS');
   }
   var obj = S.propObjects.waystones[w.id - 1];
   if (obj) { obj.stone.visible = false; obj.gem.visible = false; }

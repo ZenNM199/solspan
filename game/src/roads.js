@@ -102,7 +102,7 @@ function nearestRoadPoint(x, z) { var n = nearestRoadInfo(x, z); return { x: n.x
 function roadRibbonGeometry(samples, width, lift, kind) {
   var pos = [], idx = [], col = [], cRoad = new THREE.Color(SOLSPAN_CONFIG.palette.road),
     cEdge = new THREE.Color(SOLSPAN_CONFIG.palette.roadEdge),
-    cDash = new THREE.Color(kind === 'shortcut' ? '#38E8FF' : '#FFF3D6'),
+    cDash = new THREE.Color(kind === 'shortcut' ? '#38E8FF' : '#FFE07A').lerp(cRoad,kind[1]>'t'?.25:0),
     cBand = new THREE.Color('#D9A45C'), cTrack = new THREE.Color('#C99A55');
   for (var i = 0; i < samples.length; i++) {
     var s = samples[i], nx = samples[Math.min(samples.length - 1, i + 1)], pv = samples[Math.max(0, i - 1)];

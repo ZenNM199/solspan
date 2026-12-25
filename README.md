@@ -16,7 +16,7 @@ distance, while golden beams of light switch on across the horizon.
 - 5 biomes: Suncoast Harbor, Amber Canyon, Mirror Salt Flats, Emerald Pine Ridge, Obsidian Caldera
 - 7 named landmarks, 6 alignable sun-beacons plus the Great Heliostat Crown
 - 3 named shortcuts: Amber Shadow Cut, Salt-Brine Sprint, Pine Wind-Ridge
-- 18 Waystone Relics with buggy upgrades, 6 Sun-Cairns, 3 Wind-Boost Gates
+- 18 Relics with buggy upgrades, 6 Sun-Cairns, 3 Wind-Boost Gates
 - World Atlas and minimap baked 1:1 from the same terrain functions as the 3D world
 - Keyboard and mouse, fully offline, no network requests
 
