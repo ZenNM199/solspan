@@ -194,7 +194,7 @@ function buildMonolithBridge(lm) {
 }
 function buildHeliostatCrown(lm) {
   var g = new THREE.Group(), P = SOLSPAN_CONFIG.palette, spinners = [];
-  g.add(cyl(34, 46, 10, 12, P.basalt, lm.x, lm.baseY + 5, lm.z));
+  g.add(cyl(49.3, 66.7, 14.5, 12, P.basalt, lm.x, lm.baseY + 7.25, lm.z));
   for (var ci = 0; ci < 14; ci++) {
     var ca = ci / 14 * Math.PI * 2, cr = 150 + (ci % 4) * 38, ch = 18 + (ci * 7 % 17);
     var crag = new THREE.Mesh(new THREE.ConeGeometry(13 + (ci % 3) * 5, ch, 5), mat(P.basalt));
@@ -205,26 +205,26 @@ function buildHeliostatCrown(lm) {
   }
   for (var i = 0; i < 6; i++) {
     var a = i / 6 * Math.PI * 2;
-    var petal = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 5.2, 56, 4), mat(P.basalt));
+    var petal = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 7.54, 81.2, 4), mat(P.basalt));
     petal.scale.z = 0.38;
-    petal.position.set(lm.x + Math.cos(a) * 25, lm.baseY + 38, lm.z + Math.sin(a) * 25);
+    petal.position.set(lm.x + Math.cos(a) * 36.25, lm.baseY + 55.1, lm.z + Math.sin(a) * 36.25);
     petal.rotation.order = 'YXZ'; petal.rotation.y = -a;
     petal.rotation.x = Math.sin(a) * 0.3; petal.rotation.z = -Math.cos(a) * 0.3;
     petal.castShadow = true; g.add(petal);
-    var trim = box(1.1, 52, 1.1, '#F5B82E', lm.x + Math.cos(a) * 31, lm.baseY + 40, lm.z + Math.sin(a) * 31, -a);
+    var trim = box(1.6, 75.4, 1.6, '#F5B82E', lm.x + Math.cos(a) * 44.95, lm.baseY + 58, lm.z + Math.sin(a) * 44.95, -a);
     trim.rotation.x = Math.sin(a) * 0.3; trim.rotation.z = -Math.cos(a) * 0.3;
     g.add(trim);
   }
-  var prism = new THREE.Mesh(new THREE.OctahedronGeometry(14),
+  var prism = new THREE.Mesh(new THREE.OctahedronGeometry(20.3),
     new THREE.MeshPhongMaterial({ color: '#FFD859', emissive: 0x997711, shininess: 120, specular: 0xFFFFFF, flatShading: true }));
   prism.position.set(lm.x, lm.baseY + lm.height * 0.78, lm.z);
   prism.scale.y = 1.7; prism.name = 'SolarPrism';
   g.add(prism); spinners.push(prism);
-  var prismHalo = new THREE.Mesh(new THREE.SphereGeometry(24, 20, 16),
+  var prismHalo = new THREE.Mesh(new THREE.SphereGeometry(34.8, 20, 16),
     new THREE.MeshBasicMaterial({ color: '#FFD859', transparent: true, opacity: 0.34,
       blending: THREE.AdditiveBlending, depthWrite: false }));
   prismHalo.position.copy(prism.position); g.add(prismHalo);
-  var ring = torus(30, 1.2, P.brass, lm.x, lm.baseY + lm.height * 0.55, lm.z);
+  var ring = torus(43.5, 2.16, P.brass, lm.x, lm.baseY + lm.height * 0.55, lm.z);
   ring.rotation.x = Math.PI / 2.4; g.add(ring); spinners.push(ring);
   g.userData.spinners = spinners;
   g.userData.prism = prism;

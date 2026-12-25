@@ -258,6 +258,8 @@ function stageShowcaseShot(n) {
     window.SOLSPAN.setShowcaseCamera(cameraCtrl, [356, playerState.y + 2.80, 615], [370, playerState.y + 11, 432]);
   } else if (n === 2) {
     setTimeOfDay(0.38);
+    skyDome.material.uniforms.zenith.value.set('#1C559A');
+    skyDome.material.uniforms.horizon.value.set('#3A82BE');
     lightBeacons(['harbor', 'arch', 'astrolabe', 'lighthouse']);
     missionState.score = 3100; missionState.targetId = 'mills';
     playerState.mode = 'foot';

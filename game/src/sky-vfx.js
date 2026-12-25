@@ -76,11 +76,11 @@ function buildStylizedSkyDome(scene) {
   buildSunDisc(scene);
   return dome;
 }
-function beamCylinder(a, b, radius, color, opacity) {
+function beamCylinder(a, b, r0, r1, color, opacity, blending) {
   var dir = new THREE.Vector3().subVectors(b, a), len = dir.length();
-  var mesh = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, len, 12, 1, true),
+  var mesh = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, len, 12, 1, true),
     new THREE.MeshBasicMaterial({ color: color, transparent: true, opacity: opacity,
-      blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
+      blending: blending, depthWrite: false, fog: false }));
   mesh.position.copy(a).addScaledVector(dir, 0.5);
   mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
   mesh.userData.baseOpacity = opacity;
@@ -88,26 +88,19 @@ function beamCylinder(a, b, radius, color, opacity) {
 }
 function createVolumetricSunbeam(a, b, flareScale) {
   var group = new THREE.Group(); group.name = 'Sunbeam';
-  group.add(beamCylinder(a, b, 1.1, '#FFE9A0', 0.55));
-  group.add(beamCylinder(a, b, 3.2, '#FFB800', 0.70));
-  group.add(beamCylinder(a, b, 6.8, '#FF8A00', 0.22));
-  [[a, 9 * (flareScale || 1)], [b, 18 * (flareScale || 1)]].forEach(function (f) {
-    var flare = new THREE.Mesh(new THREE.SphereGeometry(f[1], 18, 14),
-      new THREE.MeshBasicMaterial({ color: '#FFC233', transparent: true, opacity: 0.36,
-        blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    flare.position.copy(f[0]); flare.userData.baseOpacity = 0.36;
-    flare.name = 'Flare'; group.add(flare);
+  group.add(beamCylinder(a, b, 1.0, 2.4, '#FFF3B8', 0.95, THREE.NormalBlending));
+  group.add(beamCylinder(a, b, 2.2, 5.2, '#FFA818', 0.65, THREE.NormalBlending));
+  group.add(beamCylinder(a, b, 3.8, 8.8, '#FF8814', 0.20, THREE.AdditiveBlending));
+  [[a, 5.5, 11.0], [b, 13.0, 23.0]].forEach(function (f) {
+    [[f[1], '#FFF2AE', 0.85, THREE.NormalBlending], [f[2], '#FFA420', 0.26, THREE.AdditiveBlending]]
+    .forEach(function (L) {
+      var flare = new THREE.Mesh(new THREE.SphereGeometry(L[0] * (flareScale || 1), 18, 14),
+        new THREE.MeshBasicMaterial({ color: L[1], transparent: true, opacity: L[2],
+          blending: L[3], depthWrite: false, fog: false }));
+      flare.position.copy(f[0]); flare.userData.baseOpacity = L[2];
+      flare.name = 'Flare'; group.add(flare);
+    });
   });
-  var motes = new THREE.InstancedMesh(new THREE.SphereGeometry(2.4, 8, 6),
-    new THREE.MeshBasicMaterial({ color: '#FFE98A', transparent: true, opacity: 0.68,
-      blending: THREE.AdditiveBlending, depthWrite: false, fog: false }), 64);
-  var mm = new THREE.Matrix4(), mr = skySeeded(777);
-  for (var mi = 0; mi < 64; mi++) {
-    var mt = (mi + 0.5) / 64, mp = a.clone().lerp(b, mt);
-    mp.x += (mr() - 0.5) * 6; mp.y += (mr() - 0.5) * 6; mp.z += (mr() - 0.5) * 6;
-    var ms = (0.55 + mr() * 0.75) * Math.min(1, mt * 6, (1 - mt) * 6); mm.makeScale(ms, ms, ms); mm.setPosition(mp);
-    motes.setMatrixAt(mi, mm); }
-  motes.name = 'Motes'; group.add(motes);
   skyVfxState.beams.push(group);
   return group;
 }
