@@ -89,13 +89,13 @@ function beamCylinder(a, b, radius, color, opacity) {
 function createVolumetricSunbeam(a, b, flareScale) {
   var group = new THREE.Group(); group.name = 'Sunbeam';
   group.add(beamCylinder(a, b, 1.1, '#FFFCE8', 0.95));
-  group.add(beamCylinder(a, b, 3.2, '#FFD859', 0.55));
-  group.add(beamCylinder(a, b, 6.8, '#FFAE2B', 0.20));
+  group.add(beamCylinder(a, b, 3.2, '#FFB800', 0.70));
+  group.add(beamCylinder(a, b, 6.8, '#FF8A00', 0.20));
   [[a, 9 * (flareScale || 1)], [b, 18 * (flareScale || 1)]].forEach(function (f) {
     var flare = new THREE.Mesh(new THREE.SphereGeometry(f[1], 18, 14),
-      new THREE.MeshBasicMaterial({ color: '#FFD859', transparent: true, opacity: 0.65,
+      new THREE.MeshBasicMaterial({ color: '#FFC233', transparent: true, opacity: 0.52,
         blending: THREE.AdditiveBlending, depthWrite: false, fog: false }));
-    flare.position.copy(f[0]); flare.userData.baseOpacity = 0.65;
+    flare.position.copy(f[0]); flare.userData.baseOpacity = 0.52;
     flare.name = 'Flare'; group.add(flare);
   });
   var motes = new THREE.InstancedMesh(new THREE.SphereGeometry(2.4, 8, 6),
