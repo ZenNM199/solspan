@@ -2,7 +2,6 @@ window.SOLSPAN = window.SOLSPAN || {};
 var SOLSPAN_CONFIG = {
   title: 'SOLSPAN — Aim 6 Sun-Beacons: 2.4km Open World, 5 Biomes, 7 Landmarks, Solar Buggy & Foot, 18 Relics',
   bannerMain: 'ALIGN 6 SUN-BEACONS TO LIGHT THE HORIZON',
-  bannerSub: 'SUN ROADS CHARGE YOUR BUGGY · SHADOW CANYONS CUT THE DISTANCE · DRIVE & CLIMB ON FOOT',
   bannerSubShort: 'SUN ROADS CHARGE · SHADOW CUTS SAVE TIME · BUGGY + FOOT',
   worldSize: 2400, half: 1200, islandRadius: 1020, seaLevel: 0,
   spawn: { x: 0, z: 910, y: 12, yaw: 0 },
@@ -30,7 +29,7 @@ var SOLSPAN_CONFIG = {
   },
   foot: { walk: 6.5, sprint: 11.0, accelTime: 0.18, jumpVy: 9.2, gravity: 22, step: 0.85, height: 2.0, surveyorScaleInBuggy: 1.18 },
   camera: { fov: 54, fovBoost: 60, buggyDist: 9.2, buggyHeight: 3.9, lookUp: 2.8, lookAhead: 18, footDist: 5.8, footHeight: 2.7, shoulder: 0.9 },
-  solar: { sunlitRate: 6, shadowRate: -5.5, boostRate: -9, startBattery: 84 },
+  solar: { sunlitRate: 8, driftRate: 3, eclipseRate: -1, corridorRate: 12, shadowRate: -5, boostRate: -9, startBattery: 84, cycleSeconds: 120 },
   score: { beacon: 600, beaconFirst: 500, waystone: 250, cairn: 150, shortcut: 300, ignition: 1500 }
 };
 var BIOMES = [

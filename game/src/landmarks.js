@@ -265,6 +265,7 @@ function lockBeaconBeam(scene, lm) {
   obj.beam = S.createVolumetricSunbeam(from, crownPoint());
   obj.beam.name = 'GoldenSkyBeam_' + lm.id;
   scene.add(obj.beam);
+  if (S.buildBeamThermals) S.buildBeamThermals(scene, lm);
   if (obj.orb) { obj.orb.material.color.set('#FFD859'); obj.halo.material.color.set('#FFD859'); }
   return obj.beam;
 }

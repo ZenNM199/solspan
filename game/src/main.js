@@ -30,6 +30,7 @@ function initScene() {
   window.SOLSPAN.buildForkSignposts(scene);
   window.SOLSPAN.buildAllLandmarks(scene);
   window.SOLSPAN.buildWorldProps(scene);
+  if (window.SOLSPAN.buildLaunchPads) window.SOLSPAN.buildLaunchPads(scene);
   surveyorRig = window.SOLSPAN.createPlayerRig();
   solarBuggy = window.SOLSPAN.createSolarBuggy();
   scene.add(solarBuggy);
@@ -135,13 +136,22 @@ function bindControls() {
     if (keyMap[ev.code]) { inputState[keyMap[ev.code]] = true; ev.preventDefault(); }
     if (ev.repeat) return;
     window.SOLSPAN.initAudio();
-    if (ev.code === 'KeyE') interact();
+    if (ev.code === 'Space' && playerState.mode === 'foot' && !playerState.grounded) {
+      if (window.SOLSPAN.deployGlider(playerState))
+        window.SOLSPAN.showMissionBanner(missionState, playerState.gliding ?
+          'SOLAR GLIDER · THERMALS +14/s' : 'WINGS FOLDED');
+    }
+    else if (ev.code === 'KeyE') interact();
     else if (ev.code === 'KeyM') toggleAtlas();
     else if (ev.code === 'Tab') { ev.preventDefault(); window.SOLSPAN.cycleTarget(missionState, playerState); }
     else if (ev.code === 'KeyR') {
       document.getElementById('victory').style.display = 'none';
-      window.SOLSPAN.recoverToRoad(playerState);
-      window.SOLSPAN.showMissionBanner(missionState, 'RECOVERING TO ROAD');
+      if (missionState.stallActive) {
+        window.SOLSPAN.recoverFromStall(missionState, playerState);
+      } else {
+        window.SOLSPAN.recoverToRoad(playerState);
+        window.SOLSPAN.showMissionBanner(missionState, 'RECOVERING TO ROAD');
+      }
       window.SOLSPAN.playRecoverTone();
     } else if (ev.code === 'KeyV') {
       window.SOLSPAN.summonBuggy(playerState);
@@ -171,19 +181,26 @@ function turnMirror(deltaDeg) {
 }
 function stepSimulation(dt) {
   if (atlasOpen || window.SOLSPAN.staged) return;
+  var target0 = landmarkById(missionState.targetId) || window.SOLSPAN.nextTarget(missionState, playerState);
+  playerState.assistX = target0.x; playerState.assistZ = target0.z;
+  window.SOLSPAN.updateSolarEconomy(missionState, playerState, dt);
+  var phase = window.SOLSPAN.solarPhaseAt(missionState.cycleT);
+  var tod = phase.id === 'high' ? 0.34 + (phase.t / 75) * 0.18
+    : phase.id === 'drift' ? 0.52 + ((phase.t - 75) / 20) * 0.2
+    : 0.72 + ((phase.t - 95) / 25) * 0.1;
+  setTimeOfDay(tod);
   if (playerState.aimBeacon) {
     if (inputState.left) turnMirror(-42 * dt);
     if (inputState.right) turnMirror(42 * dt);
   } else if (playerState.mode === 'buggy') {
     window.SOLSPAN.updateBuggyPhysics(playerState, inputState, dt, missionState.upgrades);
   } else {
-    window.SOLSPAN.updateFootPhysics(playerState, inputState, dt, cameraCtrl.yaw);
-    if (playerState.speed > 0.5) {
+    window.SOLSPAN.updateFootPhysics(playerState, inputState, dt, cameraCtrl.yaw, missionState);
+    if (playerState.speed > 0.5 && !playerState.gliding) {
       footstepTimer -= dt;
       if (footstepTimer <= 0) { window.SOLSPAN.playFootstep(playerState.speed > 8); footstepTimer = playerState.speed > 8 ? 0.3 : 0.42; }
     }
   }
-  window.SOLSPAN.updateSolarEconomy(missionState, playerState, dt);
   var events = window.SOLSPAN.updateProximityEvents(missionState, playerState, scene, dt);
   if (events.indexOf('waystone') >= 0) window.SOLSPAN.playWaystoneChime();
   if (events.indexOf('wind') >= 0) window.SOLSPAN.playWindBoostWhoosh();
@@ -225,6 +242,7 @@ function resetForShot() {
   playerState.displaySpeedKmh = null; playerState.displayBattery = null;
   playerState.displayRate = null; playerState.routeCardHtml = null;
   playerState.aimBeacon = null; playerState.terraceY = null; missionState.bannerSub = null;
+  playerState.gliding = false; playerState.thermalRate = 0; playerState.rigScale = 1; playerState.sunSurge = false; playerState.beamCorridor = null;
   document.getElementById('victory').style.display = 'none';
   toggleAtlas(false);
   cameraCtrl.showcase = null;
@@ -242,17 +260,18 @@ function stageShowcaseShot(n) {
   if (n === 1) {
     setTimeOfDay(0.34);
     lightBeacons(['harbor', 'arch', 'astrolabe']);
+    missionState.cycleT = 67;
     missionState.score = 2150; missionState.targetId = 'mills';
     playerState.mode = 'buggy';
     playerState.x = 348; playerState.z = 622; playerState.yaw = 0.26;
     playerState.buggyX = 348; playerState.buggyZ = 622; playerState.buggyYaw = playerState.yaw;
     playerState.y = window.SOLSPAN.heightAt(348, 622);
     playerState.routeCardHtml = '<div class="routeTitle">NEXT: AQUEDUCT MILLS · 1030m</div>' +
-      '<div style="color:#5CE6B8">SUN ROAD ACTIVE · +6%/s SOLAR</div>' +
+      '<div style="color:#5CE6B8">SUN ROAD ACTIVE · +8%/s SOLAR</div>' +
       '<div style="color:#FFD859">ALT AHEAD: PINE WIND-RIDGE</div>';
     window.SOLSPAN.spawnDustBurst(scene, 348, playerState.y + 0.55, 625.4);
     playerState.speed = 62 / 3.6; playerState.battery = 86;
-    playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
+    playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 8;
     playerState.inShadowNow = false; playerState.charging = true;
     window.SOLSPAN.setShowcaseCamera(cameraCtrl, [338, playerState.y + 6.30, 652], [345, playerState.y + 19, 470], 63);
   } else if (n === 2) {
@@ -263,7 +282,7 @@ function stageShowcaseShot(n) {
     missionState.score = 3100; missionState.targetId = 'mills';
     playerState.mode = 'foot';
     playerState.x = -736; playerState.z = -500; playerState.y = window.SOLSPAN.heightAt(-736, -500);
-    playerState.displayBattery = 78; playerState.displayRate = 6;
+    playerState.displayBattery = 78; playerState.displayRate = 8; missionState.cycleT = 40;
     playerState.yaw = Math.atan2(0 - (-632), -(-220 - (-532)));
     playerState.buggyX = -729; playerState.buggyZ = -489; playerState.buggyYaw = 1.1;
     playerState.speed = 0; playerState.battery = 78;
@@ -277,23 +296,28 @@ function stageShowcaseShot(n) {
   } else if (n === 3) {
     setTimeOfDay(0.72);
     lightBeacons(['harbor', 'arch']);
+    missionState.cycleT = 81;
+    missionState.discovered = ['harbor', 'arch', 'astrolabe', 'monolith'];
     missionState.score = 1900; missionState.targetId = 'monolith';
     missionState.plannedRoute = 'shortcut';
     missionState.upgrades.radar = true;
-    playerState.mode = 'buggy';
-    playerState.x = -640; playerState.z = 244; playerState.yaw = Math.atan2(-80, 284);
-    playerState.buggyX = -640; playerState.buggyZ = 244; playerState.buggyYaw = playerState.yaw;
-    playerState.y = window.SOLSPAN.heightAt(-640, 244) + 0.12;
-    playerState.routeCardHtml = '<div class="routeTitle routeTitleBig">ROUTE CHOICE · CANYON MONOLITH</div>' +
-      '<div style="color:#38E8FF;font-weight:800;font-size:13px;white-space:nowrap">[1] SHADOW CUT · 460m (-28% SOLAR)</div>' +
-      '<div style="color:#FFD859;font-weight:800;font-size:13px;white-space:nowrap">[2] SUN RIM ROAD · 940m (+18% SOLAR)</div>';
-    window.SOLSPAN.showMissionBanner(missionState, 'FORK AHEAD — CHOOSE YOUR ROUTE');
-    missionState.bannerSub = 'SHADOW CUT SAVES 480m · SUN RIM RECHARGES BATTERY';
+    playerState.mode = 'foot';
+    playerState.gliding = true; playerState.grounded = false;
+    playerState.glideSpeed = 17; playerState.thermalRate = 14;
+    playerState.rigScale = 1.85;
+    playerState.x = -642; playerState.z = 238; playerState.yaw = Math.atan2(-72, 268);
+    playerState.buggyX = -640; playerState.buggyZ = 244; playerState.buggyYaw = Math.atan2(-80, 284);
+    playerState.y = window.SOLSPAN.heightAt(-640, 244) + 15;
+    playerState.routeCardHtml = '<div class="routeTitle routeTitleBig">SOLAR GLIDER · BEAM THERMAL +14/s</div>' +
+      '<div style="color:#38E8FF;font-weight:800;font-size:13px">[1] SHADOW CUT · 460m (-28% SOLAR)</div>' +
+      '<div style="color:#FFD859;font-weight:800;font-size:13px">[SPACE] FOLD WINGS · [2] SUN RIM 940m</div>';
+    window.SOLSPAN.showMissionBanner(missionState, 'LANDMARK DISCOVERED: CANYON MONOLITH (4/7 · +150 PTS)');
+    missionState.bannerSub = 'BEAM-THERMAL LIVE · ECLIPSE IN 0:14';
     missionState.bannerUntil = Infinity;
-    playerState.speed = 54 / 3.6; playerState.battery = 58;
-    playerState.displaySpeedKmh = 54; playerState.displayBattery = 58; playerState.displayRate = -5;
+    playerState.speed = 17; playerState.battery = 58;
+    playerState.displaySpeedKmh = 61; playerState.displayBattery = 58; playerState.displayRate = -5;
     playerState.inShadowNow = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-626, playerState.y + 14, 266], [-670, playerState.y - 1, 170], 58);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-622, playerState.y + 5, 270], [-680, playerState.y - 14, 158], 58);
   } else if (n === 4) {
     setTimeOfDay(0.34);
     lightBeacons(['harbor', 'arch', 'astrolabe', 'mills', 'lighthouse']);

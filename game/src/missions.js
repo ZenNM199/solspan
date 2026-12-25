@@ -5,7 +5,8 @@ function createMissionState() {
     waystonesFound: [], cairnsUsed: [], shortcutsCleared: [], windGatesUsed: [],
     upgrades: { battery: false, speed: false, radar: false, charge: false, master: false },
     targetId: 'harbor', routeChoice: null, won: false, medal: '', banner: null, bannerUntil: 0,
-    plannedRoute: 'sun', forkShownFor: ''
+    plannedRoute: 'sun', forkShownFor: '', cycleT: 47, discovered: [],
+    stallTimer: 0, stallActive: false, freeRoam: false
   };
 }
 function nextTarget(missions, state) {
@@ -29,16 +30,63 @@ function showMissionBanner(missions, text) {
   missions.banner = text;
   missions.bannerUntil = performance.now() + 3500;
 }
+function solarPhaseAt(t) {
+  t = ((t % 120) + 120) % 120;
+  var c = SOLSPAN_CONFIG.solar;
+  if (t < 75) return { id: 'high', name: 'HIGH SUN', t: t, toEclipse: 95 - t, sunRate: c.sunlitRate };
+  if (t < 95) return { id: 'drift', name: 'SHADOW DRIFT', t: t, toEclipse: 95 - t, sunRate: c.driftRate };
+  return { id: 'eclipse', name: 'ECLIPSE WINDOW', t: t, toEclipse: 0, eclipseLeft: 120 - t, sunRate: c.eclipseRate };
+}
+function beamCorridorAt(missions, x, z) {
+  var best = null, bestD = 30;
+  beaconLandmarks().forEach(function (lm) {
+    if (!missions.litSet[lm.id]) return;
+    var dx = SOLSPAN_CONFIG.crown.x - lm.x, dz = SOLSPAN_CONFIG.crown.z - lm.z;
+    var u = Math.max(0, Math.min(1, ((x - lm.x) * dx + (z - lm.z) * dz) / (dx * dx + dz * dz)));
+    var d = Math.hypot(x - (lm.x + dx * u), z - (lm.z + dz * u));
+    if (d < bestD) { bestD = d; best = lm; }
+  });
+  return best;
+}
 function updateSolarEconomy(missions, state, dt) {
+  missions.cycleT = (missions.cycleT + dt) % SOLSPAN_CONFIG.solar.cycleSeconds;
+  var phase = solarPhaseAt(missions.cycleT);
+  missions.phase = phase;
+  var corridor = beamCorridorAt(missions, state.x, state.z);
+  state.beamCorridor = corridor ? corridor.id : null;
+  state.sunSurge = !!corridor && state.mode === 'buggy';
+  state.thermalRate = corridor && state.gliding ? 14 : 0;
   var rate;
   if (state.boosting) rate = SOLSPAN_CONFIG.solar.boostRate;
+  else if (corridor) rate = SOLSPAN_CONFIG.solar.corridorRate;
   else if (S.inShadow(state.x, state.z)) rate = SOLSPAN_CONFIG.solar.shadowRate;
-  else rate = SOLSPAN_CONFIG.solar.sunlitRate * (missions.upgrades.charge ? 1.4 : 1);
+  else rate = phase.sunRate * (missions.upgrades.charge && phase.sunRate > 0 ? 1.4 : 1);
   state.battery = Math.max(0, Math.min(state.batteryCap, state.battery + rate * dt));
   state.solarRate = rate;
   state.charging = rate > 0;
-  state.inShadowNow = S.inShadow(state.x, state.z);
+  state.inShadowNow = S.inShadow(state.x, state.z) && !corridor;
+  if (state.battery <= 0 && (phase.id === 'eclipse' || state.inShadowNow) && !corridor) {
+    missions.stallTimer += dt;
+    if (missions.stallTimer > 4 && !missions.stallActive) {
+      missions.stallActive = true;
+      showMissionBanner(missions, 'SOLAR STALL · BATTERY EMPTY IN ' + (phase.id === 'eclipse' ? 'ECLIPSE' : 'SHADOW'));
+      missions.bannerSub = '[R] RECOVER AT NEAREST LIT BEACON';
+    }
+  } else if (state.battery > 0) missions.stallTimer = 0;
   return rate;
+}
+function recoverFromStall(missions, state) {
+  var lit = beaconLandmarks().filter(function (lm) { return missions.litSet[lm.id]; });
+  var dest = lit.length ? lit.sort(function (a, b) {
+    return Math.hypot(state.x - a.x, state.z - a.z) - Math.hypot(state.x - b.x, state.z - b.z); })[0]
+    : landmarkById('harbor');
+  state.x = state.buggyX = dest.x + 18; state.z = state.buggyZ = dest.z + 18;
+  state.y = S.heightAt(state.x, state.z);
+  state.speed = state.vy = 0; state.gliding = false; state.grounded = true;
+  state.battery = Math.max(state.battery, 35);
+  missions.stallActive = false; missions.stallTimer = 0;
+  showMissionBanner(missions, 'RECOVERED ' + dest.short.toUpperCase() + ' · SOLAR 35%');
+  return dest;
 }
 function bearingToCrown(lm) {
   var dx = SOLSPAN_CONFIG.crown.x - lm.x, dz = SOLSPAN_CONFIG.crown.z - lm.z;
@@ -94,7 +142,7 @@ function alignBeacon(missions, state, lm, scene) {
   S.lockBeaconBeam(scene, lm);
   S.clearAimPreview(scene, lm);
   state.aimBeacon = null;
-  var extra = lm.id === 'lighthouse' ? ' · SALT-BRINE SHORTCUT UNLOCKED' : ' · SKY-BEAM LIT';
+  var extra = ' · SKY-THERMAL CORRIDOR OPEN';
   showMissionBanner(missions, 'BEACON ' + missions.lit.length + '/6 ALIGNED +' + points + extra);
   var next = nextTarget(missions, state);
   missions.targetId = next.id;
@@ -144,7 +192,7 @@ function updateProximityEvents(missions, state, scene, dt) {
 }
 function completeSolstice(missions, state, scene) {
   if (missions.won || missions.lit.length < 6) return false;
-  missions.won = true;
+  missions.won = true; missions.freeRoam = false;
   missions.score += SOLSPAN_CONFIG.score.ignition;
   missions.elapsed = (performance.now() - missions.startTime) / 1000;
   missions.medal = missions.elapsed < 600 ? 'GOLD' : missions.elapsed < 840 ? 'SILVER' : 'BRONZE';
@@ -176,3 +224,6 @@ S.bearingToCrown = bearingToCrown;
 S.angleDiff = angleDiff;
 S.routeChoiceFor = routeChoiceFor;
 S.showMissionBanner = showMissionBanner;
+S.solarPhaseAt = solarPhaseAt;
+S.beamCorridorAt = beamCorridorAt;
+S.recoverFromStall = recoverFromStall;

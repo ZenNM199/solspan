@@ -1,4 +1,4 @@
-var skyVfxState = { clouds: null, sun: null, halos: [], beams: [], dust: [], dustIndex: 0 };
+var skyVfxState = { clouds: null, sun: null, halos: [], beams: [], dust: [], dustIndex: 0, thermals: [] };
 function skySeeded(seed) {
   var s = seed >>> 0;
   return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
@@ -112,6 +112,7 @@ function updateSunbeamPulse(time) {
     });
   });
   if (skyVfxState.clouds) skyVfxState.clouds.rotation.y = time * 0.0016;
+  skyVfxState.thermals.forEach(function (m, i) { m.material.opacity = 0.68 + Math.sin(time * 3 + i) * 0.18; });
   skyVfxState.dust.forEach(function (p) {
     if (p.life > 0) {
       p.life -= 0.022;
@@ -156,3 +157,30 @@ window.SOLSPAN.createVolumetricSunbeam = createVolumetricSunbeam;
 window.SOLSPAN.updateSkyLighting = updateSkyLighting;
 window.SOLSPAN.spawnDustBurst = spawnDustBurst;
 window.SOLSPAN.updateSunbeamPulse = updateSunbeamPulse;
+
+function buildBeamThermals(scene, lm) {
+  var parts = [];
+  [0.28, 0.52, 0.76].forEach(function (u, i) {
+    var x = lm.x + (SOLSPAN_CONFIG.crown.x - lm.x) * u;
+    var z = lm.z + (SOLSPAN_CONFIG.crown.z - lm.z) * u;
+    parts.push({ geo: new THREE.TorusGeometry(7.5 - i, 0.38, 8, 28), color: i === 1 ? '#FFF3B8' : '#FFB82E',
+      x: x, y: window.SOLSPAN.heightAt(x, z) + 20 + i * 9, z: z, rx: Math.PI / 2.25 });
+  });
+  var mesh = new THREE.Mesh(mergeColoredGeometries(parts), new THREE.MeshBasicMaterial({
+    vertexColors: true, transparent: true, opacity: 0.82, blending: THREE.AdditiveBlending, depthWrite: false }));
+  mesh.name = 'BeamThermalRings_' + lm.id;
+  scene.add(mesh); skyVfxState.thermals.push(mesh); return mesh;
+}
+function buildLaunchPads(scene) {
+  var parts = [];
+  ['harbor', 'arch', 'astrolabe'].forEach(function (id) {
+    var lm = landmarkById(id), x = lm.x + 24, z = lm.z + 20, y = window.SOLSPAN.heightAt(x, z);
+    parts.push({ geo: new THREE.CylinderGeometry(5.2, 5.8, 0.7, 18), color: '#24365E', x: x, y: y + 0.35, z: z });
+    parts.push({ geo: new THREE.TorusGeometry(3.9, 0.28, 6, 24), color: '#FFD24D', x: x, y: y + 0.78, z: z, rx: Math.PI / 2 });
+  });
+  var mesh = new THREE.Mesh(mergeColoredGeometries(parts), new THREE.MeshLambertMaterial({ vertexColors: true }));
+  mesh.name = 'SolarGliderLaunchPads3'; mesh.castShadow = mesh.receiveShadow = true;
+  scene.add(mesh); return mesh;
+}
+window.SOLSPAN.buildBeamThermals = buildBeamThermals;
+window.SOLSPAN.buildLaunchPads = buildLaunchPads;

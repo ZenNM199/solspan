@@ -5,7 +5,7 @@ function initHud() {
   ['compass', 'banner', 'bannerMain', 'bannerSub', 'taskPanel', 'modeBadge', 'taskList',
    'minimap', 'biomeName', 'scoreLine', 'vehiclePanel', 'speedLine', 'solarBarFill',
    'solarLine', 'mountLine', 'routeCard', 'atlas', 'atlasProgress', 'atlasRoute',
-   'victory', 'victoryBody', 'intro'].forEach(function (id) { hudEls[id] = el(id); });
+   'victory', 'victoryBody', 'intro', 'forecastPanel', 'stallPanel'].forEach(function (id) { hudEls[id] = el(id); });
   return hudEls;
 }
 function compassText(yawDeg, target, dist, relicDist, radar) {
@@ -33,6 +33,20 @@ function taskListHtml(missions, state) {
   }
   return rows.slice(0, 4).join('');
 }
+function forecastHtml(missions, state) {
+  var phase = S.solarPhaseAt(missions.cycleT);
+  var mm = function (sec) { sec = Math.max(0, Math.ceil(sec)); return Math.floor(sec / 60) + ':' + ('0' + (sec % 60)).slice(-2); };
+  var row = function (a, c, b) { return '<div class="fcRow"><span>' + a + '</span><span class="' + c + '">' + b + '</span></div>'; };
+  if (phase.id === 'high') return '<div class="fcHead">SOLAR FORECAST · HIGH SUN · ECLIPSE ' + mm(phase.toEclipse) + '</div>' +
+    row('SUN COAST', 'fcGood', '+8%/s CHARGE') + row('SHADOW CUT', 'fcWarn', '-5%/s · -480m') +
+    row('BEAM-GLIDER', 'fcGold', missions.lit.length + ' CORRIDORS LIVE');
+  if (phase.id === 'drift') return '<div class="fcHead">SOLAR FORECAST · ECLIPSE IN ' + mm(phase.toEclipse) + '</div>' +
+    row('SUN RIM', 'fcWarn', 'FADING ' + mm(phase.toEclipse)) + row('SHADOW CUT', 'fcCyan', 'FAST -28%') +
+    row('BEAM-THERMAL', 'fcGold', 'OVERCHARGE +14/s');
+  return '<div class="fcHead">SOLAR FORECAST · ECLIPSE ' + mm(phase.eclipseLeft) + '</div>' +
+    row('SUN COAST', 'fcWarn', '-1%/s DARK') + row('SHADOW CUT', 'fcCyan', 'FAST -28%') +
+    row('BEAM CORRIDOR', 'fcGold', '+12%/s · SURGE 110');
+}
 function updateHud(missions, state, camYaw) {
   if (!hudEls.compass) initHud();
   var target = landmarkById(missions.targetId) || nextTarget(missions, state);
@@ -49,33 +63,40 @@ function updateHud(missions, state, camYaw) {
   hudEls.bannerMain.textContent = bannerActive ? missions.banner : SOLSPAN_CONFIG.bannerMain;
   hudEls.bannerSub.textContent = bannerActive ? (missions.bannerSub || 'SOLSPAN · ' + missions.lit.length + '/6 BEACONS LIT') : SOLSPAN_CONFIG.bannerSubShort;
   hudEls.banner.classList.toggle('action', !!bannerActive);
-  hudEls.modeBadge.textContent = state.mode === 'buggy' ? 'BUGGY' : 'ON FOOT';
+  hudEls.modeBadge.textContent = state.gliding ? 'SOLAR GLIDER' : state.mode === 'buggy' ? 'BUGGY' : 'ON FOOT';
+  if (hudEls.forecastPanel) hudEls.forecastPanel.innerHTML = forecastHtml(missions, state);
+  if (hudEls.stallPanel) {
+    hudEls.stallPanel.style.display = missions.stallActive ? 'block' : 'none';
+    if (missions.stallActive) hudEls.stallPanel.innerHTML =
+      '<div class="stallBig">SOLAR STALL</div>' +
+      '<div>Battery empty in ' + (S.solarPhaseAt(missions.cycleT).id === 'eclipse' ? 'the Eclipse window' : 'shadow') +
+      ' — sun roads cannot charge you. Beam corridors stay live at +12%/s.</div>' +
+      '<div><b>[R] Recover at lit beacon · Solar 35%</b></div>';
+  }
   hudEls.taskList.innerHTML = taskListHtml(missions, state);
   hudEls.biomeName.textContent = S.biomeAt(state.x, state.z).name;
   hudEls.scoreLine.textContent = missions.score.toLocaleString('en-US') + ' PTS';
   var kmh = state.displaySpeedKmh != null ? state.displaySpeedKmh : Math.abs(state.speed) * 3.6;
-  if (state.mode === 'buggy') hudEls.speedLine.textContent = Math.round(kmh) + ' KM/H';
+  if (state.mode === 'buggy' || state.gliding) hudEls.speedLine.textContent = Math.round(kmh) + ' KM/H' + (state.sunSurge ? ' SURGE' : '');
   else hudEls.speedLine.textContent = state.speed > 8 ? 'SPRINT' : state.speed > 0.5 ? 'WALK' : 'ON FOOT';
   var batt = state.displayBattery != null ? state.displayBattery : state.battery;
   var pct = Math.max(0, Math.min(100, batt / state.batteryCap * 100));
   hudEls.solarBarFill.style.width = pct.toFixed(1) + '%';
-  hudEls.solarBarFill.className = state.inShadowNow ? 'shadow' : '';
+  hudEls.solarBarFill.className = (state.inShadowNow || (state.displayRate != null ? state.displayRate : state.solarRate || 0) < 0) ? 'shadow' : '';
   var rate = state.displayRate != null ? state.displayRate : (state.solarRate || 0);
-  var rateText = (rate >= 0 ? '+' : '') + rate.toFixed(rate % 1 ? 1 : 0) + '%/s ' + (state.inShadowNow ? 'SHADOW' : 'SUNLIT');
+  var rateText = (rate >= 0 ? '+' : '') + rate.toFixed(rate % 1 ? 1 : 0) + '%/s ' + (state.thermalRate ? 'THERMAL' : state.beamCorridor ? 'BEAM CORRIDOR' : state.inShadowNow ? 'SHADOW' : S.solarPhaseAt(missions.cycleT).id === 'eclipse' ? 'ECLIPSE' : 'SUNLIT');
   hudEls.solarLine.textContent = Math.round(batt) + '% · ' + rateText;
-  hudEls.solarLine.className = state.inShadowNow ? 'warn' : 'good';
-  if (state.mode === 'buggy') hudEls.mountLine.textContent = '[E] DISMOUNT';
+  hudEls.solarLine.className = rate < 0 ? 'warn' : 'good';
+  if (state.gliding) hudEls.mountLine.textContent = '[SPACE] FOLD';
+  else if (state.mode === 'buggy') hudEls.mountLine.textContent = '[E] PARK · SHIFT ASSIST';
   else {
     var bd = Math.round(Math.hypot(state.x - state.buggyX, state.z - state.buggyZ));
-    hudEls.mountLine.textContent = bd <= 6 ? '[E] DRIVE' : 'BUGGY ' + bd + 'm';
+    hudEls.mountLine.textContent = bd <= 6 ? '[E] BOARD BUGGY' : 'BUGGY ' + bd + 'm · SPACE GLIDER';
   }
   if (state.battery <= 0 && state.mode === 'buggy') {
     hudEls.mountLine.textContent = 'LOW SOLAR — SEEK SUNLIGHT OR CAIRN';
   }
   updateRouteCard(missions, state);
-}
-function showActionBanner(missions, text) {
-  S.showMissionBanner(missions, text);
 }
 function showRouteChoiceCard(html) {
   if (!hudEls.routeCard) initHud();
@@ -118,8 +139,15 @@ function showVictorySummary(missions) {
     '<div>SCORE ' + missions.score.toLocaleString('en-US') + ' PTS · TIME ' + mins + ':' + ('0' + secs).slice(-2) + '</div>' +
     '<div>RELICS ' + missions.waystonesFound.length + '/18 · SHORTCUTS ' + missions.shortcutsCleared.length + '/3</div>' +
     '<div class="medal">' + missions.medal + '</div>' +
-    '<div class="small">PRESS R TO KEEP EXPLORING THE LIT ISLAND</div>';
+    '<div class="small">THE ISLAND STAYS LIT</div>' +
+    '<button id="freeRoamBtn" type="button">CONTINUE FREE-ROAM</button>';
   hudEls.victory.style.display = 'flex';
+  var btn = document.getElementById('freeRoamBtn');
+  if (btn) btn.onclick = function () {
+    missions.freeRoam = true;
+    hudEls.victory.style.display = 'none';
+    S.showMissionBanner(missions, 'FREE ROAM · RELICS, TRIALS & SURVEY');
+  };
 }
 function updateAtlasPanel(missions, state) {
   if (!hudEls.atlasProgress) initHud();
@@ -144,7 +172,7 @@ function updateAtlasPanel(missions, state) {
 }
 S.initHud = initHud;
 S.updateHud = updateHud;
-S.showActionBanner = showActionBanner;
 S.showRouteChoiceCard = showRouteChoiceCard;
 S.showVictorySummary = showVictorySummary;
 S.updateAtlasPanel = updateAtlasPanel;
+S.forecastHtml = forecastHtml;

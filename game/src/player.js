@@ -30,7 +30,17 @@ function createPlayerRig() {
   staff.rotation.x = 0.25; rig.add(staff);
   var staffTip = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshBasicMaterial({ color: '#FFD859' }));
   staffTip.position.set(0.58, 2.05, -0.34); rig.add(staffTip);
-  rig.userData = { legs: legs, arms: arms, scarf: scarf, lamp: lamp, robe: robe };
+  var glider = new THREE.Group(); glider.name = 'SolarGliderWings';
+  [-1, 1].forEach(function (sg) {
+    var wing = part(new THREE.BoxGeometry(2.35, 0.07, 0.95), sg < 0 ? '#FFD24D' : '#E86A2B', sg * 1.28, 0, 0.12);
+    wing.rotation.z = sg * 0.10; wing.rotation.y = -sg * 0.16; glider.add(wing);
+  });
+  glider.position.set(0, 1.72, 0.34); glider.visible = false; rig.add(glider);
+  var thermalRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.14, 8, 32),
+    new THREE.MeshBasicMaterial({ color: '#FFD24D', transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+  thermalRing.rotation.x = Math.PI / 2.3; thermalRing.position.y = 1.1;
+  thermalRing.visible = false; rig.add(thermalRing);
+  rig.userData = { legs: legs, arms: arms, scarf: scarf, lamp: lamp, robe: robe, glider: glider, thermalRing: thermalRing };
   return rig;
 }
 function solarTex() {
@@ -122,7 +132,8 @@ function createPlayerState() {
     yaw: 0, speed: 0, steer: 0, vy: 0, grounded: true, walkPhase: 0,
     buggyX: SOLSPAN_CONFIG.spawn.x, buggyZ: SOLSPAN_CONFIG.spawn.z, buggyYaw: 0,
     battery: SOLSPAN_CONFIG.solar.startBattery, batteryCap: 100, windTimer: 0,
-    aimBeacon: null, aimAngle: 0, displaySpeedKmh: null, displayBattery: null, displayRate: null
+    aimBeacon: null, aimAngle: 0, displaySpeedKmh: null, displayBattery: null, displayRate: null,
+    gliding: false, glideSpeed: 0, thermalRate: 0, sunSurge: false, beamCorridor: null, routeAssist: false
   };
 }
 function slopeAhead(x, z, yaw) {
@@ -135,6 +146,7 @@ function updateBuggyPhysics(state, input, dt, upgrades) {
   var top = B.topSpeed * (upgrades && upgrades.speed ? 1.12 : 1);
   if (S.biomeAt(state.x, state.z).id === 'salt') top *= B.saltBonus;
   if (state.windTimer > 0) { top *= B.windBonus; state.windTimer -= dt; }
+  if (state.sunSurge) top = Math.max(top * 1.25, 110 / 3.6);
   var boosting = input.shift && input.forward && state.battery > 0;
   if (boosting) top = Math.max(top, B.boostSpeed * (upgrades && upgrades.speed ? 1.12 : 1));
   if (state.battery <= 0) top = Math.min(top, B.limpSpeed);
@@ -147,6 +159,12 @@ function updateBuggyPhysics(state, input, dt, upgrades) {
   state.speed = Math.max(-7, Math.min(top, state.speed));
   if (slope > B.slopeBlockDeg && state.speed > 0) state.speed = Math.min(state.speed, 1.2);
   var steerTarget = (input.left ? -1 : 0) + (input.right ? 1 : 0);
+  state.routeAssist = false;
+  if (!steerTarget && input.shift && input.forward && state.assistX != null && Math.abs(state.speed) > 2) {
+    var wantYaw = Math.atan2(state.assistX - state.x, -(state.assistZ - state.z));
+    var yawDiff = Math.atan2(Math.sin(wantYaw - state.yaw), Math.cos(wantYaw - state.yaw));
+    if (Math.abs(yawDiff) < 0.45) { steerTarget = Math.max(-1, Math.min(1, yawDiff * 2.2)); state.routeAssist = true; }
+  }
   state.steer += (steerTarget - state.steer) * Math.min(1, dt * 7);
   if (Math.abs(state.speed) > 0.2) {
     state.yaw += state.steer * dt * 1.05 * Math.sign(state.speed) * Math.min(1, Math.abs(state.speed) / 9);
@@ -160,8 +178,35 @@ function updateBuggyPhysics(state, input, dt, upgrades) {
   state.boosting = boosting;
   return state;
 }
-function updateFootPhysics(state, input, dt, camYaw) {
+function deployGlider(state) {
+  if (state.mode !== 'foot' || (!state.gliding && state.grounded)) return false;
+  state.gliding = !state.gliding;
+  if (state.gliding) { state.glideSpeed = Math.max(13, Math.abs(state.speed)); state.vy = Math.max(state.vy, -1.5); }
+  return true;
+}
+function updateFootPhysics(state, input, dt, camYaw, missions) {
   var F = SOLSPAN_CONFIG.foot;
+  if (state.gliding) {
+    if (input.left) state.yaw -= 1.05 * dt;
+    if (input.right) state.yaw += 1.05 * dt;
+    state.glideSpeed += ((input.forward ? 4.5 : 0) - (input.back ? 5 : 0)) * dt;
+    state.glideSpeed = Math.max(10, Math.min(24, state.glideSpeed));
+    var corridor = missions && S.beamCorridorAt ? S.beamCorridorAt(missions, state.x, state.z) : null;
+    state.thermalRate = corridor ? 14 : 0;
+    var targetVy = corridor ? 5.5 : -2.3;
+    state.vy += (targetVy - state.vy) * Math.min(1, dt * 1.8);
+    state.x += Math.sin(state.yaw) * state.glideSpeed * dt;
+    state.z += -Math.cos(state.yaw) * state.glideSpeed * dt;
+    state.x = Math.max(-1150, Math.min(1150, state.x));
+    state.z = Math.max(-1150, Math.min(1150, state.z)); state.y += state.vy * dt;
+    state.speed = state.glideSpeed;
+    state.walkPhase += dt * 2;
+    var gGround = S.heightAt(state.x, state.z);
+    if (state.y <= gGround + 0.05) {
+      state.y = gGround; state.vy = 0; state.grounded = true; state.gliding = false; state.speed = 0;
+    } else state.grounded = false;
+    return state;
+  }
   var speed = input.shift ? F.sprint : F.walk;
   var mx = (input.right ? 1 : 0) - (input.left ? 1 : 0);
   var mz = (input.back ? 1 : 0) - (input.forward ? 1 : 0);
@@ -250,12 +295,25 @@ function syncPlayerMeshes(state, rig, buggy, time) {
   } else {
     if (rig.parent !== S.scene) S.scene.add(rig);
     rig.position.set(state.x, state.y, state.z);
-    rig.scale.setScalar(1);
+    rig.scale.setScalar(state.rigScale || 1);
     rig.rotation.set(0, state.yaw, 0);
     var swing = Math.sin(state.walkPhase) * Math.min(1, state.speed / 6) * 0.75;
-    rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing;
-    rig.userData.arms[0].rotation.x = state.aimBeacon ? -1.5 : -swing * 0.8;
-    rig.userData.arms[1].rotation.x = state.aimBeacon ? -1.5 : swing * 0.8;
+    if (state.gliding) {
+      rig.rotation.x = 0.42;
+      rig.userData.legs[0].rotation.x = 0.55; rig.userData.legs[1].rotation.x = 0.55;
+      rig.userData.arms[0].rotation.z = 1.25; rig.userData.arms[1].rotation.z = -1.25;
+      rig.userData.arms[0].rotation.x = 0; rig.userData.arms[1].rotation.x = 0;
+    } else {
+      rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing;
+      rig.userData.arms[0].rotation.z = 0; rig.userData.arms[1].rotation.z = 0;
+      rig.userData.arms[0].rotation.x = state.aimBeacon ? -1.5 : -swing * 0.8;
+      rig.userData.arms[1].rotation.x = state.aimBeacon ? -1.5 : swing * 0.8;
+    }
+  }
+  if (rig.userData.glider) rig.userData.glider.visible = !!state.gliding && state.mode === 'foot';
+  if (rig.userData.thermalRing) {
+    rig.userData.thermalRing.visible = !!state.gliding && state.thermalRate > 0;
+    rig.userData.thermalRing.rotation.z = time * 2.2;
   }
   rig.userData.scarf.rotation.x = Math.sin(time * 7) * 0.18 - Math.min(0.5, Math.abs(state.speed) * 0.02);
   if (state.mode === 'buggy' && (Math.abs(state.speed) * 3.6 > 25 || Math.abs(state.steer) > 0.7)) {
@@ -283,3 +341,4 @@ S.toggleMountMode = toggleMountMode;
 S.recoverToRoad = recoverToRoad;
 S.summonBuggy = summonBuggy;
 S.syncPlayerMeshes = syncPlayerMeshes;
+S.deployGlider = deployGlider;
