@@ -127,7 +127,7 @@ function buildWorldProps(scene) {
   group.add(instanced(new THREE.DodecahedronGeometry(1.9, 0), '#8A7A66', shore, 0, 'ShoreRocks'));
   total += shore.length;
   var foamGeo = new THREE.CircleGeometry(3.4, 10); foamGeo.rotateX(-Math.PI / 2);
-  var foam = shore.map(function (p) { return { x: p.x - 6, z: p.z, h: 0, y: 0.32, r: p.r, s: p.s * 2.08 }; });
+  var foam = shore.map(function (p) { return { x: p.x - 6, z: p.z, h: 0, y: 0.32, r: p.r, s: p.s * 2.12 }; });
   group.add(instanced(foamGeo, '#EAFBFF', foam, 0, 'Foam'));
   total += foam.length;
   var bushes = scatterPoints(110, function (x, z) {
