@@ -167,7 +167,7 @@ function buildForkSignposts(scene) {
   (function () {
     var fx = -650, fz = 230, fy = S.heightAt(fx, fz);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 5.5, 7), wood);
-    post.position.set(fx, fy + 2.75, fz); post.castShadow = true; group.add(post);
+    post.position.set(fx, fy + 2.75, fz); group.add(post);
     [['← SUN RIM 940m', '#FFD859', 4.65, -1], ['SHADOW CUT 460m →', '#22E6FF', 3.65, 1]].forEach(function (b) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96;
       var cx = cv.getContext('2d');
@@ -178,10 +178,13 @@ function buildForkSignposts(scene) {
       var boardMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.95, 0.18),
         [wood, wood, wood, wood, new THREE.MeshBasicMaterial({ map: tex }), wood]);
       boardMesh.position.set(fx + b[3] * 2.9, fy + b[2], fz);
-      boardMesh.rotation.y = 0.5; boardMesh.castShadow = true;
-      boardMesh.name = 'ForkBoard'; group.add(boardMesh);
+      boardMesh.rotation.y = 0.5; boardMesh.name = 'ForkBoard'; group.add(boardMesh);
     });
   })();
+  var sp = [[-648, 238], [-670, 202], [-686, 164], [-696, 124], [-702, 86]]
+    .map(function (p, i) { return { x: p[0], z: p[1], dist: i * 42 }; });
+  group.add(new THREE.Mesh(roadRibbonGeometry(sp, 11, .55, 'sun'),
+    new THREE.MeshBasicMaterial({ vertexColors: 1, side: 2 })));
   [[558, 262], [-458, -438], [14, 832]].forEach(function (p) {
     var y = S.heightAt(p[0], p[1]);
     var post = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 4.6, 6), wood);

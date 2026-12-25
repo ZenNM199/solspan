@@ -110,7 +110,7 @@ function buildWorldProps(scene) {
     new THREE.MeshPhongMaterial({ color: '#2AC4D6', emissive: 0x0B5566, shininess: 80, flatShading: true }));
   var fsY = hAt(-678, 218);
   forkStone.position.set(-678, fsY + 2.6, 218); forkStone.rotation.y = 0.6;
-  forkStone.name = 'ForkWaystone52m'; forkStone.castShadow = true; group.add(forkStone);
+  forkStone.name = 'ForkWaystone52m'; group.add(forkStone);
   var forkHalo = new THREE.Mesh(new THREE.SphereGeometry(1.8, 14, 10),
     new THREE.MeshBasicMaterial({ color: '#38E8FF', transparent: true, opacity: 0.22,
       blending: THREE.AdditiveBlending, depthWrite: false }));
@@ -254,7 +254,7 @@ function buildWaystones() {
     var stone = new THREE.Mesh(new THREE.BoxGeometry(1.5, w.height, 0.8),
       new THREE.MeshPhongMaterial({ color: '#35C8D8', emissive: 0x0B5566, shininess: 80, flatShading: true }));
     stone.position.set(w.x, y + w.height / 2, w.z);
-    stone.rotation.y = w.id * 0.7; stone.castShadow = true;
+    stone.rotation.y = w.id * 0.7;
     stone.name = 'WaystoneRelic_' + w.id;
     var gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.75),
       new THREE.MeshBasicMaterial({ color: '#BFF6FF' }));
