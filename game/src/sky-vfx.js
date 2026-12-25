@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var skyVfxState = { clouds: null, sun: null, halos: [], beams: [], dust: [], dustIndex: 0 };
 function skySeeded(seed) {
   var s = seed >>> 0;

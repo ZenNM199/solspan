@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var scene, camera, renderer, sunLight, hemiLight, skyDome, oceanMesh;
 var playerState, missionState, cameraCtrl, surveyorRig, solarBuggy;
 var inputState = { forward: false, back: false, left: false, right: false, shift: false, space: false };
@@ -255,7 +254,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 62 / 3.6; playerState.battery = 86;
     playerState.displaySpeedKmh = 62; playerState.displayBattery = 86; playerState.displayRate = 6;
     playerState.inShadowNow = false; playerState.charging = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [338, playerState.y + 6.30, 652], [322, playerState.y + 15, 470], 63);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [338, playerState.y + 6.30, 652], [345, playerState.y + 19, 470], 63);
   } else if (n === 2) {
     setTimeOfDay(0.38);
     skyDome.material.uniforms.zenith.value.set('#1C559A');

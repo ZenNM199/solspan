@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var S = window.SOLSPAN;
 function part(geo, color, x, y, z) {
   var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: color }));

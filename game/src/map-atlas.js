@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var bakedMapCanvas = null;
 function worldToMap(x, z, size) {
   return [(x + 1200) / 2400 * size, (z + 1200) / 2400 * size];

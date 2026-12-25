@@ -1,6 +1,6 @@
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: #1B75C4;
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-family: system-ui, sans-serif;
   font-variant-numeric: tabular-nums; color: #FFF; user-select: none; }
 #game, #game canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
 .hudCard { position: fixed; z-index: 10; background: rgba(12, 20, 32, 0.78);
@@ -11,7 +11,7 @@ html, body { width: 100%; height: 100%; overflow: hidden; background: #1B75C4;
   font-size: 14px; font-weight: 800; letter-spacing: 0.04em; color: #FFF6E0; white-space: nowrap; }
 #compass::before { content: ""; position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
   border-left: 7px solid transparent; border-right: 7px solid transparent; border-top: 8px solid #FFD859; }
-#banner { top: 56px; left: 50%; transform: translateX(-50%); width: 580px; max-width: 580px; height: 52px;
+#banner { top: 56px; left: 50%; transform: translateX(-50%); width: 580px; height: 52px;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   background: rgba(10, 26, 52, 0.82); border-color: rgba(255, 216, 89, 0.65); }
 #bannerMain { font-size: 16px; font-weight: 800; letter-spacing: 0.03em; color: #FFD859; white-space: nowrap; }
@@ -74,13 +74,13 @@ body.atlas-open #hud-root { display: none; }
 .atlasTitle { font-size: 26px; font-weight: 900; letter-spacing: 0.06em; color: #FFF;
   background: rgba(12, 20, 32, 0.82); border: 1px solid rgba(255, 224, 140, 0.4);
   border-radius: 10px; padding: 12px 16px; }
-.atlasStrip { font-size: 13px; font-weight: 900; letter-spacing: 0.02em; color: #FFD859;
+.atlasStrip { font-size: 15px; font-weight: 900; letter-spacing: 0.02em; color: #FFD859;
   background: rgba(12, 20, 32, 0.82); border: 1px solid rgba(255, 224, 140, 0.4);
   border-radius: 10px; padding: 10px 14px; white-space: nowrap; }
 .atlasCard { background: rgba(12, 20, 32, 0.82); border: 1px solid rgba(255, 224, 140, 0.35);
   border-radius: 10px; padding: 13px 16px; font-size: 15px; font-weight: 700;
   line-height: 1.65; color: #E8F4FF; }
-.atlasCardTitle { font-size: 13px; font-weight: 900; letter-spacing: 0.1em; color: #9BE2FF; margin-bottom: 4px; }
+.atlasCardTitle { font-size: 15px; font-weight: 900; letter-spacing: 0.1em; color: #9BE2FF; margin-bottom: 4px; }
 .sunRoute { color: #FFD859; font-weight: 900; }
 .shadowRoute { color: #7CD4EC; font-weight: 900; }
 #atlasReturn { margin-top: 9px; width: 100%; padding: 11px; border: 0; border-radius: 8px;

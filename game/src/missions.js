@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var S = window.SOLSPAN;
 function createMissionState() {
   return {

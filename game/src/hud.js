@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var S = window.SOLSPAN;
 var hudEls = {};
 function el(id) { return document.getElementById(id); }
@@ -133,7 +132,7 @@ function updateAtlasPanel(missions, state) {
     '<div class="sunRoute" style="font-size:24px">' + m.lit.length + ' / 6 BEACONS LIT</div>' +
     '<div style="font-size:18px;font-weight:800">' + m.waystonesFound.length + ' / 18 RELICS · ' + tier + '</div>' +
     '<div>' + m.shortcutsCleared.length + ' / 3 SHORTCUTS CLEARED</div>' +
-    '<div style="font-size:18px;font-weight:800">SCORE ' + m.score.toLocaleString('en-US') + ' PTS</div>';
+    '<div style="font-size:20px;font-weight:800">SCORE ' + m.score.toLocaleString('en-US') + ' PTS</div>';
   var r = SHORTCUT_ROUTES[0];
   hudEls.atlasRoute.innerHTML =
     '<div class="atlasCardTitle">ROUTE PLANNER · NEXT BEACON</div>' +

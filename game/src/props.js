@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var S = window.SOLSPAN;
 var propObjects = { waystones: [], cairns: [], windGates: [] };
 function seededRandom(seed) {

@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var S = window.SOLSPAN;
 var ROAD_WIDTH = 11;
 var ROAD_ROUTES = [

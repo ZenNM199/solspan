@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 function createCameraController(camera) {
   return {
     camera: camera, yaw: 0, pitch: 0.16, orbitYaw: 0, orbitPitch: 0, orbitTimer: 0,

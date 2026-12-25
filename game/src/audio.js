@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var audioCtx = null, motorOsc = null, motorGain = null, windGain = null, masterGain = null;
 function initAudio() {
   if (audioCtx) { if (audioCtx.state === 'suspended') audioCtx.resume(); return audioCtx; }

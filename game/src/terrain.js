@@ -1,4 +1,3 @@
-window.SOLSPAN = window.SOLSPAN || {};
 var S = window.SOLSPAN;
 function clamp01(v) { return Math.max(0, Math.min(1, v)); }
 function smoothstep(a, b, v) { var t = clamp01((v - a) / (b - a)); return t * t * (3 - 2 * t); }
@@ -160,7 +159,7 @@ function buildSkyDome(scene) {
     vertexShader: 'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
     fragmentShader: 'uniform vec3 zenith; uniform vec3 horizon; uniform vec3 warm; varying vec3 vP;' +
       'void main(){ float h=normalize(vP).y; vec3 c=mix(warm,horizon,smoothstep(-0.02,0.16,h));' +
-      'c=mix(c,zenith,smoothstep(0.12,0.65,h)); gl_FragColor=vec4(c,1.0); }'
+      'c=mix(c,zenith,smoothstep(0.45,1.0,h)); gl_FragColor=vec4(c,1.0); }'
   });
   var mesh = new THREE.Mesh(geo, mat); mesh.name = 'SkyDome';
   scene.add(mesh);
