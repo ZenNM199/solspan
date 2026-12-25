@@ -1,5 +1,5 @@
 window.SOLSPAN = window.SOLSPAN||{}; var SOLSPAN_CONFIG = {bannerMain:'ALIGN 6 SUN-BEACONS TO LIGHT THE HORIZON',
-  bannerSubShort:'SUN ROADS CHARGE · SHADOW CUTS SAVE TIME · BUGGY + FOOT', worldSize:2400, half:1200, islandRadius:1020, seaLevel:0,
+  bannerSubShort:'SUN ROADS CHARGE · SHADOW CUTS SAVE TIME · BUGGY + FOOT + GLIDER', worldSize:2400, half:1200, islandRadius:1020, seaLevel:0,
   spawn:{x:0, z:910, y:12, yaw:0}, crown:{x:0, z:-220, baseY:145, height:110, peakY:255}, palette:{skyZenith:'#194B8C',
   skyHorizon:'#2C73B8', fogWarm:'#E4BA82', fogDay:'#98C6E8', duskZenith:'#283360', duskHorizon:'#DF7D46', fogDusk:'#C97648', sea:'#0B7E9C',
   foam:'#EAFBFF', harborStone:'#F2E2C4', harborRoof:'#D95B38', harborTree:'#3B7A4A', canyonWall:'#C85A34', canyonTerrace:'#E89B4B',

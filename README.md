@@ -1,4 +1,4 @@
-# SOLSPAN — Aim 6 Sun-Beacons: 2.4km Open World, 5 Biomes, 7 Landmarks, Solar Buggy & Foot, 18 Relics
+# SOLSPAN — Aim 6 Sun-Beacons to Carve Sky-Thermal Highways: Outrun the 120s Eclipse by Solar Buggy, Foot & Glider · 2.4km Island, 3 Live Routes, 12 Quests
 
 [![make.fun best open world game](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun)
 [![rank](https://make.fun/badge/best-open-world-game-20261224-0000/ZenNM199/solspan/rank.svg)](https://make.fun)
@@ -6,7 +6,7 @@
 
 **ALIGN 6 SUN-BEACONS TO LIGHT THE HORIZON**
 
-Sun roads charge your buggy. Shadow canyons cut the distance. Drive and climb on foot.
+Sun roads charge your buggy. Shadow canyons cut the distance. Lit beams open sky-thermal glider highways. Outrun the 120-second Eclipse.
 
 Explore a 2.4 km island valley in the SOL-4 solar buggy and on foot, aligning six
 giant mirror towers to the central Great Heliostat Crown. Choose between sunlit
@@ -16,20 +16,21 @@ distance, while golden beams of light switch on across the horizon.
 - 5 biomes: Suncoast Harbor, Amber Canyon, Mirror Salt Flats, Emerald Pine Ridge, Obsidian Caldera
 - 7 named landmarks, 6 alignable sun-beacons plus the Great Heliostat Crown
 - 3 named shortcuts: Amber Shadow Cut, Salt-Brine Sprint, Pine Wind-Ridge
-- 18 Relics with buggy upgrades, 6 Sun-Cairns, 3 Wind-Boost Gates
+- 12 quests: 6-beacon main quest + 3 Solar Couriers + 3 Beam-Glider Trials + survey (7 landmarks, 18 relics)
+- 6 NPC surveyors, live Solar Forecast, Eclipse Window, 3 atlas routes, fast travel, 3 save slots
 - World Atlas and minimap baked 1:1 from the same terrain functions as the 3D world
 - Keyboard and mouse, fully offline, no network requests
 
 ## Controls
 
 - WASD / arrows: drive or walk
-- Shift: solar boost / sprint
-- Space: handbrake / jump
-- E: mount, dismount, turn Mirror Dial, confirm alignment, Solstice Altar
+- Shift: route assist / sprint (solar boost in beam corridors)
+- Space: jump / deploy-fold Solar Glider
+- E: talk to NPC surveyors, park/board buggy, turn Mirror Dial, confirm alignment
 - Mouse drag: look around, turn mirror while aiming
 - M: World Atlas and Route Planner
 - Tab: cycle target beacon, 1/2: choose shortcut or sun road
-- R: recover to nearest road, V: summon buggy
+- R: recover from Solar Stall, J: field notes, 1/2/3: atlas routes, F: fast travel to lit beacon
 
 ## Run
 

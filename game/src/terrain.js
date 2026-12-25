@@ -50,11 +50,11 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   }c.strokeStyle = 'rgba(80,60,40,0.12)'; c.lineWidth = 1; for (var k = -n; k<n*2; k+=32){c.beginPath(); c.moveTo(k, 0);
   c.bezierCurveTo(k+28, 70, k-24, 170, k+12, n); c.stroke(); }c.strokeStyle = 'rgba(255,255,255,0.20)'; for (var hx = 0; hx<=n;
   hx+=32)for (var hy = 0; hy<=n; hy+=28){c.beginPath(); for (var a = 0; a<6; a++){var px = hx+((hy/28)%2)*16+Math.cos(a*Math.PI/3)*15;
-  var py = hy+Math.sin(a*Math.PI/3)*13; if (a)c.lineTo(px, py); else c.moveTo(px, py); }c.closePath(); c.stroke(); }}, 24, 24);
+  var py = hy+Math.sin(a*Math.PI/3)*13; if (a)c.lineTo(px, py); else c.moveTo(px, py); }c.closePath(); c.stroke(); }}, 72, 72);
   }function waterTex(){return canvasTex(256, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#1B7EA8');
   g.addColorStop(0.55, '#2498B8'); g.addColorStop(1, '#38B5C8'); c.fillStyle = g; c.fillRect(0, 0, n, n); for (var i = 0; i<90;
-  i++){var y = (i*37)%n, x = (i*91)%n, w = 24+(i%5)*13; c.strokeStyle = i%4?'rgba(220,250,255,0.20)':'rgba(255,255,255,0.34)';
-  c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-4, x+w, y); c.stroke(); }}, 36, 36);
+  i++){var y = (i*37)%n, x = (i*91)%n, w = 24+(i%5)*13; c.strokeStyle = i%4?'rgba(220,250,255,0.38)':'rgba(255,255,255,0.55)';
+  c.lineWidth = 1.6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-4, x+w, y); c.stroke(); }}, 110, 110);
   }S.canvasTex = canvasTex; function buildTerrainMesh(scene){var seg = 216, size = SOLSPAN_CONFIG.worldSize;
   var geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI/2); var pos = geo.attributes.position,
   colors = new Float32Array(pos.count*3); for (var i = 0; i<pos.count; i++){var x = pos.getX(i), z = pos.getZ(i), h = heightAt(x, z);

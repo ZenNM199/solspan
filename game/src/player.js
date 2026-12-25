@@ -17,9 +17,11 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   0.12, 0.78, 7), P.robe, off*2.4, 1.32, 0); arm.geometry.translate(0, -0.28, 0); arm.position.y = 1.58; rig.add(arm); arms.push(arm); });
   var staff = part(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 5), '#8A5A20', 0.58, 1.15, -0.1); staff.rotation.x = 0.25; rig.add(staff);
   var staffTip = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshBasicMaterial({color:'#FFD859'}));
-  staffTip.position.set(0.58, 2.05, -0.34); rig.add(staffTip); var glider = new THREE.Group(); glider.name = 'SolarGliderWings'; [-1,
-  1].forEach(function (sg){var wing = part(new THREE.BoxGeometry(2.35, 0.07, 0.95), sg<0?'#FFD24D':'#E86A2B', sg*1.28, 0, 0.12);
-  wing.rotation.z = sg*0.10; wing.rotation.y = -sg*0.16; glider.add(wing); }); glider.position.set(0, 1.72, 0.34); glider.visible = false;
+  staffTip.position.set(0.58, 2.05, -0.34); rig.add(staffTip); var glider = new THREE.Group(); glider.name = 'SolarGliderWings'; [-1, 1].forEach(function (sg){var w1 = part(new THREE.BoxGeometry(1.45, 0.07, 1.05), sg<0?'#FFD24D':'#E86A2B', sg*0.78, 0, 0.1);
+  w1.rotation.z = sg*0.08; w1.castShadow = false; glider.add(w1); var w2 = part(new THREE.BoxGeometry(1.35, 0.06, 0.72),
+  sg<0?'#E86A2B':'#FFD24D', sg*2.05, 0.16, 0.28); w2.rotation.z = sg*0.24; w2.rotation.y = -sg*0.34; w2.castShadow = false;
+  glider.add(w2); var tip = part(new THREE.ConeGeometry(0.34, 0.95, 4), '#FFF3B8', sg*2.85, 0.34, 0.48);
+  tip.rotation.z = -sg*Math.PI/2; tip.scale.z = 0.35; tip.castShadow = false; glider.add(tip); }); glider.position.set(0, 1.72, 0.34); glider.visible = false;
   rig.add(glider); var thermalRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.14, 8, 32),
   new THREE.MeshBasicMaterial({color:'#FFD24D', transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false}));
   thermalRing.rotation.x = Math.PI/2.3; thermalRing.position.y = 1.1; thermalRing.visible = false; rig.add(thermalRing);

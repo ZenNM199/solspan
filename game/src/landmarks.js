@@ -74,7 +74,7 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   wi++)g.add(box(1.6, 2.6, 0.4, '#FFD859', lm.x, lm.baseY+14+wi*13, lm.z+4.7)); [-30,
   30].forEach(function (off){var cable = beamBetween(new THREE.Vector3(lm.x, lm.baseY+lm.height, lm.z),
   new THREE.Vector3(lm.x+30+off*Math.cos(0.45), lm.baseY+lm.height*0.62, lm.z+18-off*Math.sin(0.45)), 0.22, '#3E4454', 0.9);
-  cable.material.blending = THREE.NormalBlending; g.add(cable); }); return g; }function buildHeliostatCrown(lm){var g = new THREE.Group(),
+  cable.material.blending = THREE.NormalBlending; g.add(cable); }); g.traverse(function (o){o.castShadow = false; }); return g; }function buildHeliostatCrown(lm){var g = new THREE.Group(),
   P = SOLSPAN_CONFIG.palette, spinners = []; g.add(cyl(49.3, 66.7, 14.5, 12, P.basalt, lm.x, lm.baseY+7.25, lm.z)); for (var ci = 0; ci<14;
   ci++){var ca = ci/14*Math.PI*2, cr = 150+(ci%4)*38, ch = 18+(ci*7%17); var crag = new THREE.Mesh(new THREE.ConeGeometry(13+(ci%3)*5, ch,
   5), mat(P.basalt)); var cxp = lm.x+Math.cos(ca)*cr, czp = lm.z+Math.sin(ca)*cr; crag.position.set(cxp, S.heightAt(cxp, czp)+ch/2-4, czp);
