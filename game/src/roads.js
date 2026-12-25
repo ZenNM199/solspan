@@ -19,7 +19,9 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   pass++){var prev = samples.map(function (s){return s.h; }); samples.forEach(function (s, i){var a = prev[Math.max(0, i-2)],
   b = prev[Math.min(samples.length-1, i+2)]; s.h = (a+prev[i]*2+b)/4; });
   }LANDMARKS.forEach(function (lm){samples.forEach(function (s){var dd = Math.hypot(s.x-lm.x, s.z-lm.z); if (dd<90){var w = 1-dd/90;
-  s.h = s.h*(1-w*w)+lm.baseY*w*w; }}); }); roadSamples[route.id] = samples; for (var i = 0; i<samples.length-1; i++){var a = samples[i],
+  s.h = s.h*(1-w*w)+lm.baseY*w*w; }}); }); if (route.id==='shadow'&&roadSamples.sunring){var west=roadSamples.sunring.filter(function (q){return q.x<-500&&q.z>-60&&q.z<460; }).sort(function (a,b){return a.z-b.z; });
+  samples.forEach(function (s){for (var wi=0; wi<west.length-1; wi++){var wa=west[wi], wb=west[wi+1];
+  if (s.z>=wa.z&&s.z<=wb.z){s.h=wa.h+(wb.h-wa.h)*((s.z-wa.z)/((wb.z-wa.z)||1)); break; }}}); }roadSamples[route.id] = samples; for (var i = 0; i<samples.length-1; i++){var a = samples[i],
   b = samples[i+1]; roadSegments.push({ax:a.x, az:a.z, bx:b.x, bz:b.z, ah:a.h, bh:b.h, kind:route.kind, route:route.id, minx:Math.min(a.x,
   b.x)-24, maxx:Math.max(a.x, b.x)+24, minz:Math.min(a.z, b.z)-24, maxz:Math.max(a.z, b.z)+24}); }}); buildRoadGrid();
   S.roadSegments = roadSegments; S.roadSamples = roadSamples; return roadSegments.length; }var roadGrid = {};
@@ -78,7 +80,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   c.fillRect(n-12, 0, 12, n); }, 1, 1); }function buildRoadNetwork(scene){var group = new THREE.Group(); group.name = 'SunRingRoads';
   var mat = new THREE.MeshBasicMaterial({map:roadTex(), vertexColors:true, side:THREE.DoubleSide, polygonOffset:true,
   polygonOffsetFactor:-2, polygonOffsetUnits:-2});
-  ROAD_ROUTES.forEach(function (route){var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, 0.24, route.kind, route.closed),
+  ROAD_ROUTES.forEach(function (route){var mesh = new THREE.Mesh(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, route.kind==='shortcut'?0.31:0.24, route.kind, route.closed),
   mat); mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh); });var ring = roadSamples.sunring, posts = [];
   for (var d = 65; d<ring[ring.length-1].dist; d+=65){var s = ring.find(function (q){return q.dist>=d; }); if (s)posts.push(s);
   }var postGeo = S.mergeColoredGeometries([{geo:new THREE.CylinderGeometry(0.24, 0.34, 2.2, 6), color:'#EAE4D6', y:1.1},
