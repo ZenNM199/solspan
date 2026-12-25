@@ -113,7 +113,7 @@ function terrainColor(x, z, h) {
       return Math.pow((x - L[0]) / L[2], 2) + Math.pow((z - L[1]) / L[3], 2) < 1;
     });
     c = new THREE.Color(pool ? P.saltPool : P.salt)
-      .lerp(new THREE.Color('#AFCFD8'), pool ? 0 : clamp01((h - 6) / 8) * 0.55);
+      .lerp(new THREE.Color('#7CA6B5'), pool ? 0 : clamp01((h - 6) / 8) * 0.55);
   } else if (b.id === 'canyon') c = new THREE.Color(h > 55 ? P.canyonTerrace : P.canyonWall);
   else if (b.id === 'ridge') c = new THREE.Color(h > 82 ? '#B8A888' : '#2F7A38');
   else if (b.id === 'caldera') c = new THREE.Color(Math.floor(h / 16) % 2 === 0 ? '#3E4454' : '#252B38').lerp(new THREE.Color(P.brass), h > 122 ? 0.3 : 0.06);
