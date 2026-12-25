@@ -174,14 +174,14 @@ function buildMonolithBridge(lm) {
   g.add(box(13, 5, 13, P.canyonTerrace, lm.x, lm.baseY + lm.height + 2, lm.z));
   g.add(cone(8, 10, 4, P.basalt, lm.x, lm.baseY + lm.height + 9, lm.z));
   var deck = box(76, 2.2, 6.5, '#8A5A3A', lm.x + 30, lm.baseY + lm.height * 0.62, lm.z + 18, 0.45); g.add(deck);
-  [-19, 19].forEach(function (off) {
-    var arch = new THREE.Mesh(new THREE.TorusGeometry(17, 2.0, 8, 24, Math.PI),
+  [-24, 24].forEach(function (off) {
+    var arch = new THREE.Mesh(new THREE.TorusGeometry(17, 2.7, 8, 24, Math.PI),
       mat('#A85A38'));
     arch.position.set(lm.x + 30 + off * Math.cos(0.45), lm.baseY + lm.height * 0.62 - 17, lm.z + 18 - off * Math.sin(0.45));
     arch.rotation.y = 0.45; arch.castShadow = true; g.add(arch);
     [-17, 17].forEach(function (e) {
       var px = arch.position.x + e * 0.9, pz = arch.position.z - e * 0.435, py = S.heightAt(px, pz);
-      g.add(box(2.2, 76.7 - py, 2.2, '#6E3A24', px, (76.7 + py) / 2, pz));
+      g.add(box(3.8, 76.7 - py, 3.8, '#6E3A24', px, (76.7 + py) / 2, pz));
     });
   });
   for (var wi = 0; wi < 4; wi++)

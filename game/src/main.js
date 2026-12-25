@@ -293,7 +293,7 @@ function stageShowcaseShot(n) {
     playerState.speed = 54 / 3.6; playerState.battery = 58;
     playerState.displaySpeedKmh = 54; playerState.displayBattery = 58; playerState.displayRate = -5;
     playerState.inShadowNow = true;
-    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-618, playerState.y + 18, 272], [-675, playerState.y - 2, 150], 58);
+    window.SOLSPAN.setShowcaseCamera(cameraCtrl, [-626, playerState.y + 14, 266], [-670, playerState.y - 1, 170], 58);
   } else if (n === 4) {
     setTimeOfDay(0.34);
     lightBeacons(['harbor', 'arch', 'astrolabe', 'mills', 'lighthouse']);

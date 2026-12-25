@@ -165,24 +165,24 @@ function buildForkSignposts(scene) {
   var board = new THREE.MeshLambertMaterial({ color: '#F2E2C4' });
   (function () {
     var fx = -650, fz = 230, fy = S.heightAt(fx, fz);
-    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.36, 5.5, 7), wood);
-    post.position.set(fx, fy + 2.75, fz); group.add(post);
-    [['← SUN RIM 940m', '#FFD859', 4.65, -1], ['SHADOW CUT 460m →', '#22E6FF', 3.65, 1]].forEach(function (b) {
+    var post = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.44, 7.5, 7), wood);
+    post.position.set(fx, fy + 3.75, fz); group.add(post);
+    [['← SUN RIM 940m', '#FFD859', 5.9, -1], ['SHADOW CUT 460m →', '#22E6FF', 4.15, 1]].forEach(function (b) {
       var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96;
       var cx = cv.getContext('2d');
       cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96);
-      cx.font = '900 40px system-ui, sans-serif'; cx.fillStyle = b[1];
+      cx.font = '900 54px system-ui, sans-serif'; cx.fillStyle = b[1];
       cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256, 50, 496);
       var tex = new THREE.CanvasTexture(cv);
-      var boardMesh = new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.95, 0.18),
+      var boardMesh = new THREE.Mesh(new THREE.BoxGeometry(9.2, 1.55, 0.22),
         [wood, wood, wood, wood, new THREE.MeshBasicMaterial({ map: tex }), wood]);
-      boardMesh.position.set(fx + b[3] * 2.9, fy + b[2], fz);
-      boardMesh.rotation.y = 0.5; boardMesh.name = 'ForkBoard'; group.add(boardMesh);
+      boardMesh.position.set(fx + b[3] * 5.5, fy + b[2], fz);
+      boardMesh.rotation.y = 0.32; boardMesh.name = 'ForkBoard'; group.add(boardMesh);
     });
   })();
-  var sp = [[-648, 238], [-670, 202], [-686, 164], [-696, 124], [-702, 86]]
-    .map(function (p, i) { return { x: p[0], z: p[1], dist: i * 42 }; });
-  group.add(new THREE.Mesh(roadRibbonGeometry(sp, 11, .55, 'sun'),
+  var sp = [[-646, 240], [-664, 228], [-684, 212], [-702, 190], [-716, 162], [-726, 130], [-732, 96]]
+    .map(function (p, i) { return { x: p[0], z: p[1], dist: i * 30 }; });
+  group.add(new THREE.Mesh(roadRibbonGeometry(sp, 13, 1.0, 'sun'),
     new THREE.MeshBasicMaterial({ vertexColors: 1, side: 2 })));
   [[558, 262], [-458, -438], [14, 832]].forEach(function (p) {
     var y = S.heightAt(p[0], p[1]);
