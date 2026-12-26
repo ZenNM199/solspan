@@ -8,16 +8,21 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(new THREE.CircleGeometry(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -Math.PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.30,.38],[.20,.56],[.155,.78],[.15,.92],[.21,1.10],[.24,1.27],[.12,1.37]]), coat);
+  var robe = add(lathe([[.30,.38],[.23,.54],[.17,.74],[.155,.90],[.20,1.08],[.235,1.24],[.17,1.34],[.11,1.40]]), coat);
   add(cylinderGeo(0.202, 0.205, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
-  robe.scale.z = .72; var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
+  robe.scale.z = .72;
+  var collar = add(torusGeo(0.155, 0.05, 8, 18), scarfC, 0, 1.35, 0); collar.rotation.x = Math.PI/2;
+  [-1, 1].forEach(function (sg){var coatTail = add(boxGeo(0.17, 0.54, 0.035), coat, sg*0.10, 0.58, 0.19);
+  coatTail.rotation.x = 0.24; coatTail.rotation.z = sg*0.09;
+  add(boxGeo(0.11, 0.16, 0.08), '#6E4A2E', sg*0.23, 0.81, 0.04); }); var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
   var tails = [];
-  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.30, 0.82), scarfC, tx, 0.98, 0.27);
+  [-0.15, 0.15].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.15, 0.82), scarfC, tx, 0.98, 0.29);
   tail.material.side = THREE.DoubleSide; tail.rotation.x = 0.18; tails.push(tail); });
   var legs = [], arms = [], elbows = [];
   [-1, 1].forEach(function (sg){var leg = groupOf(); leg.position.set(sg*0.105, 0.72, 0); rig.add(leg);
   add(cylinderGeo(0.105, 0.082, 0.60, 10), cfg.pants||'#4A3B2E', 0, -0.28, 0, leg);
+  add(cylinderGeo(0.098, 0.104, 0.17, 10), '#7A5A3E', 0, -0.47, 0, leg);
   add(boxGeo(0.15, 0.14, 0.30), '#3B2920', 0, -0.64, -0.035, leg);
   add(sphereGeo(0.055, 8, 6), '#3B2920', 0, -0.66, -0.12, leg); legs.push(leg);
   var arm = groupOf(); arm.position.set(sg*0.26, 1.26, 0); rig.add(arm);
@@ -26,11 +31,13 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var elbow = groupOf(); elbow.position.y = -0.28; arm.add(elbow);
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
   add(cylinderGeo(0.082, 0.062, 0.26, 10), coat, 0, -0.13, 0, elbow);
+  add(cylinderGeo(0.09, 0.09, 0.08, 10), scarfC, 0, -0.24, 0, elbow);
   add(sphereGeo(0.060, 8, 8), '#C98A5E', 0, -0.28, 0, elbow);
   arm.rotation.z=sg*.22;arm.rotation.x=sg*.16;elbow.rotation.x=.78+sg*.18; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
   var head = add(sphereGeo(0.185, 18, 14), '#B87A4E', 0, 1.53, 0);
   head.scale.set(0.92, 1.08, 0.96);
+  var nose = add(coneGeo(0.035, 0.10, 8), '#B87A4E', 0, 1.51, -0.19); nose.rotation.x = -Math.PI/2;
   var hair = add(sphereGeo(.172,12,9),'#543',0,1.57,.075);
   hair.scale.set(0.94, 0.82, 0.96);
   add(cylinderGeo(0.132, 0.132, 0.03, 14), '#3D2B22', 0, 1.54, 0);
@@ -45,6 +52,9 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var pack = add(sphereGeo(0.27, 14, 11), '#9A6A3A', 0, 1.04, 0.22); pack.scale.set(.72, .94, .44);
   var roll = add(cylinderGeo(0.09, 0.09, 0.38, 10), '#E8C84E', 0, 1.31, 0.24);
   roll.rotation.z = Math.PI/2;
+  var flap = add(boxGeo(0.36, 0.22, 0.05), '#7A4E28', 0, 1.17, 0.32); flap.rotation.x = 0.18;
+  [-0.11, 0.11].forEach(function (sx){add(boxGeo(0.06, 0.44, 0.03), '#4A3222', sx, 1.02, 0.345); });
+  add(cylinderGeo(0.07, 0.07, 0.20, 10), '#2E7A8A', 0.27, 0.90, 0.17);
   add(boxGeo(0.10, 0.14, 0.10), '#F2C96B', 0.23, 0.94, 0.24);
   var staffParts = [];
   if (cfg.staff!==false){var staff = add(cylinderGeo(0.022, 0.022, 1.68, 6), '#5E422C', 0.38, 0.86, -0.06);
@@ -77,8 +87,8 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var streamer = part(new THREE.PlaneGeometry(0.22, 1.10), '#D95F33', sg*2.85, 0.28, 0.85);
   streamer.material.side = THREE.DoubleSide; streamer.rotation.x = 1.25; glider.add(streamer); });
   var wingGeo = new THREE.BufferGeometry();
-  wingGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
-  wingGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  setAttr(wingGeo, 'position', pos, 3);
+  setAttr(wingGeo, 'color', col, 3);
   wingGeo.setIndex(idx); wingGeo.computeVertexNormals();
   var wing = meshOf(wingGeo, mkMat({vertexColors:true,
   side:2,roughness:.85,emissive:'#332'})); wing.castShadow = true; glider.add(wing);
@@ -189,4 +199,4 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   rig.userData.elbows[0].rotation.x = 0.62; rig.userData.elbows[1].rotation.x = 0.48; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRings)rig.userData.thermalRings.forEach(function (ring, ri){
   ring.visible = !!state.gliding&&state.thermalRate>0; ring.rotation.z = time*(2.2-ri*0.5); });
   rig.userData.tails.forEach(function (tail, ti){tail.rotation.x = 0.18+Math.sin(time*7+ti)*0.14+
-  Math.min(0.55, Math.abs(state.speed)*0.025); }); if (state.mode==='buggy'&&(Math.abs(state.speed)*3.6>25||Math.abs(state.steer)>0.7)){var puff = u.dust[u.dustIndex++%u.dust.length]; puff.life = 1; puff.mesh.visible = true; puff.mesh.position.set((Math.random()-0.5)*2, 0.5, 2.1); puff.mesh.scale.setScalar(0.7); }u.dust.forEach(function (p){if (p.life>0){p.life-=0.03; p.mesh.position.z+=0.12; p.mesh.position.y+=0.03; p.mesh.scale.multiplyScalar(1.04); p.mesh.material.opacity = Math.max(0, p.life*0.16); if (p.life<=0)p.mesh.visible = false; }}); }Object.assign(window.SOLSPAN, {buildTraveler, travelerGeometry, createPlayerRig, createSolarBuggy, createPlayerState, updateBuggyPhysics, updateFootPhysics, toggleMountMode, recoverToRoad, summonBuggy, syncPlayerMeshes, deployGlider}); 
+  Math.min(0.55, Math.abs(state.speed)*0.025); }); if (state.mode==='buggy'&&(Math.abs(state.speed)*3.6>25||Math.abs(state.steer)>0.7)){var puff = u.dust[u.dustIndex++%u.dust.length]; puff.life = 1; puff.mesh.visible = true; puff.mesh.position.set((Math.random()-0.5)*2, 0.5, 2.1); puff.mesh.scale.setScalar(0.7); }u.dust.forEach(function (p){if (p.life>0){p.life-=0.03; p.mesh.position.z+=0.12; p.mesh.position.y+=0.03; p.mesh.scale.multiplyScalar(1.04); p.mesh.material.opacity = Math.max(0, p.life*0.16); if (p.life<=0)p.mesh.visible = false; }}); }exportS({buildTraveler, travelerGeometry, createPlayerRig, createSolarBuggy, createPlayerState, updateBuggyPhysics, updateFootPhysics, toggleMountMode, recoverToRoad, summonBuggy, syncPlayerMeshes, deployGlider}); 

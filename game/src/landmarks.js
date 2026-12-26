@@ -1,11 +1,9 @@
-var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var o = {color};
-  if (opts)for (var k in opts)o[k] = opts[k]; if (!o.map){o.map = S.grainTex(); o.bumpMap = S.grainTex(); o.bumpScale = 0.10; }o.roughness = o.roughness==null?0.85:o.roughness; o.metalness = o.metalness==null?0.04:o.metalness; return mkMat(o); }function box(w, h, d, color, x, y, z,
-  ry){var m = meshOf(boxGeo(w, h, d), mat(color)); m.position.set(x, y, z); if (ry)m.rotation.y = ry;
-  return m; }function cyl(rt, rb, h, seg, color, x, y,
-  z){var m = meshOf(cylinderGeo(rt, rb, h, seg), mat(color)); m.position.set(x, y, z); m.castShadow = true;
-  m.receiveShadow = true; return m; }function cone(r, h, seg, color, x, y, z){var m = meshOf(coneGeo(r, h, seg),
-  mat(color)); m.position.set(x, y, z); m.castShadow = true; return m; }function torus(r, tube, color, x, y,
-  z){var m = meshOf(torusGeo(r, tube, 10, 36), mkMat({color:'#DA4', roughness:0.28, metalness:0.65, envMapIntensity:1.0})); m.position.set(x, y, z); m.castShadow = true; return m; }function buildRamp(group, lm, dirX, dirZ,
+var S = window.SOLSPAN; var landmarkObjects = {}; function lmY(lm, f){return lm.baseY+lm.height*f; } function mat(color, opts){var o = {color};
+  if (opts)for (var k in opts)o[k] = opts[k]; if (!o.map){o.map = S.grainTex(); o.bumpMap = S.grainTex(); o.bumpScale = 0.10; }o.roughness = o.roughness==null?0.85:o.roughness; o.metalness = o.metalness==null?0.04:o.metalness; return mkMat(o); }function placed(m, x, y, z){m.position.set(x, y, z); m.castShadow = true; return m; }
+  function box(w, h, d, color, x, y, z, ry){var m = placed(meshOf(boxGeo(w, h, d), mat(color)), x, y, z);
+  if (ry)m.rotation.y = ry; return m; }function cyl(rt, rb, h, seg, color, x, y, z){var m = placed(meshOf(cylinderGeo(rt, rb, h, seg), mat(color)), x, y, z);
+  m.receiveShadow = true; return m; }function cone(r, h, seg, color, x, y, z){return placed(meshOf(coneGeo(r, h, seg), mat(color)), x, y, z); }function torus(r, tube, color, x, y,
+  z){return placed(meshOf(torusGeo(r, tube, 10, 36), mkMat({color:'#DA4', roughness:0.28, metalness:0.65, envMapIntensity:1.0})), x, y, z); }function buildRamp(group, lm, dirX, dirZ,
   topY){var run = 44, rise = Math.max(4, topY-lm.baseY); var len = Math.hypot(run, rise), ang = Math.atan2(rise, run);
   var midX = lm.x+dirX*26, midZ = lm.z+dirZ*26; var slab = box(3.6, 1.4, len, '#B86', midX, lm.baseY+rise/2, midZ, Math.atan2(dirX,
   dirZ)); slab.rotation.order = 'YXZ'; slab.rotation.x = ang; slab.castShadow = false; group.add(slab); for (var i = 0; i<16;
@@ -26,52 +24,52 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   10, 1, true); var mesh = meshOf(geo, mkBasic({color, transparent:true, opacity,
   depthWrite:false})); mesh.position.copy(a).addScaledVector(dir, 0.5); mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0),
   dir.normalize()); return mesh; }function buildSundialGate(lm){var g = groupOf(), P = CFG.palette; [-11,
-  11].forEach(function (off){g.add(box(4.5, lm.height*0.72, 4.5, P.harborStone, lm.x+off, lm.baseY+lm.height*0.36, lm.z)); g.add(cone(4.2,
-  7, 4, P.harborRoof, lm.x+off, lm.baseY+lm.height*0.72+3.5, lm.z)); }); var arch = torus(11, 1.5, P.brass, lm.x, lm.baseY+lm.height*0.72,
-  lm.z); g.add(arch); var needle = box(0.7, 17, 0.7, P.brass, lm.x, lm.baseY+lm.height*0.86, lm.z); needle.rotation.z = 0.6; g.add(needle);
+  11].forEach(function (off){g.add(box(4.5, lm.height*0.72, 4.5, P.harborStone, lm.x+off, lmY(lm,0.36), lm.z)); g.add(cone(4.2,
+  7, 4, P.harborRoof, lm.x+off, lmY(lm,0.72)+3.5, lm.z)); }); var arch = torus(11, 1.5, P.brass, lm.x, lmY(lm,0.72),
+  lm.z); g.add(arch); var needle = box(0.7, 17, 0.7, P.brass, lm.x, lmY(lm,0.86), lm.z); needle.rotation.z = 0.6; g.add(needle);
   g.add(cyl(9, 11, 2.5, 24, P.harborStone, lm.x, lm.baseY+1.2, lm.z)); return g; }function buildSkyArch(lm){var g = groupOf(),
   P = CFG.palette; [-16, 16].forEach(function (off){g.add(box(6, lm.height*0.8, 7, P.canyonWall, lm.x+off,
-  lm.baseY+lm.height*0.4, lm.z)); g.add(box(8, 4, 9, P.canyonTerrace, lm.x+off, lm.baseY+lm.height*0.8+2, lm.z)); }); [0,
-  7].forEach(function (dz){var arch = torus(16, 2.0, P.canyonWall, lm.x, lm.baseY+lm.height*0.8, lm.z+dz-3.5); g.add(arch); });
-  g.add(box(38, 2.4, 9, P.canyonTerrace, lm.x, lm.baseY+lm.height*0.8+3.2, lm.z)); var ring = torus(5.5, 0.7, '#B73', lm.x,
+  lmY(lm,0.4), lm.z)); g.add(box(8, 4, 9, P.canyonTerrace, lm.x+off, lmY(lm,0.8)+2, lm.z)); }); [0,
+  7].forEach(function (dz){var arch = torus(16, 2.0, P.canyonWall, lm.x, lmY(lm,0.8), lm.z+dz-3.5); g.add(arch); });
+  g.add(box(38, 2.4, 9, P.canyonTerrace, lm.x, lmY(lm,0.8)+3.2, lm.z)); var ring = torus(5.5, 0.7, '#B73', lm.x,
   lm.baseY+lm.height-2, lm.z); g.add(ring); return g; }function buildAstrolabeSpire(lm){var g = groupOf(),
-  P = CFG.palette, spinners = []; g.add(cyl(13, 16, lm.height*0.4, 8, '#FED', lm.x, lm.baseY+lm.height*0.2, lm.z));
-  g.add(cyl(14.5, 15.5, 3.2, 8, '#B53', lm.x, lm.baseY+lm.height*0.4, lm.z)); g.add(cyl(10, 13, lm.height*0.42, 8, '#FED', lm.x,
-  lm.baseY+lm.height*0.6, lm.z)); g.add(cyl(20, 20, 3.5, 8, P.ridgeCliff, lm.x, lm.baseY+1.75, lm.z)); g.add(cyl(14, 14, 3.5, 8, '#FED',
+  P = CFG.palette, spinners = []; g.add(cyl(13, 16, lm.height*0.4, 8, '#FED', lm.x, lmY(lm,0.2), lm.z));
+  g.add(cyl(14.5, 15.5, 3.2, 8, '#B53', lm.x, lmY(lm,0.4), lm.z)); g.add(cyl(10, 13, lm.height*0.42, 8, '#FED', lm.x,
+  lmY(lm,0.6), lm.z)); g.add(cyl(20, 20, 3.5, 8, P.ridgeCliff, lm.x, lm.baseY+1.75, lm.z)); g.add(cyl(14, 14, 3.5, 8, '#FED',
   lm.x, lm.baseY+5.25, lm.z)); for (var bi = 0; bi<4; bi++){var ba = bi/4*Math.PI*2+Math.PI/4; var buttress = box(3.2, 30, 4.5, '#EDB',
   lm.x+Math.cos(ba)*13.5, lm.baseY+17, lm.z+Math.sin(ba)*13.5, -ba); buttress.rotation.z = Math.cos(ba)*0.3;
   buttress.rotation.x = -Math.sin(ba)*0.3; g.add(buttress); var win = box(1.1, 34, 0.4, '#234', lm.x+Math.cos(ba+0.78)*11.6,
-  lm.baseY+30, lm.z+Math.sin(ba+0.78)*11.6, -(ba+0.78)); g.add(win); }g.add(cyl(13.6, 14.2, 2.2, 8, P.brass, lm.x, lm.baseY+lm.height*0.52,
-  lm.z)); [19, 14.5, 9].forEach(function (r, i){var ring = torus(r, 1.7, P.brass, lm.x, lm.baseY+lm.height*0.86, lm.z);
+  lm.baseY+30, lm.z+Math.sin(ba+0.78)*11.6, -(ba+0.78)); g.add(win); }g.add(cyl(13.6, 14.2, 2.2, 8, P.brass, lm.x, lmY(lm,0.52),
+  lm.z)); [19, 14.5, 9].forEach(function (r, i){var ring = torus(r, 1.7, P.brass, lm.x, lmY(lm,0.86), lm.z);
   ring.rotation.x = i*0.7; ring.rotation.y = i*1.1; g.add(ring); spinners.push(ring); });
   var core = meshOf(sphereGeo(4.8, 20, 16), mkBasic({color:'#3EF'})); core.position.set(lm.x,
-  lm.baseY+lm.height*0.86, lm.z); core.name = 'CyanCore'; g.add(core); var coreHalo = meshOf(sphereGeo(6, 20, 16),
+  lmY(lm,0.86), lm.z); core.name = 'CyanCore'; g.add(core); var coreHalo = meshOf(sphereGeo(6, 20, 16),
   mkBasic({color:'#3EF', transparent:true, opacity:0.05, blending:THREE.AdditiveBlending, depthWrite:false}));
   coreHalo.position.copy(core.position); g.add(coreHalo); g.add(cone(3.4, 12, 8, P.brass, lm.x, lm.baseY+lm.height+2, lm.z));
   g.userData.spinners = spinners; return g; }function buildAqueductMills(lm){var g = groupOf(), P = CFG.palette,
-  spinners = []; [-24, 24].forEach(function (off){g.add(cyl(6, 9, lm.height*0.82, 8, P.harborStone, lm.x+off, lm.baseY+lm.height*0.41,
-  lm.z)); g.add(cone(8, 9, 10, P.harborRoof, lm.x+off, lm.baseY+lm.height*0.82+4.5, lm.z)); var wheel = groupOf();
-  wheel.position.set(lm.x+off, lm.baseY+lm.height*0.72, lm.z+8); for (var i = 0; i<4; i++){var sail = box(2.2, 15, 0.25, '#C43', 0, 7.5,
+  spinners = []; [-24, 24].forEach(function (off){g.add(cyl(6, 9, lm.height*0.82, 8, P.harborStone, lm.x+off, lmY(lm,0.41),
+  lm.z)); g.add(cone(8, 9, 10, P.harborRoof, lm.x+off, lmY(lm,0.82)+4.5, lm.z)); var wheel = groupOf();
+  wheel.position.set(lm.x+off, lmY(lm,0.72), lm.z+8); for (var i = 0; i<4; i++){var sail = box(2.2, 15, 0.25, '#C43', 0, 7.5,
   0); var holder = groupOf(); holder.rotation.z = i*Math.PI/2; holder.add(sail); wheel.add(holder); }g.add(wheel);
-  spinners.push(wheel); }); g.add(box(56, 3, 5, P.harborStone, lm.x, lm.baseY+lm.height*0.78, lm.z)); for (var i = -2; i<=2;
-  i++)g.add(torus(6.5, 1.1, P.harborStone, lm.x+i*11, lm.baseY+lm.height*0.62, lm.z)); g.userData.spinners = spinners; return g;
+  spinners.push(wheel); }); g.add(box(56, 3, 5, P.harborStone, lm.x, lmY(lm,0.78), lm.z)); for (var i = -2; i<=2;
+  i++)g.add(torus(6.5, 1.1, P.harborStone, lm.x+i*11, lmY(lm,0.62), lm.z)); g.userData.spinners = spinners; return g;
   }function buildSaltLighthouse(lm){var g = groupOf(), P = CFG.palette; var bands = 7; for (var i = 0; i<bands;
   i++){var t = i/bands, r = 9-t*4.2, bh = lm.height*0.86/bands; g.add(cyl(r-0.5, r, bh, 8, i%2?'#B53':'#DCA', lm.x,
   lm.baseY+bh*(i+0.5), lm.z)); }g.add(cyl(13.5, 13.5, 2.0, 16, P.brass, lm.x, 47, lm.z)); var rail = torus(13.3, 0.32, P.brass, lm.x, 49.6,
   lm.z); rail.rotation.x = Math.PI/2; g.add(rail); g.userData.balconyDial = addMirrorDial(g, lm, lm.x+7, 48, lm.z+6); g.add(cyl(8.5, 8.5,
-  2.2, 8, P.brass, lm.x, lm.baseY+lm.height*0.86+1, lm.z)); g.add(cyl(4.2, 5, 7, 8, '#FEA', lm.x, lm.baseY+lm.height*0.86+5.5, lm.z));
+  2.2, 8, P.brass, lm.x, lmY(lm,0.86)+1, lm.z)); g.add(cyl(4.2, 5, 7, 8, '#FEA', lm.x, lmY(lm,0.86)+5.5, lm.z));
   g.add(cone(6, 8, 8, '#B53', lm.x, lm.baseY+lm.height+1, lm.z)); g.add(cyl(26, 30, 1.2, 28,
   P.saltPool, lm.x, lm.baseY+0.4, lm.z)); return g; }function buildMonolithBridge(lm){var g = groupOf(),
   P = CFG.palette; g.add(box(9, lm.height, 9, P.canyonWall, lm.x, lm.baseY+lm.height/2, lm.z)); g.add(box(13, 5, 13,
   P.canyonTerrace, lm.x, lm.baseY+lm.height+2, lm.z)); g.add(cone(8, 10, 4, P.basalt, lm.x, lm.baseY+lm.height+9, lm.z));
-  var deck = box(84, 2.2, 6.5, '#853', lm.x+30, lm.baseY+lm.height*0.62, lm.z+18, 0.45); g.add(deck); [-28,
+  var deck = box(84, 2.2, 6.5, '#853', lm.x+30, lmY(lm,0.62), lm.z+18, 0.45); g.add(deck); [-28,
   28].forEach(function (off){var arch = meshOf(torusGeo(19, 2.7, 8, 24, Math.PI), mat('#A53'));
-  arch.position.set(lm.x+30+off*Math.cos(0.45), lm.baseY+lm.height*0.62-19, lm.z+18-off*Math.sin(0.45)); arch.rotation.y = 0.45;
+  arch.position.set(lm.x+30+off*Math.cos(0.45), lmY(lm,0.62)-19, lm.z+18-off*Math.sin(0.45)); arch.rotation.y = 0.45;
   arch.castShadow = false; g.add(arch); [-19, 19].forEach(function (e){var px = arch.position.x+e*0.9, pz = arch.position.z-e*0.435,
   py = S.heightAt(px, pz); g.add(box(3.8, 82.7-py, 3.8, '#632', px, (76.7+py-6)/2, pz)); }); }); for (var wi = 0; wi<4;
   wi++)g.add(box(1.6, 2.6, 0.4, '#FD5', lm.x, lm.baseY+14+wi*13, lm.z+4.7)); [-30,
-  30].forEach(function (off){var cable = beamBetween(new THREE.Vector3(lm.x, lm.baseY+lm.height, lm.z),
-  new THREE.Vector3(lm.x+30+off*Math.cos(0.45), lm.baseY+lm.height*0.62, lm.z+18-off*Math.sin(0.45)), 0.22, '#445', 0.9);
+  30].forEach(function (off){var cable = beamBetween(new THREE.Vector3(lm.x, lmY(lm,1), lm.z),
+  new THREE.Vector3(lm.x+30+off*Math.cos(0.45), lmY(lm,0.62), lm.z+18-off*Math.sin(0.45)), 0.22, '#445', 0.9);
   cable.material.blending = THREE.NormalBlending; g.add(cable); }); g.traverse(function (o){o.castShadow = false; }); return g; }function buildHeliostatCrown(lm){var g = groupOf(),
   P = CFG.palette, spinners = []; g.add(cyl(49.3, 66.7, 14.5, 12, P.basalt, lm.x, lm.baseY+7.25, lm.z)); for (var ci = 0; ci<14;
   ci++){var ca = ci/14*Math.PI*2, cr = 150+(ci%4)*38, ch = 18+(ci*7%17); var crag = meshOf(coneGeo(13+(ci%3)*5, ch*0.35,
@@ -83,10 +81,10 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   var trim = box(1.6, 75.4, 1.6, '#C94', lm.x+Math.cos(a)*44.95, lm.baseY+58, lm.z+Math.sin(a)*44.95, -a);
   trim.rotation.x = Math.sin(a)*0.3; trim.rotation.z = -Math.cos(a)*0.3; g.add(trim);
   }var prism = meshOf(new THREE.OctahedronGeometry(20.3), mkPhong({color:'#FD5', emissive:0x997711,
-  shininess:120, specular:0xFFFFFF, flatShading:true})); prism.position.set(lm.x, lm.baseY+lm.height*0.78, lm.z); prism.scale.y = 1.7;
+  shininess:120, specular:0xFFFFFF, flatShading:true})); prism.position.set(lm.x, lmY(lm,0.78), lm.z); prism.scale.y = 1.7;
   prism.name = 'SolarPrism'; g.add(prism); spinners.push(prism); var prismHalo = meshOf(sphereGeo(34.8, 20, 16),
   mkBasic({color:'#FD5', transparent:true, opacity:0.18, blending:THREE.AdditiveBlending, depthWrite:false}));
-  prismHalo.position.copy(prism.position); g.add(prismHalo); var ring = torus(43.5, 2.16, P.brass, lm.x, lm.baseY+lm.height*0.55, lm.z);
+  prismHalo.position.copy(prism.position); g.add(prismHalo); var ring = torus(43.5, 2.16, P.brass, lm.x, lmY(lm,0.55), lm.z);
   ring.rotation.x = Math.PI/2.4; g.add(ring); spinners.push(ring); g.userData.spinners = spinners; g.userData.prism = prism; return g;
   }var LANDMARK_BUILDERS = {sundial:buildSundialGate, skyarch:buildSkyArch, astrolabe:buildAstrolabeSpire, mills:buildAqueductMills,
   lighthouse:buildSaltLighthouse, monolith:buildMonolithBridge, crown:buildHeliostatCrown};
@@ -98,7 +96,7 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   var hex = '#'+o.material.color.getHexString();
   if (['#EDC', '#FED', '#EDB', '#DCA', '#CB9'].indexOf(hex)>=0){
   o.material = o.material.clone(); o.material.map = stoneTex; o.material.needsUpdate = true; } }});
-  if (lm.beacon>0){var topY = lm.baseY+lm.height*0.86; dial = lm.id==='lighthouse'?g.userData.balconyDial:addMirrorDial(g, lm, lm.x+13,
+  if (lm.beacon>0){var topY = lmY(lm,0.86); dial = lm.id==='lighthouse'?g.userData.balconyDial:addMirrorDial(g, lm, lm.x+13,
   lm.baseY+2, lm.z+13); orb = addBeaconOrb(g, lm, lm.baseY+lm.height+6); var rd = {lighthouse:[-0.85, 0.45], astrolabe:[0.25, -1],
   sundial:[0.7, 0.7], skyarch:[0.7, 0.7], mills:[-0.7, 0.7], monolith:[0.85, 0.4]}[lm.id]||[0.7, 0.7]; if (lm.id!=='monolith')buildRamp(g, lm, rd[0], rd[1],
   topY); }landmarkObjects[lm.id] = {group:g, dial, orb:orb?orb.orb:null, halo:orb?orb.halo:null, beam:null, beamCore:null,
@@ -121,6 +119,6 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   litIds){LANDMARKS.forEach(function (lm){var obj = landmarkObjects[lm.id]; if (!obj)return; obj.spinners.forEach(function (s,
   i){s.rotation.y+=0.0016*(i+1); s.rotation.x+=0.0007*i; }); if (obj.orb){var lit = litIds&&litIds.indexOf(lm.id)>=0;
   var pulse = lit?1:1+Math.sin(time*3.2+lm.beacon)*0.22; obj.orb.scale.setScalar(pulse);
-  obj.halo.scale.setScalar(pulse*(1+Math.sin(time*2.1)*0.12)); }}); }Object.assign(window.SOLSPAN, {landmarkObjects,
+  obj.halo.scale.setScalar(pulse*(1+Math.sin(time*2.1)*0.12)); }}); }exportS({landmarkObjects,
   buildAllLandmarks, updateLandmarkAnimations, aimMirrorBeam,
   lockBeaconBeam, clearAimPreview, igniteSolsticeCrown, crownPoint}); 

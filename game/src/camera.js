@@ -24,5 +24,5 @@ function createCameraController(camera){return{camera, yaw:0, pitch:0.16, orbitY
   var lookX = px+Math.sin(yaw)*(state.mode==='buggy'?C.lookAhead:9); var lookZ = pz-Math.cos(yaw)*(state.mode==='buggy'?C.lookAhead:9);
   cam.lookAt(lookX, py+C.lookUp, lookZ); var targetFov = state.boosting?C.fovBoost:C.fov;
   if (Math.abs(cam.fov-targetFov)>0.05){cam.fov+=(targetFov-cam.fov)*Math.min(1, dt*3); cam.updateProjectionMatrix(); }ctrl.viewYaw = yaw;
-  }Object.assign(window.SOLSPAN, {createCameraController, bindCameraMouse,
+  }exportS({createCameraController, bindCameraMouse,
   updateHorizonCamera, setAimCamera, setShowcaseCamera}); 

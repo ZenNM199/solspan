@@ -50,6 +50,5 @@ var bakedMapCanvas = null; function worldToMap(x, z, size){return[(x+1200)/2400*
   ctx.fillStyle = 'rgba(12,20,32,0.82)'; ctx.fillRect(18, barY-18, seg*2+24, 34); ctx.fillStyle = '#FFF'; ctx.fillRect(30, barY, seg, 6);
   ctx.fillStyle = '#FFD859'; ctx.fillRect(30+seg, barY, seg, 6); ctx.font = '700 12px system-ui, sans-serif'; ctx.fillStyle = '#FFF';
   ctx.fillText('0', 28, barY-5); ctx.fillText('500', 30+seg-12, barY-5); ctx.fillText('1000 m', 30+seg*2-24, barY-5);
-  }function selectPlannedRoute(missions, choice){missions.plannedRoute = choice; return choice; }Object.assign(window.SOLSPAN,
-  {bakeWorldMapCanvas, renderMinimap, renderWorldAtlas,
+  }function selectPlannedRoute(missions, choice){missions.plannedRoute = choice; return choice; }exportS({bakeWorldMapCanvas, renderMinimap, renderWorldAtlas,
   selectPlannedRoute}); 

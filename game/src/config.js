@@ -1,19 +1,18 @@
 window.SOLSPAN = window.SOLSPAN||{};
   function mkMat(o){o = o||{}; if (o.roughness==null)o.roughness = 0.88;
   if (o.metalness==null)o.metalness = 0.04; return new THREE.MeshStandardMaterial(o); }
-  function mkBasic(o){return new THREE.MeshBasicMaterial(o); }
-  function mkLambert(o){return new THREE.MeshLambertMaterial(o); }
-  function mkPhong(o){return new THREE.MeshPhongMaterial(o); }
-  function meshOf(geo, mat){var m = new THREE.Mesh(geo, mat);
-  return m; }
+  function threeFactory(kind, name){return function (){var C = THREE[name+kind];
+  return new C(...arguments); }; }
+  var mkBasic = threeFactory('Material', 'MeshBasic'), mkLambert = threeFactory('Material', 'MeshLambert'),
+  mkPhong = threeFactory('Material', 'MeshPhong'), cylinderGeo = threeFactory('Geometry', 'Cylinder'),
+  boxGeo = threeFactory('Geometry', 'Box'), sphereGeo = threeFactory('Geometry', 'Sphere'),
+  coneGeo = threeFactory('Geometry', 'Cone'), icoGeo = threeFactory('Geometry', 'Icosahedron'),
+  torusGeo = threeFactory('Geometry', 'Torus');
+  function meshOf(geo, mat){return new THREE.Mesh(geo, mat); }
   function groupOf(name){var g = new THREE.Group(); if (name)g.name = name; return g; }
   function colorOf(c){return new THREE.Color(c); }
-  function cylinderGeo(a, b, h, seg, hs, open){return new THREE.CylinderGeometry(a, b, h, seg, hs, open); }
-  function boxGeo(w, h, d){return new THREE.BoxGeometry(w, h, d); }
-  function sphereGeo(r, w, h){return new THREE.SphereGeometry(r, w, h); }
-  function coneGeo(r, h, seg){return new THREE.ConeGeometry(r, h, seg); }
-  function icoGeo(r, detail){return new THREE.IcosahedronGeometry(r, detail); }
-  function torusGeo(r, tube, a, b, arc){return new THREE.TorusGeometry(r, tube, a, b, arc); }
+  function exportS(o){Object.assign(window.SOLSPAN, o); }
+  function setAttr(geo, name, arr, size){geo.setAttribute(name, new THREE.Float32BufferAttribute(arr, size)); }
   function el(id){return document.getElementById(id); }
  var SOLSPAN_CONFIG = {bannerMain:'ALIGN 6 SUN-BEACONS TO LIGHT THE HORIZON',
   bannerSubShort:'SUN ROADS CHARGE · SHADOW CUTS SAVE TIME · BUGGY + FOOT + GLIDER', worldSize:2400,
@@ -46,6 +45,5 @@ window.SOLSPAN = window.SOLSPAN||{};
   solar:12, sunSolar:18, sunLabel:'NORTH SUN ROAD'}, {id:'wind', name:'Pine Wind-Ridge', label:'PINE WIND-RIDGE', from:'astrolabe',
   to:'mills', endX:660, endZ:-360, length:640, sunLength:980, solar:18, sunSolar:18, sunLabel:'VALLEY SUN ROAD'}];
   function landmarkById(id){for (var i = 0; i<LANDMARKS.length; i++)if (LANDMARKS[i].id===id)return LANDMARKS[i]; return null;
-  }function beaconLandmarks(){return LANDMARKS.filter(function (l){return l.beacon>0; }); }Object.assign(window.SOLSPAN,
-  {config:SOLSPAN_CONFIG, BIOMES, LANDMARKS, WAYSTONES, SUN_CAIRNS, WIND_GATES,
+  }function beaconLandmarks(){return LANDMARKS.filter(function (l){return l.beacon>0; }); }exportS({config:SOLSPAN_CONFIG, BIOMES, LANDMARKS, WAYSTONES, SUN_CAIRNS, WIND_GATES,
   SHORTCUT_ROUTES}); 

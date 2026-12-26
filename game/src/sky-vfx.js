@@ -6,10 +6,9 @@ var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:
   c = colorOf(p.color); var ua = g.attributes.uv, ur = p.uv||[0, 0, 1, 1];
   for (var i = 0; i<pa.count; i++){pos.push(pa.getX(i), pa.getY(i), pa.getZ(i)); nor.push(na.getX(i),
   na.getY(i), na.getZ(i)); col.push(c.r, c.g, c.b);
-  uv.push(ur[0]+(ua?ua.getX(i):0)*(ur[2]-ur[0]), ur[1]+(ua?ua.getY(i):0)*(ur[3]-ur[1])); }}); var out = new THREE.BufferGeometry(); out.setAttribute('position',
-  new THREE.Float32BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
-  out.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-  out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); return out;
+  uv.push(ur[0]+(ua?ua.getX(i):0)*(ur[2]-ur[0]), ur[1]+(ua?ua.getY(i):0)*(ur[3]-ur[1])); }}); var out = new THREE.BufferGeometry(); setAttr(out, 'position', pos, 3); setAttr(out, 'normal', nor, 3);
+  setAttr(out, 'color', col, 3);
+  setAttr(out, 'uv', uv, 2); return out;
   }function buildSunDisc(scene){var az = 52*Math.PI/180, el = 26*Math.PI/180, dist = 2100;
   var dir = new THREE.Vector3(Math.sin(az)*Math.cos(el), Math.sin(el), -Math.cos(az)*Math.cos(el));
   var cv = document.createElement('canvas'); cv.width = cv.height = 256; var c = cv.getContext('2d');
@@ -49,7 +48,7 @@ var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:
   if (!puff){puff = {mesh:meshOf(sphereGeo(0.65, 9, 7), mkBasic({color:'#E8C996',
   transparent:true, opacity:0.16, depthWrite:false})), life:0}; skyVfxState.dust.push(puff); scene.add(puff.mesh); }puff.mesh.castShadow = puff.mesh.receiveShadow = false; puff.life = 1;
   puff.mesh.visible = true; puff.mesh.position.set(x+(i?1.05:-1.05), y, z); puff.mesh.scale.setScalar(1);
-  puff.mesh.material.opacity = 0.16; }return 2; }Object.assign(window.SOLSPAN, {mergeColoredGeometries,
+  puff.mesh.material.opacity = 0.16; }return 2; }exportS({mergeColoredGeometries,
   buildStylizedSkyDome, createVolumetricSunbeam,
   updateSkyLighting, spawnDustBurst, updateSunbeamPulse});
   function buildBeamThermals(scene, lm){var parts = []; [0.52].forEach(function (u,

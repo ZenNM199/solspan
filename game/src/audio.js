@@ -1,15 +1,14 @@
 var audioCtx = null, motorOsc = null, motorGain = null, windGain = null, masterGain = null;
   function initAudio(){if (audioCtx){if (audioCtx.state==='suspended')audioCtx.resume(); return audioCtx;
   }var AC = window.AudioContext||window.webkitAudioContext; if (!AC)return null; audioCtx = new AC(); masterGain = audioCtx.createGain();
-  masterGain.gain.value = 0.5; masterGain.connect(audioCtx.destination); motorOsc = audioCtx.createOscillator();
+  masterGain.gain.value = 0.5; masterGain.connect(audioCtx.destination);
+  function gainNode(v){var g = audioCtx.createGain(); g.gain.value = v; g.connect(masterGain); return g; } motorOsc = audioCtx.createOscillator();
   motorOsc.type = 'sawtooth'; motorOsc.frequency.value = 55; var motorFilter = audioCtx.createBiquadFilter(); motorFilter.type = 'lowpass';
-  motorFilter.frequency.value = 420; motorGain = audioCtx.createGain(); motorGain.gain.value = 0; motorOsc.connect(motorFilter);
-  motorFilter.connect(motorGain); motorGain.connect(masterGain); motorOsc.start(); var noiseLen = audioCtx.sampleRate*2;
+  motorFilter.frequency.value = 420; motorGain = gainNode(0); motorOsc.connect(motorFilter); motorFilter.connect(motorGain); motorOsc.start(); var noiseLen = audioCtx.sampleRate*2;
   var buffer = audioCtx.createBuffer(1, noiseLen, audioCtx.sampleRate); var data = buffer.getChannelData(0); for (var i = 0; i<noiseLen;
   i++)data[i] = Math.random()*2-1; var noise = audioCtx.createBufferSource(); noise.buffer = buffer; noise.loop = true;
   var windFilter = audioCtx.createBiquadFilter(); windFilter.type = 'bandpass'; windFilter.frequency.value = 640;
-  windGain = audioCtx.createGain(); windGain.gain.value = 0.012; noise.connect(windFilter); windFilter.connect(windGain);
-  windGain.connect(masterGain); noise.start(); return audioCtx; }function tone(freq, dur, type, vol, delay, glideTo){if (!audioCtx)return;
+  windGain = gainNode(0.012); noise.connect(windFilter); windFilter.connect(windGain); noise.start(); return audioCtx; }function tone(freq, dur, type, vol, delay, glideTo){if (!audioCtx)return;
   var t = audioCtx.currentTime+(delay||0); var osc = audioCtx.createOscillator(), gain = audioCtx.createGain(); osc.type = type||'sine';
   osc.frequency.setValueAtTime(freq, t); if (glideTo)osc.frequency.exponentialRampToValueAtTime(glideTo, t+dur);
   gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(vol||0.16, t+0.02); gain.gain.exponentialRampToValueAtTime(0.0001,
@@ -25,7 +24,6 @@ var audioCtx = null, motorOsc = null, motorGain = null, windGain = null, masterG
   }}function playFootstep(sprint){if (!audioCtx)return; tone(sprint?96:82, 0.09, 'sine', 0.05, 0, 55);
   }function playMountClick(){initAudio(); tone(660, 0.09, 'square', 0.06, 0); tone(990, 0.12, 'square', 0.05, 0.07);
   }function playRecoverTone(){initAudio(); tone(520, 0.5, 'triangle', 0.12, 0, 260); }function playVictoryFanfare(){initAudio(); [523, 659,
-  784, 1047, 784, 1047].forEach(function (f, i){tone(f, 1.1, 'triangle', 0.17, i*0.16); }); }Object.assign(window.SOLSPAN,
-  {initAudio, updateVehicleSound, playBeaconLockChord,
+  784, 1047, 784, 1047].forEach(function (f, i){tone(f, 1.1, 'triangle', 0.17, i*0.16); }); }exportS({initAudio, updateVehicleSound, playBeaconLockChord,
   playWaystoneChime, playWindBoostWhoosh, playFootstep, playMountClick,
   playRecoverTone, playVictoryFanfare}); 
