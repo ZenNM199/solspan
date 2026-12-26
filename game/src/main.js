@@ -4,7 +4,7 @@ var S = window.SOLSPAN; var scene, camera, renderer, sunLight, hemiLight, skyDom
   function initScene(){scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(CFG.palette.fogDay,
   CFG.fogDensityDay); camera = new THREE.PerspectiveCamera(CFG.camera.fov, window.innerWidth/window.innerHeight, 0.1,
   6000); renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true}); renderer.setPixelRatio(1);
-  renderer.setSize(window.innerWidth, window.innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.06; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setSize(window.innerWidth, window.innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.99; renderer.outputColorSpace = THREE.SRGBColorSpace;
   el('game').appendChild(renderer.domElement); hemiLight = new THREE.HemisphereLight(CFG.light.hemiSky,
   CFG.light.hemiGround, CFG.light.hemiIntensity); scene.add(hemiLight);
   sunLight = new THREE.DirectionalLight(CFG.light.sun, CFG.light.sunIntensity); sunLight.castShadow = true;
@@ -26,17 +26,14 @@ var S = window.SOLSPAN; var scene, camera, renderer, sunLight, hemiLight, skyDom
   {scene, camera, renderer, state:playerState, cameraCtrl, missions:missionState}); S.initHud();
   setTimeOfDay(0.34); S.bakeWorldMapCanvas(); return scene; }function setTimeOfDay(t){timeOfDay = t; var P = CFG.palette;
   var dusk = THREE.MathUtils.clamp((t-0.55)/0.25, 0, 1);
-  if (skyDome&&skyDome.material.uniforms){skyDome.material.uniforms.zenith.value.set(P.skyZenith).lerp(colorOf(P.duskZenith), dusk);
-  skyDome.material.uniforms.horizon.value.set(P.skyHorizon).lerp(colorOf(P.duskHorizon), dusk);
-  skyDome.material.uniforms.warm.value.set(P.fogWarm).lerp(colorOf(P.fogDusk), dusk);
-  }scene.fog.color.set(P.fogDay).lerp(colorOf(P.fogDusk), dusk);
+  scene.fog.color.set(P.fogDay).lerp(colorOf(P.fogDusk), dusk);
   scene.fog.density = CFG.fogDensityDay+dusk*0.00043;
   if (S.updateSkyLighting)S.updateSkyLighting(dusk);
   sunLight.intensity = CFG.light.sunIntensity+dusk*0.05;
   sunLight.color.set('#FFE6B8').lerp(colorOf('#FFB46E'), dusk);
   hemiLight.intensity = CFG.light.hemiIntensity-dusk*0.10;
-  hemiLight.color.set('#7AD').lerp(colorOf('#6B78B4'), dusk);
-  hemiLight.groundColor.set('#B58E62').lerp(colorOf('#8A4D32'), dusk);
+  hemiLight.color.set('#5E94D8').lerp(colorOf('#6B78B4'), dusk);
+  hemiLight.groundColor.set('#A8743E').lerp(colorOf('#8A4D32'), dusk);
   }function toggleAtlas(force){atlasOpen = force!=null?force:!atlasOpen; var atlas = el('atlas');
   atlas.style.display = atlasOpen?'flex':'none'; document.body.classList.toggle('atlas-open', atlasOpen);
   if (atlasOpen){S.renderWorldAtlas(el('atlasCanvas'), missionState, playerState); S.updateAtlasPanel(missionState,

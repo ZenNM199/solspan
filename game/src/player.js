@@ -8,7 +8,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(new THREE.CircleGeometry(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -Math.PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.31, .44], [.27, .62], [.19, .80], [.165, .92], [.21, 1.10], [.29, 1.27], [.15, 1.36]]), coat);
+  var robe = add(lathe([[.30, .44], [.24, .62], [.17, .80], [.15, .92], [.20, 1.10], [.28, 1.27], [.14, 1.36]]), coat);
   add(cylinderGeo(0.202, 0.205, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
   robe.scale.z = .84; var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
@@ -17,7 +17,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   tail.material.side = THREE.DoubleSide; tail.rotation.x = 0.18; tails.push(tail); });
   var legs = [], arms = [], elbows = [];
   [-1, 1].forEach(function (sg){var leg = groupOf(); leg.position.set(sg*0.105, 0.72, 0); rig.add(leg);
-  add(cylinderGeo(0.088, 0.066, 0.60, 10), cfg.pants||'#2B323D', 0, -0.28, 0, leg);
+  add(cylinderGeo(0.095, 0.075, 0.60, 10), cfg.pants||'#4A3B2E', 0, -0.28, 0, leg);
   add(boxGeo(0.13, 0.13, 0.26), '#3B2920', 0, -0.64, -0.035, leg);
   add(sphereGeo(0.055, 8, 6), '#3B2920', 0, -0.66, -0.12, leg); legs.push(leg);
   var arm = groupOf(); arm.position.set(sg*0.26, 1.25, 0); rig.add(arm);
@@ -36,9 +36,9 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(cylinderGeo(0.132, 0.132, 0.03, 14), '#3D2B22', 0, 1.54, 0);
   [-0.046, 0.046].forEach(function (lx){
   var ring = add(torusGeo(0.056, 0.013, 6, 16), '#8A5A1E', lx, 1.54, -0.125);
-  var lens = add(new THREE.CircleGeometry(0.050, 16), '#1E4A5E', lx, 1.54, -0.128);
+  var lens = add(new THREE.CircleGeometry(0.050, 16), '#7FC4DE', lx, 1.54, -0.128);
   lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
-  var hat = add(lathe([[0.30, 1.60], [0.24, 1.64], [0.155, 1.66], [0.145, 1.77], [0.07, 1.82], [0.001, 1.83]], 24),
+  var hat = add(lathe([[0.26, 1.60], [0.21, 1.64], [0.15, 1.66], [0.14, 1.78], [0.07, 1.84], [0.001, 1.85]], 24),
   cfg.hat||'#D4B983');
   if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
   add(cylinderGeo(0.148, 0.148, 0.05, 14), scarfC, 0, 1.65, 0);
@@ -184,9 +184,9 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   rig.userData.elbows.forEach(function (el){el.rotation.x = 0.18; });
   rig.userData.staffParts.forEach(function (o){o.visible = false; }); }
   else {rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing;
-  rig.userData.arms[0].rotation.set(state.aimBeacon?0.85:-swing*0.8, 0, -0.12);
-  rig.userData.arms[1].rotation.set(state.aimBeacon?0.55:0.35+swing*0.5, 0, 0.12);
-  rig.userData.elbows[0].rotation.x = 0.22; rig.userData.elbows[1].rotation.x = 0.35; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRings)rig.userData.thermalRings.forEach(function (ring, ri){
+  rig.userData.arms[0].rotation.set(state.aimBeacon?0.85:-swing*0.8, 0, -0.30);
+  rig.userData.arms[1].rotation.set(state.aimBeacon?0.55:0.35+swing*0.5, 0, 0.30);
+  rig.userData.elbows[0].rotation.x = 0.45; rig.userData.elbows[1].rotation.x = 0.55; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRings)rig.userData.thermalRings.forEach(function (ring, ri){
   ring.visible = !!state.gliding&&state.thermalRate>0; ring.rotation.z = time*(2.2-ri*0.5); });
   rig.userData.tails.forEach(function (tail, ti){tail.rotation.x = 0.18+Math.sin(time*7+ti)*0.14+
   Math.min(0.55, Math.abs(state.speed)*0.025); }); if (state.mode==='buggy'&&(Math.abs(state.speed)*3.6>25||Math.abs(state.steer)>0.7)){var puff = u.dust[u.dustIndex++%u.dust.length]; puff.life = 1; puff.mesh.visible = true; puff.mesh.position.set((Math.random()-0.5)*2, 0.5, 2.1); puff.mesh.scale.setScalar(0.7); }u.dust.forEach(function (p){if (p.life>0){p.life-=0.03; p.mesh.position.z+=0.12; p.mesh.position.y+=0.03; p.mesh.scale.multiplyScalar(1.04); p.mesh.material.opacity = Math.max(0, p.life*0.16); if (p.life<=0)p.mesh.visible = false; }}); }Object.assign(window.SOLSPAN, {buildTraveler, travelerGeometry, createPlayerRig, createSolarBuggy, createPlayerState, updateBuggyPhysics, updateFootPhysics, toggleMountMode, recoverToRoad, summonBuggy, syncPlayerMeshes, deployGlider}); 
