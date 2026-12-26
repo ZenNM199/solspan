@@ -30,7 +30,7 @@ var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:
   mkBasic({color, transparent:true, opacity, blending, depthWrite:false, fog:false}));
   mesh.position.copy(a).addScaledVector(dir, 0.5); mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
   mesh.userData.baseOpacity = opacity; mesh.castShadow = mesh.receiveShadow = false; return mesh; }function createVolumetricSunbeam(a, b, flareScale){var group = groupOf();
-  group.name = 'Sunbeam'; group.add(beamCylinder(a, b, 1.0, 2.4, '#FFF8DC', 0.75, THREE.AdditiveBlending)); group.add(beamCylinder(a, b, 3.4, 7.6, '#FFB84D', 0.22, THREE.AdditiveBlending)); [[a, 5.5,
+  group.name = 'Sunbeam'; group.add(beamCylinder(a, b, 0.7, 1.7, '#FFF8DC', 0.62, THREE.AdditiveBlending)); group.add(beamCylinder(a, b, 2.6, 5.8, '#FFB84D', 0.16, THREE.AdditiveBlending)); [[a, 5.5,
   11.0], [b, 13.0, 23.0]].forEach(function (f){[[f[1], '#FFF2AE', 0.85, THREE.NormalBlending], [f[2], '#FFA420', 0.26,
   THREE.AdditiveBlending]].forEach(function (L){var flare = meshOf(sphereGeo(L[0]*(flareScale||1), 18, 14),
   mkBasic({color:L[1], transparent:true, opacity:L[2], blending:L[3], depthWrite:false, fog:false}));

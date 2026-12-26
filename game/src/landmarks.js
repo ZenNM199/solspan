@@ -49,7 +49,7 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   mkBasic({color:'#38E8FF', transparent:true, opacity:0.05, blending:THREE.AdditiveBlending, depthWrite:false}));
   coreHalo.position.copy(core.position); g.add(coreHalo); g.add(cone(3.4, 12, 8, P.brass, lm.x, lm.baseY+lm.height+2, lm.z));
   g.userData.spinners = spinners; return g; }function buildAqueductMills(lm){var g = groupOf(), P = CFG.palette,
-  spinners = []; [-24, 24].forEach(function (off){g.add(cyl(6, 9, lm.height*0.82, 10, P.harborStone, lm.x+off, lm.baseY+lm.height*0.41,
+  spinners = []; [-24, 24].forEach(function (off){g.add(cyl(6, 9, lm.height*0.82, 8, P.harborStone, lm.x+off, lm.baseY+lm.height*0.41,
   lm.z)); g.add(cone(8, 9, 10, P.harborRoof, lm.x+off, lm.baseY+lm.height*0.82+4.5, lm.z)); var wheel = groupOf();
   wheel.position.set(lm.x+off, lm.baseY+lm.height*0.72, lm.z+8); for (var i = 0; i<4; i++){var sail = box(2.2, 15, 0.25, '#C94A38', 0, 7.5,
   0); var holder = groupOf(); holder.rotation.z = i*Math.PI/2; holder.add(sail); wheel.add(holder); }g.add(wheel);

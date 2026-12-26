@@ -8,7 +8,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(new THREE.CircleGeometry(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -Math.PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.30, .40], [.25, .60], [.19, .84], [.21, 1.02], [.24, 1.22], [.16, 1.33]]), coat);
+  var robe = add(lathe([[.34, .36], [.27, .58], [.18, .84], [.20, 1.02], [.26, 1.22], [.15, 1.33]]), coat);
   add(cylinderGeo(0.202, 0.205, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
   var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
@@ -27,7 +27,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
   add(cylinderGeo(0.060, 0.048, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(sphereGeo(0.048, 8, 8), '#4A3528', 0, -0.28, 0, elbow);
-  arm.rotation.z = sg*0.20; elbow.rotation.x = 0.38; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z = sg*0.34; elbow.rotation.x = 0.62; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
   var head = add(sphereGeo(0.138, 14, 12), '#DFB491', 0, 1.52, 0);
   head.scale.set(0.92, 1.08, 0.96);
@@ -35,8 +35,8 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   hair.scale.set(0.94, 0.82, 0.96);
   add(cylinderGeo(0.132, 0.132, 0.03, 14), '#3D2B22', 0, 1.54, 0);
   [-0.046, 0.046].forEach(function (lx){
-  var ring = add(torusGeo(0.042, 0.014, 6, 14), '#D6A549', lx, 1.54, -0.115);
-  var lens = add(new THREE.CircleGeometry(0.038, 14), '#3E6E8E', lx, 1.54, -0.118);
+  var ring = add(torusGeo(0.046, 0.010, 6, 14), '#D6A549', lx, 1.54, -0.115);
+  var lens = add(new THREE.CircleGeometry(0.042, 14), '#7FC4DE', lx, 1.54, -0.118);
   lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
   var hat = add(lathe([[0.31, 1.59], [0.24, 1.62], [0.145, 1.64], [0.135, 1.72], [0.08, 1.76], [0.001, 1.77]], 16),
   cfg.hat||'#D4B983');
