@@ -21,15 +21,15 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(boxGeo(0.13, 0.13, 0.26), '#3B2920', 0, -0.64, -0.035, leg);
   add(sphereGeo(0.055, 8, 6), '#3B2920', 0, -0.66, -0.12, leg); legs.push(leg);
   var arm = groupOf(); arm.position.set(sg*0.26, 1.25, 0); rig.add(arm);
-  add(sphereGeo(0.12, 10, 8), coat, 0, 0, 0, arm);
+  add(sphereGeo(0.13, 10, 8), coat, 0, 0, 0, arm);
   add(cylinderGeo(0.11, 0.082, 0.28, 10), coat, 0, -0.14, 0, arm);
   var elbow = groupOf(); elbow.position.y = -0.28; arm.add(elbow);
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
   add(cylinderGeo(0.084, 0.064, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(sphereGeo(0.048, 8, 8), '#4A3528', 0, -0.28, 0, elbow);
-  arm.rotation.z = sg*0.34; elbow.rotation.x = 0.46; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z = sg*0.26; elbow.rotation.x = 0.58; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
-  var head = add(sphereGeo(0.17, 18, 14), '#C68863', 0, 1.53, 0);
+  var head = add(sphereGeo(0.17, 18, 14), '#D29A6B', 0, 1.53, 0);
   head.scale.set(0.92, 1.08, 0.96);
   var hair = add(sphereGeo(0.132, 12, 9), '#432', 0, 1.56, 0.028);
   hair.scale.set(0.94, 0.82, 0.96);

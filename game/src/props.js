@@ -4,7 +4,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   while (out.length<count&&guard++<count*60){var x = b[0]+rnd()*(b[1]-b[0]), z = b[2]+rnd()*(b[3]-b[2]); var h = S.heightAt(x, z);
   if (h<2.2)continue; if (S.distanceToRoad(x, z)<13)continue; var nearLm = LANDMARKS.some(function (lm){return Math.hypot(x-lm.x,
   z-lm.z)<46; }); if (nearLm)continue; if (accept(x, z, h, rnd))out.push({x, z, h, r:rnd()*Math.PI*2, s:0.5+rnd()*0.45});
-  }return out; }function groundY(x, z, r){return Math.min(S.heightAt(x, z), S.heightAt(x+r, z), S.heightAt(x-r, z), S.heightAt(x, z+r), S.heightAt(x, z-r)); }function slopeDiff(x, z, r){var h = S.heightAt(x, z); return Math.max(Math.abs(S.heightAt(x+r, z)-h), Math.abs(S.heightAt(x-r, z)-h), Math.abs(S.heightAt(x, z+r)-h), Math.abs(S.heightAt(x, z-r)-h)); }function softGeo(geo){var p = geo.attributes.position; for (var i = 0; i<p.count; i++){var h = 1+Math.sin(p.getX(i)*12.9+p.getY(i)*7.7+p.getZ(i)*5.3)*0.15; p.setXYZ(i, p.getX(i)*h, p.getY(i)*h, p.getZ(i)*h); }return geo; }function atlasTex(){return S.canvasTex(512, function (c, n){var q = 256;
+  }return out; }function groundY(x, z, r){return Math.min(S.heightAt(x, z), S.heightAt(x+r, z), S.heightAt(x-r, z), S.heightAt(x, z+r), S.heightAt(x, z-r)); }function slopeDiff(x, z, r){var h = S.heightAt(x, z); return Math.max(Math.abs(S.heightAt(x+r, z)-h), Math.abs(S.heightAt(x-r, z)-h), Math.abs(S.heightAt(x, z+r)-h), Math.abs(S.heightAt(x, z-r)-h)); }function softGeo(geo){var p = geo.attributes.position; for (var i = 0; i<p.count; i++){var h = 1+Math.sin(p.getX(i)*12.9+p.getY(i)*7.7+p.getZ(i)*5.3)*0.24; p.setXYZ(i, p.getX(i)*h, p.getY(i)*h, p.getZ(i)*h); }return geo; }function atlasTex(){return S.canvasTex(512, function (c, n){var q = 256;
   c.fillStyle = '#EDB'; c.fillRect(0, 0, q, q);
   c.strokeStyle = '#643'; c.lineWidth = 13;
   [8, 84, 170, 248].forEach(function (x){c.beginPath(); c.moveTo(x, 0); c.lineTo(x, q); c.stroke(); });
@@ -49,13 +49,13 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:coneGeo(1.9, 3.8, 14), color:'#7A4', y:10.2, ry:0.9}]); }
   function broadleafGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.34, 0.55, 3.4, 8),
   color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(2.9, 2)), color:canopy, y:5.9, sy:1.02},
-  {geo:softGeo(icoGeo(2.2, 2)), color:'#8A3', x:1.9, y:7.6, sy:1.15},
-  {geo:softGeo(icoGeo(2.0, 2)), color:'#253', x:-2.0, y:7.2, sy:1.08},
-  {geo:softGeo(icoGeo(2.0, 2)), color:'#CA3', x:0.3, y:8.9, sy:1.12}]); }
+  {geo:softGeo(icoGeo(2.2, 2)), color:'#9C4', x:1.9, y:7.6, sy:1.15},
+  {geo:softGeo(icoGeo(2.0, 2)), color:'#264', x:-2.0, y:7.2, sy:1.08},
+  {geo:softGeo(icoGeo(2.0, 2)), color:'#DB4', x:0.3, y:8.9, sy:1.12}]); }
   function bushGeometry(){return S.mergeColoredGeometries([
-  {geo:softGeo(icoGeo(0.95, 2)), color:'#FFF', sy:1.05},
-  {geo:softGeo(icoGeo(0.70, 2)), color:'#BCA', x:0.80, y:0.55, sy:1.0},
-  {geo:softGeo(icoGeo(0.64, 2)), color:'#786', x:-0.78, y:0.50, sy:.98}]); }
+  {geo:softGeo(icoGeo(0.95, 2)), color:'#6A4', sy:1.05},
+  {geo:softGeo(icoGeo(0.70, 2)), color:'#8B5', x:0.80, y:0.55, sy:1.0},
+  {geo:softGeo(icoGeo(0.64, 2)), color:'#574', x:-0.78, y:0.50, sy:.98}]); }
   function houseGeometry(){var roofShape = new THREE.Shape();
   roofShape.moveTo(-4.3, 0); roofShape.lineTo(4.3, 0); roofShape.lineTo(0, 3.3); roofShape.closePath();
   var roofGeo = new THREE.ExtrudeGeometry(roofShape, {depth:7.0, bevelEnabled:false});

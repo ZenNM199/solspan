@@ -9,7 +9,7 @@ var bakedMapCanvas = null; function worldToMap(x, z, size){return[(x+1200)/2400*
   var c = window.SOLSPAN.terrainColor(x, z, h);
   var hNW = hs[Math.max(0, py2-1)*grid+Math.max(0, px2-1)];
   var shade = Math.max(0.78, Math.min(1.24, 1+(hNW-h)*0.016));
-  var contour = (Math.abs(h/15-Math.round(h/15))<0.06)?0.86:1.10;
+  var contour = (Math.abs(h/15-Math.round(h/15))<0.06)?0.93:1.04;
   var f = shade*contour, i = (py2*grid+px2)*4;
   img.data[i] = Math.min(255, c[0]*255*f); img.data[i+1] = Math.min(255, c[1]*255*f);
   img.data[i+2] = Math.min(255, c[2]*255*f); img.data[i+3] = 255; }}ctx.putImageData(img, 0, 0); bakedMapCanvas = canvas; return canvas;

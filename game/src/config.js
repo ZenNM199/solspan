@@ -22,7 +22,7 @@ window.SOLSPAN = window.SOLSPAN||{};
   saltPool:'#4E9DB4', ridgeCliff:'#EAE4D6',
   basalt:'#463C34', brass:'#F5B82E', beaconIdle:'#38E8FF',
   buggy:'#C46B33', buggyCream:'#E2D7C1', batteryLed:'#2AF5D2'},
-  light:{hemiSky:'#5B8FD0', hemiGround:'#C08A52', hemiIntensity:0.44, sun:'#FFE6B8', sunIntensity:2.66, shadowMap:1024, shadowRadius:78},
+  light:{hemiSky:'#4A86D8', hemiGround:'#C08A52', hemiIntensity:0.40, sun:'#FFE6B8', sunIntensity:2.78, shadowMap:1024, shadowRadius:78},
   fogDensityDay:0.00062, buggy:{topSpeed:18.3, boostSpeed:24.4, limpSpeed:5, accel:5.2, brake:14,
   boostDrain:9, saltBonus:1.15, windBonus:1.4, windSeconds:3, slopeHeavyDeg:18,
   slopeBlockDeg:34}, foot:{walk:6.5, sprint:11.0, jumpVy:9.2, gravity:22, surveyorScaleInBuggy:1.16}, camera:{fov:49, fovBoost:60, buggyDist:9.2, buggyHeight:3.9, lookUp:2.8, lookAhead:18, footDist:5.8,
