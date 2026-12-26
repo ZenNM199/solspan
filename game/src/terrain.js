@@ -51,7 +51,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   var a = Math.sin(3*u+2*Math.sin(2*v))+Math.sin(5*v+3*Math.sin(3*u))+0.6*Math.sin(11*u+7*Math.sin(9*v))+0.6*Math.sin(13*v+5*Math.sin(7*u));
   var b = Math.sin(31*u+19*Math.sin(23*v))*Math.sin(37*v+17*Math.sin(29*u));
   var q = Math.sin(((x>>2)%128)*127.1+((y>>2)%128)*311.7)*43758.5; q-=Math.floor(q);
-  var t = 0.86+a*0.055+b*0.05+(q-0.5)*0.08, k = (y*n+x)*4;
+  var t = 0.90+a*0.030+b*0.026+(q-0.5)*0.045, k = (y*n+x)*4;
   d[k] = 255*t; d[k+1] = 248*t*(0.97+a*0.012); d[k+2] = 232*t*(0.94-a*0.015); d[k+3] = 255; }c.putImageData(im, 0, 0); }, 140, 140));
   }
   function waterTex(){return canvasTex(512, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#3FA8C8'); g.addColorStop(0.55, '#2E86B0'); g.addColorStop(1, '#1E6A96'); c.fillStyle = g; c.fillRect(0, 0, n, n); for (var j = 0; j<80; j++){var px = (j*83)%n, py = (j*131)%n, pr = 34+(j%5)*17; var pg = c.createRadialGradient(px, py, 0, px, py, pr); pg.addColorStop(0, j%2?'rgba(8,62,88,0.20)':'rgba(220,235,232,0.16)'); pg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = pg; c.beginPath(); c.arc(px, py, pr, 0, 7); c.fill(); } for (var i = 0; i<520; i++){var y = (i*37)%n, x = (i*91)%n, w = 18+(i%5)*9; c.strokeStyle = i%4?'rgba(220,235,232,0.34)':'rgba(255,244,214,0.42)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-3, x+w, y); c.stroke(); }}, 30, 30);

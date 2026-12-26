@@ -52,11 +52,11 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   [[0, 6.8, 0, 2.1, canopy], [2.6, 7.9, 0.7, 1.5, '#4E8A34'], [-2.7, 7.5, -0.6, 1.4, '#2E6B34'],
   [0.6, 9.4, 0.2, 1.3, '#5E9A3E'], [-1.9, 9.0, 1.5, 1.0, '#7FB84A'], [3.2, 6.4, -1.5, .95, '#3E7D33'],
   [-3.4, 6.2, 1.6, .90, '#5C9438'], [1.5, 8.6, -2.0, .95, '#C9A83E'], [-1.0, 5.8, -2.4, .85, '#356B2A'], [2.0, 6.1, 2.1, .75, '#D9B84A']].forEach(function (l, i){
-  parts.push({geo:softGeo(icoGeo(l[3], 2)), color:l[4], x:l[0], y:l[1], z:l[2], sx:1.12-(i%3)*.18, sy:0.82+(i%4)*0.18, sz:.82+(i%4)*.19, ry:i*0.9}); });
+  parts.push({geo:softGeo(icoGeo(l[3], 3)), color:l[4], x:l[0], y:l[1], z:l[2], sx:1.12-(i%3)*.18, sy:0.82+(i%4)*0.18, sz:.82+(i%4)*.19, ry:i*0.9}); });
   return mergeGeo(parts); }
   function bushGeometry(){return mergeGeo([
-  {geo:softGeo(icoGeo(0.95, 2)), color:'#4C8A38', sy:.94},
-  {geo:softGeo(icoGeo(0.70, 2)), color:'#5C9438', x:0.84, y:0.62, sy:1.12},
+  {geo:softGeo(icoGeo(0.95, 3)), color:'#4C8A38', sy:.94},
+  {geo:softGeo(icoGeo(0.70, 3)), color:'#5C9438', x:0.84, y:0.62, sy:1.12},
   {geo:softGeo(icoGeo(.64,2)),color:'#2E6B34',x:-.82,y:.46,sy:.86},{geo:softGeo(icoGeo(.48,2)),color:'#D9B84A',x:.28,y:1.02,z:.48},{geo:softGeo(icoGeo(.55,2)),color:'#7FB84A',x:-.35,y:.95,z:-.55,sy:1.1},{geo:softGeo(icoGeo(.42,2)),color:'#356B2A',x:.75,y:.30,z:.65}]);}
   function houseGeometry(){var roofShape = new THREE.Shape();
   roofShape.moveTo(-4.3, 0); roofShape.lineTo(4.3, 0); roofShape.lineTo(0, 3.3); roofShape.closePath();
@@ -190,8 +190,8 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   var saltParts = []; for (var sgx = 0; sgx<102; sgx++)for (var sgz = 0; sgz<82; sgz++){
   var spx = -806+sgx*1.4+(sgz%2)*.7+Math.sin(sgx*12.9+sgz*7.7)*1.05, spz = -562+sgz*1.3+Math.cos(sgx*5.3+sgz*11.1)*.95;
   if (S.distanceToRoad(spx, spz)<10)continue;
-  saltParts.push({geo:cylinderGeo(.48, .54, .018, 7), color:['#C99A58', '#B98542', '#A06A30', '#8A5A28'][(sgx*3+sgz)%4],
-  x:spx, y:hAt(spx, spz)-0.012+((sgx+sgz)%3)*.008, z:spz, sx:.92+((sgx*7+sgz)%5)*.10, sz:.92+((sgx+sgz*3)%5)*.10, ry:Math.sin(sgx*3.1+sgz)*1.6}); }
+  saltParts.push({geo:cylinderGeo(.48, .54, .008, 7), color:['#C99A58', '#B98542', '#A06A30', '#8A5A28'][(sgx*3+sgz)%4],
+  x:spx, y:hAt(spx, spz)-0.012+((sgx+sgz)%3)*.008, z:spz, sx:.78+((sgx*7+sgz)%5)*.16, sz:.78+((sgx+sgz*3)%5)*.16, ry:Math.sin(sgx*3.1+sgz)*1.6}); }
   var saltCrust = meshOf(mergeGeo(saltParts),
   (function(){var t=S.grainTex().clone();t.repeat.set(4,4);t.needsUpdate=true;return mkMat({vertexColors:true,map:t,roughness:.82,metalness:.02});})()); saltCrust.castShadow = false;
   group.add(saltCrust);
