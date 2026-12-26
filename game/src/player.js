@@ -59,7 +59,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
   parts.push({geo:g, color:'#'+o.material.color.getHexString()}); });
   return S.mergeColoredGeometries(parts); }
-  function createPlayerRig(){var rig = buildTraveler({coat:'#1E3A5C', scarf:'#E0A83C', hat:'#C9A86A'});
+  function createPlayerRig(){var rig = buildTraveler({coat:'#B84A2E', scarf:'#F2E3C2', hat:'#C9A86A'});
   rig.name = 'Surveyor';
   var glider = groupOf(); glider.name = 'SolarGliderWings';
   var pos = [], col = [], idx = [], vi = 0;

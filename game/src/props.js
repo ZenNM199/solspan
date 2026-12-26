@@ -45,13 +45,13 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   if (colors&&mesh.instanceColor)mesh.instanceColor.needsUpdate = true; mesh.name = name; return mesh;
   }function pineGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.30, 0.48, 3.0, 8), color:'#6B4423',
   y:1.5}, {geo:coneGeo(3.6, 5.2, 9), color:canopy, y:5.2},
-  {geo:coneGeo(2.8, 4.6, 9), color:canopy, y:7.8, ry:0.45},
-  {geo:coneGeo(1.9, 3.8, 9), color:canopy, y:10.2, ry:0.9}]); }
+  {geo:coneGeo(2.8, 4.6, 9), color:'#4A6', y:7.8, ry:0.45},
+  {geo:coneGeo(1.9, 3.8, 9), color:'#6B4', y:10.2, ry:0.9}]); }
   function broadleafGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.34, 0.55, 3.4, 8),
   color:'#6B4423', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(3.3, 1)), color:canopy, y:5.8, sy:.84},
-  {geo:softGeo(icoGeo(2.5, 1)), color:canopy, x:1.8, y:7.2, sy:1.02},
-  {geo:softGeo(icoGeo(2.3, 1)), color:canopy, x:-1.9, y:7.0, sy:0.78},
-  {geo:softGeo(icoGeo(1.9, 1)), color:canopy, x:0.3, y:8.7, sy:1.08}]); }
+  {geo:softGeo(icoGeo(2.5, 1)), color:'#7A4', x:1.8, y:7.2, sy:1.02},
+  {geo:softGeo(icoGeo(2.3, 1)), color:'#364', x:-1.9, y:7.0, sy:0.78},
+  {geo:softGeo(icoGeo(1.9, 1)), color:'#AB4', x:0.3, y:8.7, sy:1.08}]); }
   function bushGeometry(){return S.mergeColoredGeometries([
   {geo:softGeo(icoGeo(1.05, 1)), color:'#FFFFFF', sy:.85},
   {geo:softGeo(icoGeo(0.78, 1)), color:'#CFCFCF', x:0.85, y:0.30, sy:.78},
@@ -184,7 +184,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:new THREE.PlaneGeometry(2.6, 1.7), color:'#F2E8D8', y:0.85, ry:Math.PI/2}]);
   group.add(instanced(grassGeo, '#FFFFFF', grassPts, 0, 'Grass')); total+=grassPts.length;
   var saltParts = []; for (var spi = 0; spi<86; spi++){var spx = -786+(spi*37)%118, spz = -548+(spi*53)%104;
-  saltParts.push({geo:cylinderGeo(7.2+(spi%4), 8.0+(spi%4), 0.34, 6), color:spi%3?'#C68A44':'#9C6A34',
+  saltParts.push({geo:cylinderGeo(7.2+(spi%4), 8.0+(spi%4), 0.34, 6), color:spi%3?'#E93':'#931',
   x:spx, y:hAt(spx, spz)+0.16, z:spz, ry:spi*0.7}); }
   var saltCrust = meshOf(S.mergeColoredGeometries(saltParts),
   mkMat({vertexColors:true, roughness:0.52, metalness:0.02})); saltCrust.castShadow = false;
