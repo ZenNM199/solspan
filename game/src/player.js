@@ -1,71 +1,157 @@
-var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:color, roughness:0.85, metalness:0.04}));
-  m.position.set(x, y, z); m.castShadow = true; return m; }function createPlayerRig(){var P = SOLSPAN_CONFIG.palette;
-  var rig = new THREE.Group(); rig.name = 'Surveyor'; var robePts = [[0.33, 0], [0.30, 0.30], [0.23, 0.62], [0.28, 0.90], [0.19, 1.08]].map(function (q){return new THREE.Vector2(q[0], q[1]); }); var robe = part(new THREE.LatheGeometry(robePts, 14), P.robe, 0, 0.34, 0); var ao = new THREE.Mesh(new THREE.CircleGeometry(0.52, 20), new THREE.MeshBasicMaterial({color:'#1A140E', transparent:true, opacity:0.24, depthWrite:false})); ao.rotation.x = -Math.PI/2; ao.position.y = 0.03; rig.add(ao); rig.add(robe); var chest = part(new THREE.CylinderGeometry(0.30, 0.25, 0.44, 12), P.robeWhite, 0, 1.42, 0); rig.add(chest);
-  var head = part(new THREE.SphereGeometry(0.29, 16, 12), '#E8B892', 0, 1.84, 0); head.scale.set(1, 1.08, 0.95); rig.add(head); var hatPts = [[0.01, 0.20], [0.24, 0.19], [0.38, 0.10], [0.46, 0.0], [0.48, -0.05]].map(function (q){return new THREE.Vector2(q[0], q[1]); });
-  var hatBrim = part(new THREE.LatheGeometry(hatPts, 20), P.sunHat, 0, 2.02, 0); rig.add(hatBrim);
-  var hatTop = part(new THREE.SphereGeometry(0.30, 14, 10), P.sunHat, 0, 2.14, 0); hatTop.scale.y = 0.62; rig.add(hatTop);
-  var pack = part(new THREE.CylinderGeometry(0.24, 0.24, 0.62, 12), '#E5B84B', 0, 1.35, 0.34); rig.add(pack); var packBand = part(new THREE.CylinderGeometry(0.31, 0.31, 0.10, 12), '#E5B84B', 0, 1.52, 0.36); rig.add(packBand);
-  var packLamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 9), new THREE.MeshBasicMaterial({color:'#FFD859'}));
-  packLamp.position.set(0, 1.52, 0.56); rig.add(packLamp); var antenna = part(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), '#3E4454',
-  0.28, 2.15, 0.36); rig.add(antenna); var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8),
-  new THREE.MeshBasicMaterial({color:'#38E8FF'})); lamp.position.set(0.28, 2.74, 0.36); rig.add(lamp);
-  var scarf = part(new THREE.CylinderGeometry(0.05, 0.2, 1.2, 9), '#D84B2A', 0.08, 1.68, 0.72); scarf.rotation.set(Math.PI/2.3, 0.18, 0); scarf.scale.set(1.25, 1, 0.55); rig.add(scarf); var legs = [], arms = []; [-0.2,
-  0.2].forEach(function (off){var leg = part(new THREE.CylinderGeometry(0.13, 0.16, 0.85, 7), '#24365E', off, 0.42, 0);
-  leg.geometry.translate(0, -0.3, 0); leg.position.y = 0.72; rig.add(leg); legs.push(leg); var shoe = part(new THREE.BoxGeometry(0.24, 0.13, 0.42), '#3A2A1E', off, 0.07, -0.08); rig.add(shoe); var arm = part(new THREE.CylinderGeometry(0.1, 0.12, 0.78, 7), P.robe, off*1.7, 1.32, 0); arm.rotation.z = off>0?-0.17:0.17; arm.geometry.translate(0, -0.28, 0); arm.position.y = 1.58; rig.add(arm); arms.push(arm); });
-  var staff = part(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 5), '#8A5A20', 0.58, 1.15, -0.1); staff.rotation.x = 0.25; rig.add(staff);
-  var staffTip = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshBasicMaterial({color:'#FFD859'}));
-  staffTip.position.set(0.58, 2.05, -0.34); rig.add(staffTip); var glider = new THREE.Group(); glider.name = 'SolarGliderWings'; [-1, 1].forEach(function (sg){var w1 = part(new THREE.BoxGeometry(1.45, 0.07, 1.05), sg<0?'#EDE2C8':'#C45335', sg*0.78, 0, 0.1);
-  w1.rotation.z = sg*0.08; w1.castShadow = false; glider.add(w1); var w2 = part(new THREE.BoxGeometry(1.35, 0.06, 0.72),
-  sg<0?'#D99B38':'#EDE2C8', sg*2.05, 0.16, 0.28); w2.rotation.z = sg*0.24; w2.rotation.y = -sg*0.34; w2.castShadow = false;
-  glider.add(w2); var tip = part(new THREE.ConeGeometry(0.34, 0.95, 4), '#FFF3B8', sg*2.85, 0.34, 0.48);
-  tip.rotation.z = -sg*Math.PI/2; tip.scale.z = 0.35; tip.castShadow = false; glider.add(tip); }); glider.position.set(0, 1.72, 0.34); glider.visible = false;
-  rig.add(glider); var thermalRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.06, 8, 40),
-  new THREE.MeshBasicMaterial({color:'#FFE2A8', transparent:true, opacity:0.30, blending:THREE.AdditiveBlending, depthWrite:false}));
-  thermalRing.rotation.x = Math.PI/2.3; thermalRing.position.y = 0.25; thermalRing.visible = false; rig.add(thermalRing);
-  var hands = [-0.38, 0.38].map(function (hx){var hand = part(new THREE.SphereGeometry(0.13, 10, 8), '#F2C49B', hx, 1.20, -0.40); hand.visible = false; rig.add(hand); return hand; }); rig.traverse(function (o){o.castShadow = true; }); ao.castShadow = false; antenna.visible = false; lamp.visible = false; rig.userData = {legs:legs, arms:arms, scarf:scarf, lamp:lamp, robe:robe, glider:glider, thermalRing:thermalRing, hands:hands, staffParts:[staff, staffTip]}; return rig;
-  }function poseSeatedDriver(rig){rig.position.set(0, 0.58, 0.45); rig.scale.setScalar(SOLSPAN_CONFIG.foot.surveyorScaleInBuggy); rig.rotation.set(0, 0, 0); rig.userData.robe.scale.y = 0.72; rig.userData.legs.forEach(function (leg, li){leg.rotation.set(1.32, 0, li?-0.06:0.06); }); rig.userData.arms.forEach(function (arm, ai){arm.rotation.set(0.86, 0, ai?-0.18:0.18); }); rig.userData.hands.forEach(function (hand){hand.visible = true; }); rig.userData.staffParts.forEach(function (o){o.visible = false; }); }function resetStandingPose(rig){rig.userData.robe.scale.y = 1; rig.userData.hands.forEach(function (hand){hand.visible = false; }); rig.userData.staffParts.forEach(function (o){o.visible = true; }); }function solarTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#1B3B52'; c.fillRect(0, 0, n, n); for (var x = 0; x<=n;
+var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, mkMat({color, roughness:0.85, metalness:0.04}));
+  m.position.set(x, y, z); m.castShadow = true; return m; }function buildTraveler(cfg){cfg = cfg||{}; var coat = cfg.coat||'#29536E', scarfC = cfg.scarf||'#D99B3C';
+  var rig = groupOf(); rig.name = 'Traveler';
+  function add(geo, color, x, y, z, parent){var m = part(geo, color, x||0, y||0, z||0);
+  (parent||rig).add(m); return m; }
+  function lathe(pts, seg){return new THREE.LatheGeometry(pts.map(function (q){
+  return new THREE.Vector2(q[0], q[1]); }), seg||14); }
+  var ao = meshOf(new THREE.CircleGeometry(0.32, 14),
+  mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
+  ao.rotation.x = -Math.PI/2; ao.position.y = 0.025; rig.add(ao);
+  var robe = add(lathe([[0.28, 0.42], [0.24, 0.62], [0.19, 0.84], [0.20, 1.04], [0.235, 1.24], [0.15, 1.34]]), coat);
+  add(cylinderGeo(0.202, 0.205, 0.07, 14), '#4A3222', 0, 0.85, 0);
+  add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
+  var scarf = add(lathe([[0.27, 1.18], [0.24, 1.28], [0.145, 1.38], [0.135, 1.42]]), scarfC);
+  var tails = [];
+  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.14, 0.48), scarfC, tx, 1.02, 0.24);
+  tail.material.side = THREE.DoubleSide; tail.rotation.x = 0.18; tails.push(tail); });
+  var legs = [], arms = [], elbows = [];
+  [-1, 1].forEach(function (sg){var leg = groupOf(); leg.position.set(sg*0.105, 0.72, 0); rig.add(leg);
+  add(cylinderGeo(0.068, 0.052, 0.56, 10), cfg.pants||'#2B323D', 0, -0.28, 0, leg);
+  add(boxGeo(0.11, 0.12, 0.21), '#3B2920', 0, -0.64, -0.035, leg);
+  add(sphereGeo(0.055, 8, 6), '#3B2920', 0, -0.66, -0.12, leg); legs.push(leg);
+  var arm = groupOf(); arm.position.set(sg*0.215, 1.24, 0); rig.add(arm);
+  add(sphereGeo(0.068, 10, 8), coat, 0, 0, 0, arm);
+  add(cylinderGeo(0.062, 0.052, 0.28, 10), coat, 0, -0.14, 0, arm);
+  var elbow = groupOf(); elbow.position.y = -0.28; arm.add(elbow);
+  add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
+  add(cylinderGeo(0.050, 0.040, 0.26, 10), coat, 0, -0.13, 0, elbow);
+  add(sphereGeo(0.048, 8, 8), '#4A3528', 0, -0.28, 0, elbow);
+  arm.rotation.z = sg*0.12; elbow.rotation.x = 0.22; arms.push(arm); elbows.push(elbow); });
+  add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
+  var head = add(sphereGeo(0.128, 14, 12), '#DFB491', 0, 1.52, 0);
+  head.scale.set(0.92, 1.08, 0.96);
+  var hair = add(sphereGeo(0.132, 12, 9), '#463225', 0, 1.56, 0.028);
+  hair.scale.set(0.94, 0.82, 0.96);
+  add(cylinderGeo(0.126, 0.126, 0.045, 14), '#3D2B22', 0, 1.54, 0);
+  [-0.046, 0.046].forEach(function (lx){
+  var ring = add(torusGeo(0.042, 0.011, 6, 14), '#D6A549', lx, 1.54, -0.115);
+  var lens = add(new THREE.CircleGeometry(0.038, 14), '#223645', lx, 1.54, -0.118);
+  lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
+  var hat = add(lathe([[0.31, 1.59], [0.24, 1.62], [0.145, 1.64], [0.135, 1.72], [0.08, 1.76], [0.001, 1.77]], 16),
+  cfg.hat||'#D4B983');
+  if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
+  add(cylinderGeo(0.148, 0.148, 0.05, 14), scarfC, 0, 1.65, 0);
+  add(boxGeo(0.34, 0.44, 0.18), '#6B4E37', 0, 1.04, 0.23);
+  var roll = add(cylinderGeo(0.09, 0.09, 0.38, 10), '#C9B58C', 0, 1.31, 0.24);
+  roll.rotation.z = Math.PI/2;
+  add(boxGeo(0.10, 0.14, 0.10), '#F2C96B', 0.23, 0.94, 0.24);
+  var staffParts = [];
+  if (cfg.staff!==false){var staff = add(cylinderGeo(0.022, 0.022, 1.68, 6), '#5E422C', 0.38, 0.86, -0.06);
+  var sring = add(torusGeo(0.07, 0.018, 6, 14), '#D6A549', 0.38, 1.72, -0.06);
+  var gem = add(new THREE.OctahedronGeometry(0.045), '#E8B955', 0.38, 1.72, -0.06);
+  staffParts = [staff, sring, gem]; }
+  rig.traverse(function (o){o.castShadow = true; }); ao.castShadow = false;
+  rig.userData = {legs, arms, elbows, scarf, tails, robe,
+  staffParts}; return rig; }
+  function travelerGeometry(cfg){var rig = buildTraveler(cfg); rig.updateMatrixWorld(true);
+  var parts = []; rig.traverse(function (o){if (!o.isMesh||o.name==='SolarGliderWings')return;
+  var g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
+  parts.push({geo:g, color:'#'+o.material.color.getHexString()}); });
+  return S.mergeColoredGeometries(parts); }
+  function createPlayerRig(){var rig = buildTraveler({coat:'#1E3A5C', scarf:'#E0A83C', hat:'#C9A86A'});
+  rig.name = 'Surveyor';
+  var glider = groupOf(); glider.name = 'SolarGliderWings';
+  var pos = [], col = [], idx = [], vi = 0;
+  [-1, 1].forEach(function (sg){var cols = ['#EDE0C6', '#C04F33', '#D89B3B'];
+  for (var k = 0; k<3; k++){var x0 = sg*(0.12+k*0.92), x1 = sg*(1.04+k*0.92);
+  var y0 = 0.10+k*0.13, y1 = 0.23+k*0.13, zf = -0.62+k*0.30, zb = 0.55+k*0.16;
+  pos.push(0, 0.08, -0.72, x0, y0, zf, x0, y0, zb, x1, y1, zf+0.30, x1, y1, zb+0.16);
+  var c = colorOf(cols[k]);
+  for (var q = 0; q<5; q++)col.push(c.r, c.g, c.b);
+  if (sg>0)idx.push(vi, vi+1, vi+3, vi+1, vi+2, vi+4, vi+1, vi+4, vi+3);
+  else idx.push(vi, vi+3, vi+1, vi+1, vi+4, vi+2, vi+1, vi+3, vi+4);
+  vi+=5; }
+  var rib = part(cylinderGeo(0.035, 0.045, 2.9, 6), '#4E3524', sg*1.45, 0.22, -0.08);
+  rib.rotation.z = sg*(Math.PI/2-0.14); rib.rotation.y = -sg*0.30; glider.add(rib);
+  var streamer = part(new THREE.PlaneGeometry(0.16, 0.85), '#C04F33', sg*2.85, 0.28, 0.85);
+  streamer.material.side = THREE.DoubleSide; streamer.rotation.x = 1.25; glider.add(streamer); });
+  var wingGeo = new THREE.BufferGeometry();
+  wingGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  wingGeo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+  wingGeo.setIndex(idx); wingGeo.computeVertexNormals();
+  var wing = meshOf(wingGeo, mkMat({vertexColors:true,
+  side:THREE.DoubleSide, roughness:0.85})); wing.castShadow = true; glider.add(wing);
+  var bar = part(cylinderGeo(0.03, 0.03, 1.15, 6), '#4E3524', 0, -0.28, -0.30);
+  bar.rotation.z = Math.PI/2; glider.add(bar);
+  glider.position.set(0, 2.0, 0.02); glider.visible = false; rig.add(glider);
+  var rings = [0.28, 0.14].map(function (op, i){var ring = meshOf(
+  torusGeo(1.65+i*0.42, 0.04, 8, 40), mkBasic({color:'#FFE2A8',
+  transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false}));
+  ring.castShadow = ring.receiveShadow = false; ring.rotation.x = Math.PI/2; ring.position.y = -1.1-i*0.35; ring.visible = false; rig.add(ring); return ring; });
+  rig.userData.glider = glider; rig.userData.thermalRings = rings;
+  rig.userData.thermalRing = rings[0]; return rig; }
+  function poseSeatedDriver(rig){rig.position.set(0, 0.58, 0.55);
+  rig.scale.setScalar(CFG.foot.surveyorScaleInBuggy); rig.rotation.set(0, 0, 0);
+  rig.userData.legs.forEach(function (leg, li){leg.rotation.set(1.35, 0, li?-0.06:0.06); });
+  rig.userData.arms.forEach(function (arm, ai){arm.rotation.set(1.02, 0, ai?0.30:-0.30); });
+  rig.userData.elbows.forEach(function (el){el.rotation.x = 0.35; });
+  rig.userData.staffParts.forEach(function (o){o.visible = false; }); }
+  function resetStandingPose(rig){rig.userData.staffParts.forEach(function (o){o.visible = true; }); }
+  function solarTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#1B3B52'; c.fillRect(0, 0, n, n); for (var x = 0; x<=n;
   x+=16){c.fillStyle = '#FFD24D'; c.fillRect(x, 0, 2, n); }for (var y = 0; y<=n; y+=16){c.fillStyle = '#7CD4EC'; c.fillRect(0, y, n, 2);
-  }c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(0, 0, n, 26); }, 1, 1); }function createSolarBuggy(){var P = SOLSPAN_CONFIG.palette;
-  var buggy = new THREE.Group(); buggy.name = 'SOL4SolarSailBuggy'; var body = new THREE.Group(); body.name = 'BuggyBody';
-  body.position.y = 0.12; buggy.add(body); body.add(part(new THREE.BoxGeometry(2.2, 0.55, 3.8), P.buggy, 0, 0.72, 0));
-  body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25)); [-1.02,
-  1.02].forEach(function (off){body.add(part(new THREE.BoxGeometry(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35)); });
-  body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#8A5A33', 0, 1.28, 1.05)); [-0.65, 0.65].forEach(function (hx){var headlamp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshBasicMaterial({color:'#FFF3B8'})); headlamp.position.set(hx, 0.88, -1.92); body.add(headlamp); }); body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95),
-  '#24365E', 0, 0.98, 0.62)); var wheel2 = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.06, 8, 20),
-  new THREE.MeshLambertMaterial({color:'#3E4454'})); wheel2.position.set(0, 1.68, 0.08); wheel2.rotation.x = -0.45; body.add(wheel2); var column = part(new THREE.CylinderGeometry(0.07, 0.09, 0.85, 7), '#3E4454', 0, 1.42, -0.22); column.rotation.x = 1.05; body.add(column);
-  var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail); [-0.82,
-  0.82].forEach(function (off){var panel = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.08, 1.05),
-  new THREE.MeshLambertMaterial({map:solarTex()})); panel.position.set(off, 0, 0); panel.castShadow = true; sail.add(panel);
-  sail.add(part(new THREE.BoxGeometry(1.13, 0.05, 0.09), '#FFD24D', off, 0.03, -0.52)); sail.add(part(new THREE.BoxGeometry(1.13, 0.05,
-  0.09), '#FFD24D', off, 0.03, 0.52)); sail.add(part(new THREE.BoxGeometry(0.07, 0.1, 1.02), '#7CD4EC', off, 0.02, 0)); });
-  var sailTrim = part(new THREE.BoxGeometry(2.42, 0.1, 0.16), P.brass, 0, 1.88, 1.52); sailTrim.rotation.x = -0.3; body.add(sailTrim);
-  var leds = []; for (var i = 0; i<8; i++){var led = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.06),
-  new THREE.MeshBasicMaterial({color:P.batteryLed})); led.position.set(-0.84+i*0.24, 0.82, 1.94); body.add(led); leds.push(led);
-  }var flagPole = part(new THREE.CylinderGeometry(0.035, 0.035, 1.7, 5), '#3E4454', 0.95, 1.9, 1.8); body.add(flagPole);
-  var flag = new THREE.Mesh(new THREE.ConeGeometry(0.30, 1.05, 3), new THREE.MeshBasicMaterial({color:'#C94A38', side:THREE.DoubleSide})); flag.scale.z = 0.18; flag.rotation.z = Math.PI/2;
-  flag.position.set(1.45, 2.55, 1.8); body.add(flag); var wheels = []; [[-1.05, -1.32, true], [1.05, -1.32, true], [-1.05, 1.32, false],
-  [1.05, 1.32, false]].forEach(function (w){var holder = new THREE.Group(); holder.position.set(w[0], 0.52, w[1]);
-  var tyre = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.54, 20), new THREE.MeshStandardMaterial({color:'#2B2C30', roughness:0.9}));
-  tyre.rotation.z = Math.PI/2; tyre.castShadow = true; holder.add(tyre); var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25,
-  0.58, 14), new THREE.MeshStandardMaterial({color:'#C9B68E', roughness:0.55, metalness:0.35})); hub.rotation.z = Math.PI/2; holder.add(hub); buggy.add(holder);
-  wheels.push({holder:holder, tyre:tyre, front:w[2]}); }); [-1.05, 1.05].forEach(function (fx){[-1.32,
-  1.32].forEach(function (fz){var fender = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.13, 8, 18, Math.PI),
-  new THREE.MeshStandardMaterial({color:P.buggyCream, roughness:0.8})); fender.position.set(fx, 0.56, fz); fender.rotation.y = Math.PI/2;
-  fender.castShadow = true; body.add(fender); }); }); var rollBar = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.09, 8, 20, Math.PI),
-  new THREE.MeshStandardMaterial({color:'#4A3E35', roughness:0.6, metalness:0.4})); rollBar.position.set(0, 1.18, 0.92); rollBar.castShadow = true; body.add(rollBar);
-  var flames = []; [-0.55, 0.55].forEach(function (fx){var flame = new THREE.Mesh(new THREE.ConeGeometry(0.34, 2.1, 10),
-  new THREE.MeshBasicMaterial({color:'#FFB82E', transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false}));
+  }c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(0, 0, n, 26); }, 1, 1); }function spokeTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#2B2C30'; c.fillRect(0, 0, n, n);
+  c.strokeStyle = '#C9B68E'; c.lineWidth = 9;
+  for (var i = 0; i<8; i++){var a = i/8*Math.PI*2; c.beginPath(); c.moveTo(64, 64);
+  c.lineTo(64+Math.cos(a)*58, 64+Math.sin(a)*58); c.stroke(); }
+  c.fillStyle = '#9E783D'; c.beginPath(); c.arc(64, 64, 17, 0, 7); c.fill(); }, 1, 1); }
+  function createSolarBuggy(){var P = CFG.palette;
+  var buggy = groupOf(); buggy.name = 'SOL4SolarSailBuggy'; var body = groupOf(); body.name = 'BuggyBody';
+  body.position.y = 0.12; buggy.add(body); body.add(part(boxGeo(2.2, 0.55, 3.8), P.buggyCream, 0, 0.72, 0));
+  var nose = part(boxGeo(2.0, 0.42, 1.35), P.buggy, 0, 0.98, -1.35);
+  nose.rotation.x = -0.49; body.add(nose);
+  var bumper = part(cylinderGeo(0.09, 0.09, 2.15, 8), '#9E783D', 0, 0.62, -2.02);
+  bumper.rotation.z = Math.PI/2; body.add(bumper); [-1.02,
+  1.02].forEach(function (off){body.add(part(boxGeo(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35)); });
+  body.add(part(boxGeo(1.15, 0.85, 0.28), '#6B4E37', 0, 1.28, 1.05)); [-0.65, 0.65].forEach(function (hx){var headlamp = meshOf(sphereGeo(0.17, 10, 8), mkBasic({color:'#FFF3B8'})); headlamp.position.set(hx, 0.88, -1.92); body.add(headlamp);
+  var lring = part(torusGeo(0.21, 0.045, 6, 16), '#D6A549', hx, 0.88, -1.94); body.add(lring); }); body.add(part(boxGeo(1.15, 0.22, 0.95),
+  '#24365E', 0, 0.98, 0.62)); var wheel2 = meshOf(torusGeo(0.36, 0.06, 8, 20),
+  mkLambert({color:'#3E4454'})); wheel2.position.set(0, 1.68, 0.08); wheel2.rotation.x = -0.45; body.add(wheel2); var column = part(cylinderGeo(0.07, 0.09, 0.85, 7), '#3E4454', 0, 1.42, -0.22); column.rotation.x = 1.05; body.add(column);
+  var sail = groupOf(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail); [-0.82,
+  0.82].forEach(function (off){var panel = meshOf(boxGeo(1.05, 0.08, 1.05),
+  mkLambert({map:solarTex()})); panel.position.set(off, 0, 0); panel.castShadow = true; sail.add(panel);
+  sail.add(part(boxGeo(1.13, 0.05, 0.09), '#FFD24D', off, 0.03, -0.52)); sail.add(part(boxGeo(1.13, 0.05,
+  0.09), '#FFD24D', off, 0.03, 0.52)); sail.add(part(boxGeo(0.07, 0.1, 1.02), '#7CD4EC', off, 0.02, 0)); });
+  var sailTrim = part(boxGeo(2.42, 0.1, 0.16), P.brass, 0, 1.88, 1.52); sailTrim.rotation.x = -0.3; body.add(sailTrim);
+  var leds = []; for (var i = 0; i<8; i++){var led = meshOf(boxGeo(0.2, 0.16, 0.06),
+  mkBasic({color:P.batteryLed})); led.position.set(-0.84+i*0.24, 0.82, 1.94); body.add(led); leds.push(led);
+  }var flagPole = part(cylinderGeo(0.035, 0.035, 1.7, 5), '#3E4454', 0.95, 1.9, 1.8); body.add(flagPole);
+  var flag = meshOf(coneGeo(0.20, 0.72, 3), mkBasic({color:'#C94A38', side:THREE.DoubleSide})); flag.scale.z = 0.18; flag.rotation.z = Math.PI/2;
+  flag.position.set(1.32, 2.55, 1.8); flag.rotation.y = -0.25; body.add(flag); var wheels = []; [[-1.05, -1.32, true], [1.05, -1.32, true], [-1.05, 1.32, false],
+  [1.05, 1.32, false]].forEach(function (w){var holder = groupOf(); holder.position.set(w[0], 0.52, w[1]);
+  var tyre = meshOf(cylinderGeo(0.56, 0.56, 0.54, 20), mkMat({color:'#2B2C30', roughness:0.9}));
+  tyre.rotation.z = Math.PI/2; tyre.castShadow = true; holder.add(tyre); var hub = meshOf(cylinderGeo(0.27, 0.27, 0.58, 16),
+  mkMat({map:spokeTex(), roughness:0.55, metalness:0.35})); hub.rotation.z = Math.PI/2; holder.add(hub); buggy.add(holder);
+  wheels.push({holder, tyre, front:w[2]}); }); [-1.05, 1.05].forEach(function (fx){[-1.32,
+  1.32].forEach(function (fz){var fender = meshOf(torusGeo(0.68, 0.13, 8, 18, Math.PI),
+  mkMat({color:P.buggyCream, roughness:0.8})); fender.position.set(fx, 0.56, fz); fender.rotation.y = Math.PI/2;
+  fender.castShadow = true; body.add(fender); }); }); var rollBar = meshOf(torusGeo(0.92, 0.09, 8, 20, Math.PI),
+  mkMat({color:'#4A3E35', roughness:0.6, metalness:0.4})); rollBar.position.set(0, 1.18, 0.92); rollBar.castShadow = true; body.add(rollBar);
+  [-0.72, 0.72].forEach(function (sx){var strut = part(cylinderGeo(0.055, 0.055, 1.35, 6),
+  '#4A3E35', sx, 1.72, 1.42); strut.rotation.x = 0.95; body.add(strut); });
+  var flames = []; [-0.55, 0.55].forEach(function (fx){var flame = meshOf(coneGeo(0.34, 2.1, 10),
+  mkBasic({color:'#FFB82E', transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false}));
   flame.position.set(fx, 0.68, 2.95); flame.rotation.x = Math.PI/2; flame.visible = false; body.add(flame); flames.push(flame); });
-  var dust = []; for (var d = 0; d<4; d++){var puff = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 6),
-  new THREE.MeshBasicMaterial({color:'#E8C996', transparent:true, opacity:0})); puff.visible = false; buggy.add(puff);
-  dust.push({mesh:puff, life:0}); }buggy.userData = {body:body, wheels:wheels, leds:leds, sail:sail, flag:flag, dust:dust, dustIndex:0,
-  flames:flames, steering:wheel2}; return buggy; }function createPlayerState(){return{mode:'buggy', x:SOLSPAN_CONFIG.spawn.x, z:SOLSPAN_CONFIG.spawn.z,
-  y:SOLSPAN_CONFIG.spawn.y, yaw:0, speed:0, steer:0, vy:0, grounded:true, walkPhase:0, buggyX:SOLSPAN_CONFIG.spawn.x,
-  buggyZ:SOLSPAN_CONFIG.spawn.z, buggyYaw:0, battery:SOLSPAN_CONFIG.solar.startBattery, batteryCap:100, windTimer:0, aimBeacon:null,
+  var dust = []; for (var d = 0; d<4; d++){var puff = meshOf(sphereGeo(0.65, 8, 6),
+  mkBasic({color:'#E8C996', transparent:true, opacity:0})); puff.visible = false; buggy.add(puff);
+  dust.push({mesh:puff, life:0}); }buggy.userData = {body, wheels, leds, sail, flag, dust, dustIndex:0,
+  flames, steering:wheel2}; return buggy; }function createPlayerState(){return{mode:'buggy', x:CFG.spawn.x, z:CFG.spawn.z,
+  y:CFG.spawn.y, yaw:0, speed:0, steer:0, vy:0, grounded:true, walkPhase:0, buggyX:CFG.spawn.x,
+  buggyZ:CFG.spawn.z, buggyYaw:0, battery:CFG.solar.startBattery, batteryCap:100, windTimer:0, aimBeacon:null,
   aimAngle:0, displaySpeedKmh:null, displayBattery:null, displayRate:null, gliding:false, glideSpeed:0, thermalRate:0, sunSurge:false,
   beamCorridor:null, routeAssist:false}; }function slopeAhead(x, z, yaw){var fx = Math.sin(yaw), fz = -Math.cos(yaw);
   var h0 = S.heightAt(x, z), h1 = S.heightAt(x+fx*7, z+fz*7); return Math.atan2(h1-h0, 7)*180/Math.PI; }function updateBuggyPhysics(state,
-  input, dt, upgrades){var B = SOLSPAN_CONFIG.buggy; var top = B.topSpeed*(upgrades&&upgrades.speed?1.12:1); if (S.biomeAt(state.x,
+  input, dt, upgrades){var B = CFG.buggy; var top = B.topSpeed*(upgrades&&upgrades.speed?1.12:1); if (S.biomeAt(state.x,
   state.z).id==='salt')top*=B.saltBonus; if (state.windTimer>0){top*=B.windBonus; state.windTimer-=dt;
   }if (state.sunSurge)top = Math.max(top*1.25, 110/3.6); var boosting = input.shift&&input.forward&&state.battery>0;
   if (boosting)top = Math.max(top, B.boostSpeed*(upgrades&&upgrades.speed?1.12:1)); if (state.battery<=0)top = Math.min(top, B.limpSpeed);
@@ -74,7 +160,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   if (input.space)state.speed-=state.speed*2.4*dt; state.speed-=Math.sin(slope*Math.PI/180)*4.2*dt; state.speed = Math.max(-7,
   Math.min(top, state.speed)); if (slope>B.slopeBlockDeg&&state.speed>0)state.speed = Math.min(state.speed, 1.2);
   var steerTarget = (input.left?-1:0)+(input.right?1:0); state.routeAssist = false;
-  if (!steerTarget&&input.shift&&input.forward&&state.assistX!=null&&Math.abs(state.speed)>2){var wantYaw = Math.atan2(state.assistX-state.x, -(state.assistZ-state.z)); var yawDiff = Math.atan2(Math.sin(wantYaw-state.yaw), Math.cos(wantYaw-state.yaw)); if (Math.abs(yawDiff)<0.45){steerTarget = Math.max(-1, Math.min(1, yawDiff*2.2)); state.routeAssist = true; }}state.steer+=(steerTarget-state.steer)*Math.min(1, dt*7); if (Math.abs(state.speed)>0.2){state.yaw+=state.steer*dt*1.05*Math.sign(state.speed)*Math.min(1, Math.abs(state.speed)/9); }state.x+=Math.sin(state.yaw)*state.speed*dt; state.z+=-Math.cos(state.yaw)*state.speed*dt; state.x = Math.max(-1150, Math.min(1150, state.x)); state.z = Math.max(-1150, Math.min(1150, state.z)); state.y = S.heightAt(state.x, state.z); state.buggyX = state.x; state.buggyZ = state.z; state.buggyYaw = state.yaw; state.boosting = boosting; return state; }function deployGlider(state){if (state.mode!=='foot'||(!state.gliding&&state.grounded))return false; state.gliding = !state.gliding; if (state.gliding){state.glideSpeed = Math.max(13, Math.abs(state.speed)); state.vy = Math.max(state.vy, -1.5); }return true; }function updateFootPhysics(state, input, dt, camYaw, missions){var F = SOLSPAN_CONFIG.foot; if (state.gliding){if (input.left)state.yaw-=1.05*dt; if (input.right)state.yaw+=1.05*dt; state.glideSpeed+=((input.forward?4.5:0)-(input.back?5:0))*dt; state.glideSpeed = Math.max(10, Math.min(24, state.glideSpeed)); var corridor = missions&&S.beamCorridorAt?S.beamCorridorAt(missions, state.x, state.z):null; state.thermalRate = corridor?14:0; var targetVy = corridor?5.5:-2.3; state.vy+=(targetVy-state.vy)*Math.min(1, dt*1.8); state.x+=Math.sin(state.yaw)*state.glideSpeed*dt; state.z+=-Math.cos(state.yaw)*state.glideSpeed*dt; state.x = Math.max(-1150, Math.min(1150, state.x)); state.z = Math.max(-1150, Math.min(1150, state.z)); state.y+=state.vy*dt; state.speed = state.glideSpeed; state.walkPhase+=dt*2; var gGround = S.heightAt(state.x, state.z); if (state.y<=gGround+0.05){state.y = gGround; state.vy = 0; state.grounded = true; state.gliding = false; state.speed = 0; }else state.grounded = false; return state; }var speed = input.shift?F.sprint:F.walk; var mx = (input.right?1:0)-(input.left?1:0); var mz = (input.back?1:0)-(input.forward?1:0); var len = Math.hypot(mx, mz); if (len>0){mx/=len; mz/=len; var sin = Math.sin(camYaw), cos = Math.cos(camYaw); var wx = mx*cos-mz*sin, wz = -mx*sin-mz*cos; wx = Math.sin(camYaw)*(-mz)+Math.cos(camYaw)*mx; wz = -Math.cos(camYaw)*(-mz)+Math.sin(camYaw)*mx; state.x+=wx*speed*dt; state.z+=wz*speed*dt; state.yaw = Math.atan2(wx, -wz); state.walkPhase+=dt*speed*1.55; state.speed = speed; }else state.speed = 0; state.x = Math.max(-1150, Math.min(1150, state.x)); state.z = Math.max(-1150, Math.min(1150, state.z)); var ground = S.heightAt(state.x, state.z); if (state.terraceY!=null&&Math.hypot(state.x-state.terraceX, state.z-state.terraceZ)<17){ground = Math.max(ground, state.terraceY); }if (input.space&&state.grounded){state.vy = F.jumpVy; state.grounded = false; }if (!state.grounded||state.y>ground+0.02){state.vy-=F.gravity*dt; state.y+=state.vy*dt; if (state.y<=ground){state.y = ground; state.vy = 0; state.grounded = true; }}else {state.y = ground; state.vy = 0; state.grounded = true; }return state; }function toggleMountMode(state){if (state.mode==='buggy'){if (Math.abs(state.speed)*3.6>=20)return false; state.mode = 'foot'; state.x+=Math.cos(state.yaw)*-2.4; state.z+=Math.sin(state.yaw)*-2.4; state.y = S.heightAt(state.x, state.z); state.speed = 0; return true; }if (Math.hypot(state.x-state.buggyX, state.z-state.buggyZ)<=6){state.mode = 'buggy'; state.x = state.buggyX; state.z = state.buggyZ; state.yaw = state.buggyYaw; state.y = S.heightAt(state.x, state.z); state.speed = 0; return true; }return false; }function recoverToRoad(state){var n = S.nearestRoadPoint(state.x, state.z); state.x = n.x; state.z = n.z; state.y = S.heightAt(n.x, n.z); state.speed = 0; state.vy = 0; state.grounded = true; if (state.mode==='buggy'){state.buggyX = n.x; state.buggyZ = n.z; }state.battery = Math.max(0, state.battery-10); return n; }function summonBuggy(state){var n = S.nearestRoadPoint(state.x, state.z); state.buggyX = n.x; state.buggyZ = n.z; state.buggyYaw = state.yaw; return n; }function syncPlayerMeshes(state, rig, buggy, time){var u = buggy.userData;
+  if (!steerTarget&&input.shift&&input.forward&&state.assistX!=null&&Math.abs(state.speed)>2){var wantYaw = Math.atan2(state.assistX-state.x, -(state.assistZ-state.z)); var yawDiff = Math.atan2(Math.sin(wantYaw-state.yaw), Math.cos(wantYaw-state.yaw)); if (Math.abs(yawDiff)<0.45){steerTarget = Math.max(-1, Math.min(1, yawDiff*2.2)); state.routeAssist = true; }}state.steer+=(steerTarget-state.steer)*Math.min(1, dt*7); if (Math.abs(state.speed)>0.2){state.yaw+=state.steer*dt*1.05*Math.sign(state.speed)*Math.min(1, Math.abs(state.speed)/9); }state.x+=Math.sin(state.yaw)*state.speed*dt; state.z+=-Math.cos(state.yaw)*state.speed*dt; state.x = Math.max(-1150, Math.min(1150, state.x)); state.z = Math.max(-1150, Math.min(1150, state.z)); state.y = S.heightAt(state.x, state.z); state.buggyX = state.x; state.buggyZ = state.z; state.buggyYaw = state.yaw; state.boosting = boosting; return state; }function deployGlider(state){if (state.mode!=='foot'||(!state.gliding&&state.grounded))return false; state.gliding = !state.gliding; if (state.gliding){state.glideSpeed = Math.max(13, Math.abs(state.speed)); state.vy = Math.max(state.vy, -1.5); }return true; }function updateFootPhysics(state, input, dt, camYaw, missions){var F = CFG.foot; if (state.gliding){if (input.left)state.yaw-=1.05*dt; if (input.right)state.yaw+=1.05*dt; state.glideSpeed+=((input.forward?4.5:0)-(input.back?5:0))*dt; state.glideSpeed = Math.max(10, Math.min(24, state.glideSpeed)); var corridor = missions&&S.beamCorridorAt?S.beamCorridorAt(missions, state.x, state.z):null; state.thermalRate = corridor?14:0; var targetVy = corridor?5.5:-2.3; state.vy+=(targetVy-state.vy)*Math.min(1, dt*1.8); state.x+=Math.sin(state.yaw)*state.glideSpeed*dt; state.z+=-Math.cos(state.yaw)*state.glideSpeed*dt; state.x = Math.max(-1150, Math.min(1150, state.x)); state.z = Math.max(-1150, Math.min(1150, state.z)); state.y+=state.vy*dt; state.speed = state.glideSpeed; state.walkPhase+=dt*2; var gGround = S.heightAt(state.x, state.z); if (state.y<=gGround+0.05){state.y = gGround; state.vy = 0; state.grounded = true; state.gliding = false; state.speed = 0; }else state.grounded = false; return state; }var speed = input.shift?F.sprint:F.walk; var mx = (input.right?1:0)-(input.left?1:0); var mz = (input.back?1:0)-(input.forward?1:0); var len = Math.hypot(mx, mz); if (len>0){mx/=len; mz/=len; var sin = Math.sin(camYaw), cos = Math.cos(camYaw); var wx = mx*cos-mz*sin, wz = -mx*sin-mz*cos; wx = Math.sin(camYaw)*(-mz)+Math.cos(camYaw)*mx; wz = -Math.cos(camYaw)*(-mz)+Math.sin(camYaw)*mx; state.x+=wx*speed*dt; state.z+=wz*speed*dt; state.yaw = Math.atan2(wx, -wz); state.walkPhase+=dt*speed*1.55; state.speed = speed; }else state.speed = 0; state.x = Math.max(-1150, Math.min(1150, state.x)); state.z = Math.max(-1150, Math.min(1150, state.z)); var ground = S.heightAt(state.x, state.z); if (state.terraceY!=null&&Math.hypot(state.x-state.terraceX, state.z-state.terraceZ)<17){ground = Math.max(ground, state.terraceY); }if (input.space&&state.grounded){state.vy = F.jumpVy; state.grounded = false; }if (!state.grounded||state.y>ground+0.02){state.vy-=F.gravity*dt; state.y+=state.vy*dt; if (state.y<=ground){state.y = ground; state.vy = 0; state.grounded = true; }}else {state.y = ground; state.vy = 0; state.grounded = true; }return state; }function toggleMountMode(state){if (state.mode==='buggy'){if (Math.abs(state.speed)*3.6>=20)return false; state.mode = 'foot'; state.x+=Math.cos(state.yaw)*-2.4; state.z+=Math.sin(state.yaw)*-2.4; state.y = S.heightAt(state.x, state.z); state.speed = 0; return true; }if (Math.hypot(state.x-state.buggyX, state.z-state.buggyZ)<=6){state.mode = 'buggy'; state.x = state.buggyX; state.z = state.buggyZ; state.yaw = state.buggyYaw; state.y = S.heightAt(state.x, state.z); state.speed = 0; return true; }return false; }function recoverToRoad(state){var n = S.nearestRoadPoint(state.x, state.z); state.x = n.x; state.z = n.z; state.y = S.heightAt(n.x, n.z); state.speed = 0; state.vy = 0; state.grounded = true; if (state.mode==='buggy'){state.buggyX = n.x; state.buggyZ = n.z; }state.battery = Math.max(0, state.battery-10); return n; }function summonBuggy(state){var n = S.nearestRoadPoint(state.x, state.z); state.buggyX = n.x; state.buggyZ = n.z; state.buggyYaw = state.yaw; return n; }function syncPlayerMeshes(state, rig, buggy, time){var u = buggy.userData;
   var cy = Math.cos(state.buggyYaw), sy = Math.sin(state.buggyYaw), grounds = [];
   [[-1.05, -1.32], [1.05, -1.32], [-1.05, 1.32], [1.05, 1.32]].forEach(function (w){
   var wx = state.buggyX+w[0]*cy+w[1]*sy, wz = state.buggyZ-w[0]*sy+w[1]*cy;
@@ -91,4 +177,14 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   buggy.rotation.set(pitch, state.buggyYaw, roll);
   buggy.position.set(state.buggyX, gAvg+0.02+Math.min(0.28, Math.max(0, need-0.03)*0.45), state.buggyZ);
   if (u.steering)u.steering.rotation.z = -state.steer*0.85; u.body.rotation.x = state.mode==='buggy'&&state.speed>1?-0.03:0;
-  u.body.rotation.z = state.mode==='buggy'?-state.steer*Math.min(1, Math.abs(state.speed)/18)*0.08:0; u.wheels.forEach(function (w){w.tyre.rotation.x+=(state.mode==='buggy'?state.speed:0)*0.016/0.52; if (w.front)w.holder.rotation.y = state.steer*0.42; }); var lit = Math.round(state.battery/state.batteryCap*8); u.leds.forEach(function (led, i){led.material.color.set(i<lit?'#2AF5D2':'#274B4A'); }); u.sail.rotation.x = -0.3-(state.charging?0.12:0); u.flag.rotation.y = Math.sin(time*6)*0.4; if (u.flames)u.flames.forEach(function (fl){fl.visible = !!state.boosting; fl.scale.set(1, 1+Math.sin(time*31)*0.22, 1); }); if (state.mode==='buggy'){if (rig.parent!==u.body)u.body.add(rig); poseSeatedDriver(rig); }else {resetStandingPose(rig);if (rig.parent!==S.scene)S.scene.add(rig); rig.position.set(state.x, state.y, state.z); rig.scale.setScalar(state.rigScale||1); rig.rotation.set(0, state.yaw, 0); var swing = Math.sin(state.walkPhase)*Math.min(1, state.speed/6)*0.75; if (state.gliding){rig.rotation.x = 0.42; rig.userData.legs[0].rotation.x = 0.55; rig.userData.legs[1].rotation.x = 0.55; rig.userData.arms[0].rotation.z = 0.85; rig.userData.arms[1].rotation.z = -0.85; rig.userData.arms[0].rotation.x = 0; rig.userData.arms[1].rotation.x = 0; }else {rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing; rig.userData.arms[0].rotation.z = 0; rig.userData.arms[1].rotation.z = 0; rig.userData.arms[0].rotation.x = state.aimBeacon?0.85:-swing*0.8; rig.userData.arms[1].rotation.x = state.aimBeacon?0.55:swing*0.8; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRing){rig.userData.thermalRing.visible = !!state.gliding&&state.thermalRate>0; rig.userData.thermalRing.rotation.z = time*2.2; }rig.userData.scarf.rotation.x = Math.sin(time*7)*0.18-Math.min(0.5, Math.abs(state.speed)*0.02); if (state.mode==='buggy'&&(Math.abs(state.speed)*3.6>25||Math.abs(state.steer)>0.7)){var puff = u.dust[u.dustIndex++%u.dust.length]; puff.life = 1; puff.mesh.visible = true; puff.mesh.position.set((Math.random()-0.5)*2, 0.5, 2.1); puff.mesh.scale.setScalar(0.7); }u.dust.forEach(function (p){if (p.life>0){p.life-=0.03; p.mesh.position.z+=0.12; p.mesh.position.y+=0.03; p.mesh.scale.multiplyScalar(1.04); p.mesh.material.opacity = Math.max(0, p.life*0.16); if (p.life<=0)p.mesh.visible = false; }}); }Object.assign(window.SOLSPAN, {createPlayerRig:createPlayerRig, createSolarBuggy:createSolarBuggy, createPlayerState:createPlayerState, updateBuggyPhysics:updateBuggyPhysics, updateFootPhysics:updateFootPhysics, toggleMountMode:toggleMountMode, recoverToRoad:recoverToRoad, summonBuggy:summonBuggy, syncPlayerMeshes:syncPlayerMeshes, deployGlider:deployGlider}); 
+  u.body.rotation.z = state.mode==='buggy'?-state.steer*Math.min(1, Math.abs(state.speed)/18)*0.08:0; u.wheels.forEach(function (w){w.tyre.rotation.x+=(state.mode==='buggy'?state.speed:0)*0.016/0.52; if (w.front)w.holder.rotation.y = state.steer*0.42; }); var lit = Math.round(state.battery/state.batteryCap*8); u.leds.forEach(function (led, i){led.material.color.set(i<lit?'#2AF5D2':'#274B4A'); }); u.sail.rotation.x = -0.3-(state.charging?0.12:0); u.flag.rotation.y = Math.sin(time*6)*0.4; if (u.flames)u.flames.forEach(function (fl){fl.visible = !!state.boosting; fl.scale.set(1, 1+Math.sin(time*31)*0.22, 1); }); if (state.mode==='buggy'){if (rig.parent!==u.body)u.body.add(rig); poseSeatedDriver(rig); }else {resetStandingPose(rig);if (rig.parent!==S.scene)S.scene.add(rig); rig.position.set(state.x, state.y, state.z); rig.scale.setScalar(state.rigScale||1); rig.rotation.set(0, state.yaw, 0); var swing = Math.sin(state.walkPhase)*Math.min(1, state.speed/6)*0.75; if (state.gliding){rig.rotation.x = -0.58; rig.userData.legs[0].rotation.x = 0.25; rig.userData.legs[1].rotation.x = 0.32;
+  rig.userData.arms[0].rotation.set(2.45, 0, -0.28); rig.userData.arms[1].rotation.set(2.45, 0, 0.28);
+  rig.userData.elbows.forEach(function (el){el.rotation.x = 0.18; });
+  rig.userData.staffParts.forEach(function (o){o.visible = false; }); }
+  else {rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing;
+  rig.userData.arms[0].rotation.set(state.aimBeacon?0.85:-swing*0.8, 0, -0.12);
+  rig.userData.arms[1].rotation.set(state.aimBeacon?0.55:0.35+swing*0.5, 0, 0.12);
+  rig.userData.elbows[0].rotation.x = 0.22; rig.userData.elbows[1].rotation.x = 0.35; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRings)rig.userData.thermalRings.forEach(function (ring, ri){
+  ring.visible = !!state.gliding&&state.thermalRate>0; ring.rotation.z = time*(2.2-ri*0.5); });
+  rig.userData.tails.forEach(function (tail, ti){tail.rotation.x = 0.18+Math.sin(time*7+ti)*0.14+
+  Math.min(0.55, Math.abs(state.speed)*0.025); }); if (state.mode==='buggy'&&(Math.abs(state.speed)*3.6>25||Math.abs(state.steer)>0.7)){var puff = u.dust[u.dustIndex++%u.dust.length]; puff.life = 1; puff.mesh.visible = true; puff.mesh.position.set((Math.random()-0.5)*2, 0.5, 2.1); puff.mesh.scale.setScalar(0.7); }u.dust.forEach(function (p){if (p.life>0){p.life-=0.03; p.mesh.position.z+=0.12; p.mesh.position.y+=0.03; p.mesh.scale.multiplyScalar(1.04); p.mesh.material.opacity = Math.max(0, p.life*0.16); if (p.life<=0)p.mesh.visible = false; }}); }Object.assign(window.SOLSPAN, {buildTraveler, travelerGeometry, createPlayerRig, createSolarBuggy, createPlayerState, updateBuggyPhysics, updateFootPhysics, toggleMountMode, recoverToRoad, summonBuggy, syncPlayerMeshes, deployGlider}); 

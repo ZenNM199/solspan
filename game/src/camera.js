@@ -1,13 +1,13 @@
-function createCameraController(camera){return{camera:camera, yaw:0, pitch:0.16, orbitYaw:0, orbitPitch:0, orbitTimer:0, dragging:false,
-  lastX:0, lastY:0, showcase:null, fov:SOLSPAN_CONFIG.camera.fov}; }function bindCameraMouse(ctrl, dom){dom.addEventListener('pointerdown',
+function createCameraController(camera){return{camera, yaw:0, pitch:0.16, orbitYaw:0, orbitPitch:0, orbitTimer:0, dragging:false,
+  lastX:0, lastY:0, showcase:null, fov:CFG.camera.fov}; }function bindCameraMouse(ctrl, dom){dom.addEventListener('pointerdown',
   function (ev){ctrl.dragging = true; ctrl.lastX = ev.clientX; ctrl.lastY = ev.clientY; }); window.addEventListener('pointerup',
   function (){ctrl.dragging = false; }); window.addEventListener('pointermove', function (ev){if (!ctrl.dragging)return;
   var dx = ev.clientX-ctrl.lastX, dy = ev.clientY-ctrl.lastY; ctrl.lastX = ev.clientX; ctrl.lastY = ev.clientY; ctrl.orbitYaw-=dx*0.005;
   ctrl.orbitPitch = Math.max(-0.25, Math.min(0.65, ctrl.orbitPitch+dy*0.004)); ctrl.orbitTimer = 2.2;
   if (window.SOLSPAN.onCameraDrag)window.SOLSPAN.onCameraDrag(dx); }); }function setShowcaseCamera(ctrl, pos, look,
-  fov){ctrl.showcase = {pos:pos, look:look, fov:fov}; }function setAimCamera(ctrl, state, lm){var dx = lm.x-state.x, dz = lm.z-state.z;
+  fov){ctrl.showcase = {pos, look, fov}; }function setAimCamera(ctrl, state, lm){var dx = lm.x-state.x, dz = lm.z-state.z;
   ctrl.yaw = Math.atan2(dx, -dz); ctrl.orbitYaw = 0; ctrl.orbitPitch = 0.05; ctrl.showcase = null; }function updateHorizonCamera(ctrl,
-  state, dt){var cam = ctrl.camera, C = SOLSPAN_CONFIG.camera; if (ctrl.showcase){var sp = ctrl.showcase.pos, sl = ctrl.showcase.look;
+  state, dt){var cam = ctrl.camera, C = CFG.camera; if (ctrl.showcase){var sp = ctrl.showcase.pos, sl = ctrl.showcase.look;
   var sf = ctrl.showcase.fov||C.fov; if (cam.aspect<0.72){var dx = sl[0]-sp[0], dz = sl[2]-sp[2], dl = Math.hypot(dx, dz)||1;
   sp = [sp[0]-dx/dl*24, sp[1]+2.5, sp[2]-dz/dl*24]; sl = [sl[0]+dz/dl*30, sl[1], sl[2]-dx/dl*30]; sf = Math.min(80, sf+18); }
   cam.position.set(sp[0], sp[1], sp[2]); cam.lookAt(sl[0], sl[1], sl[2]);
@@ -24,5 +24,5 @@ function createCameraController(camera){return{camera:camera, yaw:0, pitch:0.16,
   var lookX = px+Math.sin(yaw)*(state.mode==='buggy'?C.lookAhead:9); var lookZ = pz-Math.cos(yaw)*(state.mode==='buggy'?C.lookAhead:9);
   cam.lookAt(lookX, py+C.lookUp, lookZ); var targetFov = state.boosting?C.fovBoost:C.fov;
   if (Math.abs(cam.fov-targetFov)>0.05){cam.fov+=(targetFov-cam.fov)*Math.min(1, dt*3); cam.updateProjectionMatrix(); }ctrl.viewYaw = yaw;
-  }Object.assign(window.SOLSPAN, {createCameraController:createCameraController, bindCameraMouse:bindCameraMouse,
-  updateHorizonCamera:updateHorizonCamera, setAimCamera:setAimCamera, setShowcaseCamera:setShowcaseCamera}); 
+  }Object.assign(window.SOLSPAN, {createCameraController, bindCameraMouse,
+  updateHorizonCamera, setAimCamera, setShowcaseCamera}); 

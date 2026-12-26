@@ -26,6 +26,6 @@ var audioCtx = null, motorOsc = null, motorGain = null, windGain = null, masterG
   }function playMountClick(){initAudio(); tone(660, 0.09, 'square', 0.06, 0); tone(990, 0.12, 'square', 0.05, 0.07);
   }function playRecoverTone(){initAudio(); tone(520, 0.5, 'triangle', 0.12, 0, 260); }function playVictoryFanfare(){initAudio(); [523, 659,
   784, 1047, 784, 1047].forEach(function (f, i){tone(f, 1.1, 'triangle', 0.17, i*0.16); }); }Object.assign(window.SOLSPAN,
-  {initAudio:initAudio, updateVehicleSound:updateVehicleSound, playBeaconLockChord:playBeaconLockChord,
-  playWaystoneChime:playWaystoneChime, playWindBoostWhoosh:playWindBoostWhoosh, playFootstep:playFootstep, playMountClick:playMountClick,
-  playRecoverTone:playRecoverTone, playVictoryFanfare:playVictoryFanfare}); 
+  {initAudio, updateVehicleSound, playBeaconLockChord,
+  playWaystoneChime, playWindBoostWhoosh, playFootstep, playMountClick,
+  playRecoverTone, playVictoryFanfare}); 

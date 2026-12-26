@@ -1,10 +1,18 @@
 var bakedMapCanvas = null; function worldToMap(x, z, size){return[(x+1200)/2400*size, (z+1200)/2400*size];
   }function bakeWorldMapCanvas(){if (bakedMapCanvas)return bakedMapCanvas; var grid = 384; var canvas = document.createElement('canvas');
-  canvas.width = grid; canvas.height = grid; var ctx = canvas.getContext('2d'); var img = ctx.createImageData(grid, grid); for (var py = 0;
-  py<grid; py++){for (var px = 0; px<grid; px++){var x = px/grid*2400-1200, z = py/grid*2400-1200; var h = window.SOLSPAN.baseHeight(x, z);
-  var c = window.SOLSPAN.terrainColor(x, z, h); var contour = ((Math.floor(h/15)%2===0)?1.28:1.16); var i = (py*grid+px)*4;
-  img.data[i] = Math.min(255, c[0]*255*contour); img.data[i+1] = Math.min(255, c[1]*255*contour); img.data[i+2] = Math.min(255,
-  c[2]*255*contour); img.data[i+3] = 255; }}ctx.putImageData(img, 0, 0); bakedMapCanvas = canvas; return canvas;
+  canvas.width = grid; canvas.height = grid; var ctx = canvas.getContext('2d');
+  var img = ctx.createImageData(grid, grid), hs = new Float32Array(grid*grid);
+  for (var py = 0; py<grid; py++)for (var px = 0; px<grid; px++)
+  hs[py*grid+px] = window.SOLSPAN.baseHeight(px/grid*2400-1200, py/grid*2400-1200);
+  for (var py2 = 0; py2<grid; py2++){for (var px2 = 0; px2<grid; px2++){
+  var x = px2/grid*2400-1200, z = py2/grid*2400-1200, h = hs[py2*grid+px2];
+  var c = window.SOLSPAN.terrainColor(x, z, h);
+  var hNW = hs[Math.max(0, py2-1)*grid+Math.max(0, px2-1)];
+  var shade = Math.max(0.78, Math.min(1.24, 1+(hNW-h)*0.016));
+  var contour = (Math.abs(h/15-Math.round(h/15))<0.06)?0.86:1.10;
+  var f = shade*contour, i = (py2*grid+px2)*4;
+  img.data[i] = Math.min(255, c[0]*255*f); img.data[i+1] = Math.min(255, c[1]*255*f);
+  img.data[i+2] = Math.min(255, c[2]*255*f); img.data[i+3] = 255; }}ctx.putImageData(img, 0, 0); bakedMapCanvas = canvas; return canvas;
   }function drawRoadsOnMap(ctx, size, lineWidth){ROAD_ROUTES.forEach(function (route){var samples = window.SOLSPAN.roadSamples[route.id];
   if (!samples)return; ctx.beginPath(); samples.forEach(function (s, i){var p = worldToMap(s.x, s.z, size); if (i===0)ctx.moveTo(p[0],
   p[1]); else ctx.lineTo(p[0], p[1]); }); if (route.closed)ctx.closePath(); if (route.kind==='shortcut'){ctx.strokeStyle = '#19D3E6';
@@ -43,5 +51,5 @@ var bakedMapCanvas = null; function worldToMap(x, z, size){return[(x+1200)/2400*
   ctx.fillStyle = '#FFD859'; ctx.fillRect(30+seg, barY, seg, 6); ctx.font = '700 12px system-ui, sans-serif'; ctx.fillStyle = '#FFF';
   ctx.fillText('0', 28, barY-5); ctx.fillText('500', 30+seg-12, barY-5); ctx.fillText('1000 m', 30+seg*2-24, barY-5);
   }function selectPlannedRoute(missions, choice){missions.plannedRoute = choice; return choice; }Object.assign(window.SOLSPAN,
-  {bakeWorldMapCanvas:bakeWorldMapCanvas, renderMinimap:renderMinimap, renderWorldAtlas:renderWorldAtlas,
-  selectPlannedRoute:selectPlannedRoute}); 
+  {bakeWorldMapCanvas, renderMinimap, renderWorldAtlas,
+  selectPlannedRoute}); 
