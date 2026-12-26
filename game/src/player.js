@@ -13,7 +13,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
   robe.scale.z = .84; var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
   var tails = [];
-  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.15, 0.52), scarfC, tx, 0.98, 0.27);
+  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.19, 0.62), scarfC, tx, 0.98, 0.27);
   tail.material.side = THREE.DoubleSide; tail.rotation.x = 0.18; tails.push(tail); });
   var legs = [], arms = [], elbows = [];
   [-1, 1].forEach(function (sg){var leg = groupOf(); leg.position.set(sg*0.105, 0.72, 0); rig.add(leg);
@@ -27,7 +27,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
   add(cylinderGeo(0.084, 0.064, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(sphereGeo(0.048, 8, 8), '#4A3528', 0, -0.28, 0, elbow);
-  arm.rotation.z = sg*0.26; elbow.rotation.x = 0.58; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z = sg*0.34; elbow.rotation.x = 0.72; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
   var head = add(sphereGeo(0.17, 18, 14), '#D29A6B', 0, 1.53, 0);
   head.scale.set(0.92, 1.08, 0.96);
@@ -42,8 +42,8 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   cfg.hat||'#D4B983');
   if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
   add(cylinderGeo(0.148, 0.148, 0.05, 14), scarfC, 0, 1.65, 0);
-  var pack = add(sphereGeo(0.25, 14, 11), '#6B4E37', 0, 1.04, 0.23); pack.scale.set(.76, .98, .46);
-  var roll = add(cylinderGeo(0.09, 0.09, 0.38, 10), '#C9B58C', 0, 1.31, 0.24);
+  var pack = add(sphereGeo(0.25, 14, 11), '#8A5A34', 0, 1.04, 0.23); pack.scale.set(.76, .98, .46);
+  var roll = add(cylinderGeo(0.09, 0.09, 0.38, 10), '#E8C84E', 0, 1.31, 0.24);
   roll.rotation.z = Math.PI/2;
   add(boxGeo(0.10, 0.14, 0.10), '#F2C96B', 0.23, 0.94, 0.24);
   var staffParts = [];

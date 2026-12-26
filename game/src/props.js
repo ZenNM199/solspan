@@ -49,13 +49,13 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:coneGeo(1.9, 3.8, 14), color:'#7A4', y:10.2, ry:0.9}]); }
   function broadleafGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.34, 0.55, 3.4, 8),
   color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(2.9, 2)), color:canopy, y:5.9, sy:1.02},
-  {geo:softGeo(icoGeo(2.2, 2)), color:'#9C4', x:1.9, y:7.6, sy:1.15},
-  {geo:softGeo(icoGeo(2.0, 2)), color:'#264', x:-2.0, y:7.2, sy:1.08},
-  {geo:softGeo(icoGeo(2.0, 2)), color:'#DB4', x:0.3, y:8.9, sy:1.12}]); }
+  {geo:softGeo(icoGeo(2.2, 2)), color:'#A8D44E', x:1.9, y:7.6, sy:1.15},
+  {geo:softGeo(icoGeo(2.0, 2)), color:'#2E6B34', x:-2.0, y:7.2, sy:1.08},
+  {geo:softGeo(icoGeo(2.0, 2)), color:'#E8C84E', x:0.3, y:8.9, sy:1.12}]); }
   function bushGeometry(){return S.mergeColoredGeometries([
-  {geo:softGeo(icoGeo(0.95, 2)), color:'#6A4', sy:1.05},
-  {geo:softGeo(icoGeo(0.70, 2)), color:'#8B5', x:0.80, y:0.55, sy:1.0},
-  {geo:softGeo(icoGeo(0.64, 2)), color:'#574', x:-0.78, y:0.50, sy:.98}]); }
+  {geo:softGeo(icoGeo(0.95, 2)), color:'#7AB84E', sy:1.05},
+  {geo:softGeo(icoGeo(0.70, 2)), color:'#A8D44E', x:0.80, y:0.55, sy:1.0},
+  {geo:softGeo(icoGeo(0.64, 2)), color:'#4C7A38', x:-0.78, y:0.50, sy:.98}]); }
   function houseGeometry(){var roofShape = new THREE.Shape();
   roofShape.moveTo(-4.3, 0); roofShape.lineTo(4.3, 0); roofShape.lineTo(0, 3.3); roofShape.closePath();
   var roofGeo = new THREE.ExtrudeGeometry(roofShape, {depth:7.0, bevelEnabled:false});
