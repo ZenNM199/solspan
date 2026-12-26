@@ -27,18 +27,18 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
   add(cylinderGeo(0.084, 0.064, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(sphereGeo(0.048, 8, 8), '#4A3528', 0, -0.28, 0, elbow);
-  arm.rotation.z = sg*0.34; elbow.rotation.x = 0.72; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z = sg*0.20; elbow.rotation.x = 0.95; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
-  var head = add(sphereGeo(0.17, 18, 14), '#D29A6B', 0, 1.53, 0);
+  var head = add(sphereGeo(0.185, 18, 14), '#D29A6B', 0, 1.53, 0);
   head.scale.set(0.92, 1.08, 0.96);
   var hair = add(sphereGeo(0.132, 12, 9), '#432', 0, 1.56, 0.028);
   hair.scale.set(0.94, 0.82, 0.96);
   add(cylinderGeo(0.132, 0.132, 0.03, 14), '#3D2B22', 0, 1.54, 0);
   [-0.046, 0.046].forEach(function (lx){
-  var ring = add(torusGeo(0.056, 0.013, 6, 16), '#8A5A1E', lx, 1.54, -0.125);
-  var lens = add(new THREE.CircleGeometry(0.050, 16), '#7FC4DE', lx, 1.54, -0.128);
+  var ring = add(torusGeo(0.065, 0.014, 6, 16), '#8A5A1E', lx, 1.54, -0.135);
+  var lens = add(new THREE.CircleGeometry(0.059, 16), '#7FC4DE', lx, 1.54, -0.138);
   lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
-  var hat = add(lathe([[0.26, 1.60], [0.21, 1.64], [0.15, 1.66], [0.14, 1.78], [0.07, 1.84], [0.001, 1.85]], 24),
+  var hat = add(lathe([[0.23, 1.62], [0.19, 1.66], [0.145, 1.68], [0.135, 1.80], [0.07, 1.86], [0.001, 1.87]], 24),
   cfg.hat||'#D4B983');
   if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
   add(cylinderGeo(0.148, 0.148, 0.05, 14), scarfC, 0, 1.65, 0);

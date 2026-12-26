@@ -36,7 +36,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   c.beginPath(); c.moveTo(x, n); c.quadraticCurveTo(x+((i%5)-2)*5, n-h*0.6, x+((i%7)-3)*7, n-h); c.stroke(); } }, 1, 1); }
   function instanced(geo, color,
   points, yOff, name, colors){var vc = !!geo.attributes.color; var tx = (name==='Houses'||name==='Tents'||name==='Umbrellas')?atlasTex():name==='Grass'?grassTex():(/Broadleaf|Pine|Bush|HarborForeground|Boats/.test(name)?null:S.grainTex());
-  var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFF':color, vertexColors:vc, flatShading:'Houses Tents Umbrellas Rocks ShoreRocks CanyonForeground'.includes(name.split('_')[0])||/Broadleaf|Pine|Bush|HarborForeground/.test(name), roughness:0.94, metalness:0.02,
+  var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFF':color, vertexColors:vc, flatShading:'Houses Tents Umbrellas Rocks ShoreRocks CanyonForeground'.includes(name.split('_')[0])||/HarborForeground/.test(name), roughness:0.94, metalness:0.02,
   map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:0.04,
   transparent:name==='Grass', alphaTest:name==='Grass'?0.42:0, side:name==='Grass'?THREE.DoubleSide:THREE.FrontSide}), points.length); var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
   v = new THREE.Vector3(), sc = new THREE.Vector3(); points.forEach(function (p, i){e.set(p.tilt?((p.r*7)%1-0.5)*0.122:0, p.r,
@@ -199,7 +199,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {coat:'#35506B', scarf:'#C45A3D', hat:'#C2AD88'},
   {coat:'#4F6B40', scarf:'#D49E48', hat:'#543', hatScale:0.78},
   {coat:'#5C4D6E', scarf:'#DFC27D', hat:'#493E58', hatScale:0.86}];
-  var rots = [2.84, 1.72, -2.30, 2.6, -1.1, 0.8];
+  var rots = [3.35, 2.45, -2.30, 2.6, -1.1, 0.8];
   S.NPCS.forEach(function (n, ni){var mesh = meshOf(S.travelerGeometry(cfgs[ni]),
   mkMat({vertexColors:true, roughness:0.88, metalness:0.03}));
   mesh.position.set(n.x, Math.max(S.heightAt(n.x,n.z),S.roadSurfaceY(n.x,n.z)), n.z); mesh.rotation.y = rots[ni];
