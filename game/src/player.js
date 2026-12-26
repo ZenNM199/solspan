@@ -33,7 +33,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   body.position.y = 0.12; buggy.add(body); body.add(part(new THREE.BoxGeometry(2.2, 0.55, 3.8), P.buggy, 0, 0.72, 0));
   body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25)); [-1.02,
   1.02].forEach(function (off){body.add(part(new THREE.BoxGeometry(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35)); });
-  body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#24365E', 0, 1.28, 1.05)); body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95),
+  body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#24365E', 0, 1.28, 1.05)); [-0.65, 0.65].forEach(function (hx){var headlamp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshBasicMaterial({color:'#FFF3B8'})); headlamp.position.set(hx, 0.88, -1.92); body.add(headlamp); }); body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95),
   '#24365E', 0, 0.98, 0.62)); var wheel2 = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.06, 8, 20),
   new THREE.MeshLambertMaterial({color:'#3E4454'})); wheel2.position.set(0, 1.42, -0.28); wheel2.rotation.x = -0.5; body.add(wheel2);
   var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail); [-0.82,
