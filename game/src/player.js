@@ -8,28 +8,28 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(new THREE.CircleGeometry(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -Math.PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.34, .36], [.27, .58], [.18, .84], [.20, 1.02], [.26, 1.22], [.15, 1.33]]), coat);
+  var robe = add(lathe([[.43, .30], [.31, .55], [.17, .84], [.19, 1.02], [.31, 1.24], [.16, 1.34]]), coat);
   add(cylinderGeo(0.202, 0.205, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
   var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
   var tails = [];
-  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.14, 0.48), scarfC, tx, 1.02, 0.24);
+  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.19, 0.58), scarfC, tx, 0.98, 0.27);
   tail.material.side = THREE.DoubleSide; tail.rotation.x = 0.18; tails.push(tail); });
   var legs = [], arms = [], elbows = [];
   [-1, 1].forEach(function (sg){var leg = groupOf(); leg.position.set(sg*0.105, 0.72, 0); rig.add(leg);
   add(cylinderGeo(0.078, 0.060, 0.56, 10), cfg.pants||'#2B323D', 0, -0.28, 0, leg);
   add(boxGeo(0.11, 0.12, 0.21), '#3B2920', 0, -0.64, -0.035, leg);
   add(sphereGeo(0.055, 8, 6), '#3B2920', 0, -0.66, -0.12, leg); legs.push(leg);
-  var arm = groupOf(); arm.position.set(sg*0.23, 1.24, 0); rig.add(arm);
-  add(sphereGeo(0.082, 10, 8), coat, 0, 0, 0, arm);
-  add(cylinderGeo(0.075, 0.060, 0.28, 10), coat, 0, -0.14, 0, arm);
+  var arm = groupOf(); arm.position.set(sg*0.28, 1.25, 0); rig.add(arm);
+  add(sphereGeo(0.105, 10, 8), coat, 0, 0, 0, arm);
+  add(cylinderGeo(0.098, 0.074, 0.28, 10), coat, 0, -0.14, 0, arm);
   var elbow = groupOf(); elbow.position.y = -0.28; arm.add(elbow);
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
-  add(cylinderGeo(0.060, 0.048, 0.26, 10), coat, 0, -0.13, 0, elbow);
+  add(cylinderGeo(0.074, 0.056, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(sphereGeo(0.048, 8, 8), '#4A3528', 0, -0.28, 0, elbow);
-  arm.rotation.z = sg*0.34; elbow.rotation.x = 0.62; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z = sg*0.52; elbow.rotation.x = 0.78; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
-  var head = add(sphereGeo(0.138, 14, 12), '#DFB491', 0, 1.52, 0);
+  var head = add(sphereGeo(0.158, 14, 12), '#DFB491', 0, 1.53, 0);
   head.scale.set(0.92, 1.08, 0.96);
   var hair = add(sphereGeo(0.132, 12, 9), '#463225', 0, 1.56, 0.028);
   hair.scale.set(0.94, 0.82, 0.96);
@@ -38,11 +38,11 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ring = add(torusGeo(0.046, 0.010, 6, 14), '#D6A549', lx, 1.54, -0.115);
   var lens = add(new THREE.CircleGeometry(0.042, 14), '#7FC4DE', lx, 1.54, -0.118);
   lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
-  var hat = add(lathe([[0.31, 1.59], [0.24, 1.62], [0.145, 1.64], [0.135, 1.72], [0.08, 1.76], [0.001, 1.77]], 16),
+  var hat = add(lathe([[0.38, 1.60], [0.28, 1.63], [0.16, 1.65], [0.15, 1.74], [0.09, 1.79], [0.001, 1.80]], 16),
   cfg.hat||'#D4B983');
   if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
   add(cylinderGeo(0.148, 0.148, 0.05, 14), scarfC, 0, 1.65, 0);
-  add(boxGeo(0.34, 0.44, 0.18), '#6B4E37', 0, 1.04, 0.23);
+  add(boxGeo(0.38, 0.48, 0.20), '#6B4E37', 0, 1.04, 0.25);
   var roll = add(cylinderGeo(0.09, 0.09, 0.38, 10), '#C9B58C', 0, 1.31, 0.24);
   roll.rotation.z = Math.PI/2;
   add(boxGeo(0.10, 0.14, 0.10), '#F2C96B', 0.23, 0.94, 0.24);

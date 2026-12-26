@@ -29,15 +29,15 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   if (n.dist<42){var w = 1-smoothstep(8, 34, n.dist); h = lerp(h, n.h, w*w*0.96); }}return h; }function terrainColor(x, z, h){var P = CFG.palette, c;
   var bx = x+hashNoise(x*0.6, z*0.6)*75, bz = z+hashNoise(z*0.6, x*0.6)*75; var b = biomeAt(bx, bz);
   if (h<-0.4)c = colorOf('#4CA8A8').lerp(colorOf('#1C4E69'), clamp01(-h/14)); else if (h<=1.2+hashNoise(x*2.2,
-  z*2.2)*2.4)c = colorOf(Math.max(Math.abs(heightAt(x+4, z)-h), Math.abs(heightAt(x, z+4)-h))/4>0.22?'#B0824F':'#D9B57E'); else if (h<=3.4&&b.id!=='salt')c = colorOf('#DB8'); else if (inShadow(x,
+  z*2.2)*2.4&&b.id!=='salt')c = colorOf(Math.max(Math.abs(heightAt(x+4, z)-h), Math.abs(heightAt(x, z+4)-h))/4>0.22?'#B0824F':'#D9B57E'); else if (h<=3.4&&b.id!=='salt')c = colorOf('#DB8'); else if (inShadow(x,
   z)&&h<16)c = colorOf('#5A4A52').lerp(colorOf(Math.floor((x+z)/9)%2?'#7A5A4E':'#3E3542'), 0.55); else if (b.id==='salt'){var lakes = [[-760, -650, 70, 32.5], [-430, -760, 55, 25], [-320,
   -430, 45, 21]]; var pool = lakes.some(function (L){return Math.pow((x-L[0])/L[2], 2)+Math.pow((z-L[1])/L[3], 2)<1; });
   c = colorOf(pool?P.saltPool:'#CA6');
-  if (!pool){var gx = (x+z*.4+hashNoise(x, z)*10)/15, gz = (z-x*.4+hashNoise(z, x)*10)/15, fx = Math.abs(gx-Math.floor(gx)-0.5), fz = Math.abs(gz-Math.floor(gz)-0.5);
+  if (!pool){var gx = (x+z*.4+hashNoise(x, z)*10)/28, gz = (z-x*.4+hashNoise(z, x)*10)/28, fx = Math.abs(gx-Math.floor(gx)-0.5), fz = Math.abs(gz-Math.floor(gz)-0.5);
   var cell = Math.sin(Math.floor(gx)*127+Math.floor(gz)*312)*43758; cell-=Math.floor(cell);
-  c.lerp(colorOf(cell>0.66?'#E93':cell>0.33?'#C72':'#931'), 0.96);
-  if (Math.max(fx, fz)>0.36)c.lerp(colorOf('#531'), 0.97); }
-  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf(Math.floor(h/6)%3===0?'#843':Math.floor(h/6)%3===1?'#D85':'#A53'), 0.66);
+  c.lerp(colorOf(cell>0.66?'#E84':cell>0.33?'#C62':'#843'), 0.97);
+  if (Math.max(fx, fz)>0.40)c.lerp(colorOf('#531'), 0.92); }
+  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf(Math.floor(h/9)%3===0?'#964':Math.floor(h/9)%3===1?'#C85':'#A74'), 0.44);
   else if (b.id==='ridge')c = colorOf(h>82?'#B5A462':h>48?'#5E8C42':'#3E6B34');
   else if (b.id==='caldera')c = colorOf(Math.floor(h/16)%2===0?'#4A4038':'#33291F').lerp(colorOf(P.brass), h>122?0.3:0.06);
   else c = colorOf(h>30?'#9A8A54':'#5F7F3A').lerp(colorOf('#35502E'), 0.60+clamp01((h-8)/40)*0.25);
