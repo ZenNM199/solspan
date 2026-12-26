@@ -82,13 +82,15 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   wingGeo.setIndex(idx); wingGeo.computeVertexNormals();
   var wing = meshOf(wingGeo, mkMat({vertexColors:true,
   side:THREE.DoubleSide, roughness:0.85})); wing.castShadow = true; glider.add(wing);
-  var bar = part(cylinderGeo(0.03, 0.03, 1.15, 6), '#4E3524', 0, -0.28, -0.30);
+  var bar = part(cylinderGeo(0.03, 0.03, 1.5, 6), '#4E3524', 0, -0.40, -0.42);
   bar.rotation.z = Math.PI/2; glider.add(bar);
-  glider.position.set(0, 2.0, 0.02); glider.visible = false; rig.add(glider);
+  [-0.22, 0.22].forEach(function (sx){var st = part(cylinderGeo(0.025, 0.025, 0.78, 5),
+  '#4A3222', sx, -0.34, -0.18); st.rotation.x = 0.62; glider.add(st); });
+  glider.position.set(0, 1.88, 0.08); glider.visible = false; rig.add(glider);
   var rings = [0.28, 0.14].map(function (op, i){var ring = meshOf(
-  torusGeo(1.65+i*0.42, 0.04, 8, 40), mkBasic({color:'#FFE2A8',
+  torusGeo(1.15+i*0.30, 0.035, 8, 40), mkBasic({color:'#FFE2A8',
   transparent:true, opacity:op, blending:THREE.AdditiveBlending, depthWrite:false}));
-  ring.castShadow = ring.receiveShadow = false; ring.rotation.x = Math.PI/2; ring.position.y = -1.1-i*0.35; ring.visible = false; rig.add(ring); return ring; });
+  ring.castShadow = ring.receiveShadow = false; ring.rotation.x = Math.PI/2+0.92; ring.position.set(0, -0.97-i*0.2, -1.27); ring.visible = false; rig.add(ring); return ring; });
   rig.userData.glider = glider; rig.userData.thermalRings = rings;
   rig.userData.thermalRing = rings[0]; return rig; }
   function poseSeatedDriver(rig){rig.position.set(0, 0.48, 0.52);
@@ -177,8 +179,8 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   buggy.rotation.set(pitch, state.buggyYaw, roll);
   buggy.position.set(state.buggyX, gAvg+0.02+Math.min(0.28, Math.max(0, need-0.03)*0.45), state.buggyZ);
   if (u.steering)u.steering.rotation.z = -state.steer*0.85; u.body.rotation.x = state.mode==='buggy'&&state.speed>1?-0.03:0;
-  u.body.rotation.z = state.mode==='buggy'?-state.steer*Math.min(1, Math.abs(state.speed)/18)*0.08:0; u.wheels.forEach(function (w){w.tyre.rotation.x+=(state.mode==='buggy'?state.speed:0)*0.016/0.52; if (w.front)w.holder.rotation.y = state.steer*0.42; }); var lit = Math.round(state.battery/state.batteryCap*8); u.leds.forEach(function (led, i){led.material.color.set(i<lit?'#2AF5D2':'#274B4A'); }); u.sail.rotation.x = -0.3-(state.charging?0.12:0); u.flag.rotation.y = Math.sin(time*6)*0.4; if (u.flames)u.flames.forEach(function (fl){fl.visible = !!state.boosting; fl.scale.set(1, 1+Math.sin(time*31)*0.22, 1); }); if (state.mode==='buggy'){if (rig.parent!==u.body)u.body.add(rig); poseSeatedDriver(rig); }else {resetStandingPose(rig);if (rig.parent!==S.scene)S.scene.add(rig); rig.position.set(state.x, state.y, state.z); rig.scale.setScalar(state.rigScale||1); rig.rotation.set(0, state.yaw, 0); var swing = Math.sin(state.walkPhase)*Math.min(1, state.speed/6)*0.75; if (state.gliding){rig.rotation.x = -0.58; rig.userData.legs[0].rotation.x = 0.25; rig.userData.legs[1].rotation.x = 0.32;
-  rig.userData.arms[0].rotation.set(2.45, 0, -0.28); rig.userData.arms[1].rotation.set(2.45, 0, 0.28);
+  u.body.rotation.z = state.mode==='buggy'?-state.steer*Math.min(1, Math.abs(state.speed)/18)*0.08:0; u.wheels.forEach(function (w){w.tyre.rotation.x+=(state.mode==='buggy'?state.speed:0)*0.016/0.52; if (w.front)w.holder.rotation.y = state.steer*0.42; }); var lit = Math.round(state.battery/state.batteryCap*8); u.leds.forEach(function (led, i){led.material.color.set(i<lit?'#2AF5D2':'#274B4A'); }); u.sail.rotation.x = state.mode==='foot'?-0.95:-0.3-(state.charging?0.12:0); u.flag.rotation.y = Math.sin(time*6)*0.4; if (u.flames)u.flames.forEach(function (fl){fl.visible = !!state.boosting; fl.scale.set(1, 1+Math.sin(time*31)*0.22, 1); }); if (state.mode==='buggy'){if (rig.parent!==u.body)u.body.add(rig); poseSeatedDriver(rig); }else {resetStandingPose(rig);if (rig.parent!==S.scene)S.scene.add(rig); rig.position.set(state.x, state.y, state.z); rig.scale.setScalar(state.rigScale||1); rig.rotation.set(0, state.yaw, 0); var swing = Math.sin(state.walkPhase)*Math.min(1, state.speed/6)*0.75; if (state.gliding){rig.rotation.x = -0.92; rig.userData.legs[0].rotation.x = -0.30; rig.userData.legs[1].rotation.x = -0.38;
+  rig.userData.arms[0].rotation.set(2.05, 0, -0.38); rig.userData.arms[1].rotation.set(2.05, 0, 0.38);
   rig.userData.elbows.forEach(function (el){el.rotation.x = 0.18; });
   rig.userData.staffParts.forEach(function (o){o.visible = false; }); }
   else {rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing;
