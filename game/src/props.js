@@ -48,14 +48,14 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:coneGeo(2.8, 4.6, 14), color:'#373', y:7.8, ry:0.45},
   {geo:coneGeo(1.9, 3.8, 14), color:'#7A4', y:10.2, ry:0.9}]); }
   function broadleafGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.34, 0.55, 3.4, 8),
-  color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(3.3, 2)), color:canopy, y:5.6, sy:.78},
-  {geo:softGeo(icoGeo(2.6, 2)), color:'#8A3', x:2.0, y:7.3, sy:1.05},
-  {geo:softGeo(icoGeo(2.4, 2)), color:'#253', x:-2.1, y:6.9, sy:0.74},
+  color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(2.9, 2)), color:canopy, y:5.9, sy:1.02},
+  {geo:softGeo(icoGeo(2.2, 2)), color:'#8A3', x:1.9, y:7.6, sy:1.15},
+  {geo:softGeo(icoGeo(2.0, 2)), color:'#253', x:-2.0, y:7.2, sy:1.08},
   {geo:softGeo(icoGeo(2.0, 2)), color:'#CA3', x:0.3, y:8.9, sy:1.12}]); }
   function bushGeometry(){return S.mergeColoredGeometries([
-  {geo:softGeo(icoGeo(1.05, 2)), color:'#FFF', sy:.85},
-  {geo:softGeo(icoGeo(0.78, 2)), color:'#BCA', x:0.85, y:0.34, sy:.82},
-  {geo:softGeo(icoGeo(0.72, 2)), color:'#786', x:-0.82, y:0.30, sy:.80}]); }
+  {geo:softGeo(icoGeo(0.95, 2)), color:'#FFF', sy:1.05},
+  {geo:softGeo(icoGeo(0.70, 2)), color:'#BCA', x:0.80, y:0.55, sy:1.0},
+  {geo:softGeo(icoGeo(0.64, 2)), color:'#786', x:-0.78, y:0.50, sy:.98}]); }
   function houseGeometry(){var roofShape = new THREE.Shape();
   roofShape.moveTo(-4.3, 0); roofShape.lineTo(4.3, 0); roofShape.lineTo(0, 3.3); roofShape.closePath();
   var roofGeo = new THREE.ExtrudeGeometry(roofShape, {depth:7.0, bevelEnabled:false});
@@ -184,7 +184,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:new THREE.PlaneGeometry(2.6, 1.7), color:'#F2E8D8', y:0.85, ry:Math.PI/2}]);
   group.add(instanced(grassGeo, '#FFF', grassPts, 0, 'Grass')); total+=grassPts.length;
   var saltParts = []; for (var spi = 0; spi<340; spi++){var spx = -825+(spi*73)%235, spz = -580+(spi*149)%195;
-  saltParts.push({geo:cylinderGeo(3.1+(spi%4)*0.7, 3.7+(spi%4)*0.7, 0.26, 7), color:['#D9A05E','#B85A2E','#8A4420','#54300F'][spi%4],
+  saltParts.push({geo:cylinderGeo(1.7+(spi%4)*0.5, 2.1+(spi%4)*0.5, 0.13, 7), color:['#E4C892','#D2AC72','#B98A52','#7C5830'][spi%4],
   x:spx, y:hAt(spx, spz)+0.20, z:spz, ry:spi*0.7}); }
   var saltCrust = meshOf(S.mergeColoredGeometries(saltParts),
   mkMat({vertexColors:true, roughness:0.52, metalness:0.02})); saltCrust.castShadow = false;

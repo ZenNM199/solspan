@@ -132,13 +132,13 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   cap.position.set(fx, fy+12.35, fz); group.add(cap);
   [['SUN RIM 940m', '#FFD859', 11.0, -1], ['SHADOW CUT 460m', '#22E6FF', 9.2,
   1]].forEach(function (b){var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var cx = cv.getContext('2d');
-  cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96); cx.font = '900 46px system-ui, sans-serif'; cx.fillStyle = b[1];
-  cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256+b[3]*42, 50, 364); cx.strokeStyle = b[1]; cx.lineWidth = 13; cx.lineCap = 'round'; var ax = b[3]<0?30:482; cx.beginPath(); cx.moveTo(ax-b[3]*22, 72); cx.lineTo(ax+b[3]*22, 26); cx.moveTo(ax+b[3]*22, 52); cx.lineTo(ax+b[3]*22, 26); cx.lineTo(ax-b[3]*4, 26); cx.stroke(); var tex = new THREE.CanvasTexture(cv);
-  var boardMesh = meshOf(boxGeo(9.2, 1.55, 0.22), [wood, wood, wood, wood, mkBasic({map:tex}),
-  wood]); boardMesh.position.set(fx+b[3]*5.5, fy+b[2], fz); boardMesh.rotation.y = 0.32; boardMesh.name = 'ForkBoard';
+  cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96); cx.font = '900 39px system-ui, sans-serif'; cx.fillStyle = b[1];
+  cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256+b[3]*8, 50, 318); cx.strokeStyle = b[1]; cx.lineWidth = 17; cx.lineCap = 'round'; var ax = b[3]<0?54:458; cx.beginPath(); cx.moveTo(ax-b[3]*22, 72); cx.lineTo(ax+b[3]*22, 26); cx.moveTo(ax+b[3]*22, 52); cx.lineTo(ax+b[3]*22, 26); cx.lineTo(ax-b[3]*4, 26); cx.stroke(); var tex = new THREE.CanvasTexture(cv);
+  var boardMesh = meshOf(boxGeo(10.6, 1.7, 0.22), [wood, wood, wood, wood, mkBasic({map:tex}),
+  wood]); boardMesh.position.set(fx+b[3]*5.5, fy+b[2], fz); boardMesh.rotation.y = 0.18; boardMesh.name = 'ForkBoard';
   group.add(boardMesh);
-  var frame = meshOf(boxGeo(9.5, 0.22, 0.3), wood);
-  frame.position.set(fx+b[3]*5.5, fy+b[2]+0.88, fz); frame.rotation.y = 0.32; group.add(frame); }); })(); [[558, 262], [-458, -438], [14,
+  var frame = meshOf(boxGeo(10.9, 0.22, 0.3), wood);
+  frame.position.set(fx+b[3]*5.5, fy+b[2]+0.88, fz); frame.rotation.y = 0.18; group.add(frame); }); })(); [[558, 262], [-458, -438], [14,
   832]].forEach(function (p){var y = Math.max(S.heightAt(p[0], p[1]), roadSurfaceY(p[0], p[1])); var post = meshOf(cylinderGeo(0.18, 0.24, 8.6, 6),
   wood); post.position.set(p[0], y+4.3, p[1]); group.add(post); [-1, 1].forEach(function (dir,
   i){var b = meshOf(boxGeo(3.8, 0.8, 0.16), board); b.position.set(p[0]+dir*2.0, y+7.4-i*1.2, p[1]);
