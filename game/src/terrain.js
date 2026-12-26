@@ -35,14 +35,14 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   c = colorOf(pool?P.saltPool:'#CA6');
   if (!pool){var sd=map?170:21,gx=(x+z*.4+hashNoise(x,z)*26)/sd,gz=(z-x*.4+hashNoise(z,x)*26)/sd, fx = Math.abs(gx-Math.floor(gx)-0.5), fz = Math.abs(gz-Math.floor(gz)-0.5);
   var cell = Math.sin(Math.floor(gx)*127+Math.floor(gz)*312)*43758; cell-=Math.floor(cell);
-  c.lerp(colorOf(cell>.66?'#FBE0A0':cell>.33?'#E8A34E':'#A85A24'), map?0.10:0.97);
-  if (Math.max(fx,fz)>(map?.48:.30))c.lerp(colorOf('#4A2A12'),map?.05:.92); }
-  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf(Math.floor(h/13)%3===0?'#8A4A26':Math.floor(h/13)%3===1?'#A85A2C':'#96502A'), 0.20);
+  c.lerp(colorOf(cell>.66?'#F5D9A8':cell>.33?'#D99A52':'#B57A3E'), map?0.10:0.97);
+  if (Math.max(fx,fz)>(map?.48:.30))c.lerp(colorOf('#4A2A12'),map?.05:.75); }
+  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf(Math.floor(h/13)%3===0?'#8A4A26':Math.floor(h/13)%3===1?'#A85A2C':'#96502A'), 0.08);
   else if (b.id==='ridge')c = colorOf(h>82?'#C2B45E':h>48?'#6FA843':'#4C8A38');
   else if (b.id==='caldera')c = colorOf(Math.floor(h/16)%2===0?'#4A4038':'#33291F').lerp(colorOf(P.brass), h>122?0.3:0.06);
   else c = colorOf(h>30?'#9A7A38':'#5C9438').lerp(colorOf('#356B2A'), 0.55+clamp01((h-8)/40)*0.25);
-  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf(Math.floor(h/11)%2?'#7A6248':'#97805E'), Math.min(0.26, sl/11));
-  var shade = 0.88+clamp01(h/150)*0.10+(map?0:hashNoise(x*5, z*5)*0.09+hashNoise(x*17, z*17)*0.06+Math.sin(h*0.5+hashNoise(x*2, z*2)*3)*0.010); return[Math.min(1, c.r*shade), Math.min(1,
+  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf(Math.floor(h/11)%2?'#7A6248':'#97805E'), Math.min(0.14, sl/11));
+  var shade = 0.88+clamp01(h/150)*0.10+(map?0:hashNoise(x*5, z*5)*0.09+hashNoise(x*17, z*17)*0.06+Math.sin(h*0.5+hashNoise(x*2, z*2)*3)*0.004); return[Math.min(1, c.r*shade), Math.min(1,
   c.g*shade), Math.min(1, c.b*shade)]; }function canvasTex(size, draw, rx, ry){var cv = document.createElement('canvas');
   cv.width = cv.height = size; draw(cv.getContext('2d'), size); var t = new THREE.CanvasTexture(cv);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;

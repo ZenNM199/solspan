@@ -4,7 +4,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   while (out.length<count&&guard++<count*60){var x = b[0]+rnd()*(b[1]-b[0]), z = b[2]+rnd()*(b[3]-b[2]); var h = S.heightAt(x, z);
   if (h<2.2)continue; if (S.distanceToRoad(x, z)<13)continue; var nearLm = LANDMARKS.some(function (lm){return Math.hypot(x-lm.x,
   z-lm.z)<46; }); if (nearLm)continue; if (accept(x, z, h, rnd))out.push({x, z, h, r:rnd()*Math.PI*2, s:0.5+rnd()*0.45});
-  }return out; }function groundY(x, z, r){return Math.min(S.heightAt(x, z), S.heightAt(x+r, z), S.heightAt(x-r, z), S.heightAt(x, z+r), S.heightAt(x, z-r)); }function slopeDiff(x, z, r){var h = S.heightAt(x, z); return Math.max(Math.abs(S.heightAt(x+r, z)-h), Math.abs(S.heightAt(x-r, z)-h), Math.abs(S.heightAt(x, z+r)-h), Math.abs(S.heightAt(x, z-r)-h)); }function softGeo(geo){var p=geo.attributes.position,n=geo.attributes.normal;for(var i=0;i<p.count;i++){var h=1+Math.sin(p.getX(i)*12.9+p.getY(i)*7.7+p.getZ(i)*5.3)*.13,x=p.getX(i)*h,y=p.getY(i)*h,z=p.getZ(i)*h,l=Math.hypot(x,y,z)||1;p.setXYZ(i,x,y,z);if(n)n.setXYZ(i,x/l,y/l,z/l);}return geo;}function atlasTex(){return S.canvasTex(512, function (c, n){var q = 256;
+  }return out; }function groundY(x, z, r){return Math.min(S.heightAt(x, z), S.heightAt(x+r, z), S.heightAt(x-r, z), S.heightAt(x, z+r), S.heightAt(x, z-r)); }function slopeDiff(x, z, r){var h = S.heightAt(x, z); return Math.max(Math.abs(S.heightAt(x+r, z)-h), Math.abs(S.heightAt(x-r, z)-h), Math.abs(S.heightAt(x, z+r)-h), Math.abs(S.heightAt(x, z-r)-h)); }function softGeo(geo){var p=geo.attributes.position,n=geo.attributes.normal;for(var i=0;i<p.count;i++){var h=1+Math.sin(p.getX(i)*12.9+p.getY(i)*7.7+p.getZ(i)*5.3)*.19,x=p.getX(i)*h,y=p.getY(i)*h,z=p.getZ(i)*h,l=Math.hypot(x,y,z)||1;p.setXYZ(i,x,y,z);if(n)n.setXYZ(i,x/l,y/l,z/l);}return geo;}function atlasTex(){return S.canvasTex(512, function (c, n){var q = 256;
   c.fillStyle = '#EDB'; c.fillRect(0, 0, q, q);
   c.strokeStyle = '#643'; c.lineWidth = 13;
   [8, 84, 170, 248].forEach(function (x){c.beginPath(); c.moveTo(x, 0); c.lineTo(x, q); c.stroke(); });
@@ -48,12 +48,12 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:coneGeo(1.9, 3.8, 14), color:'#5C9438', y:10.2, ry:0.9}]); }
   function broadleafGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.44, 0.68, 3.4, 8),
   color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(2.5,2)),color:canopy,y:5.9,sy:.92},
-  {geo:softGeo(icoGeo(2.0, 2)), color:'#6FA843', x:2.1, y:7.8, sy:1.22},
+  {geo:softGeo(icoGeo(2.0, 2)), color:'#4E8A34', x:2.1, y:7.8, sy:1.22},
   {geo:softGeo(icoGeo(1.9, 2)), color:'#2E6B34', x:-2.2, y:7.0, sy:.88},
-  {geo:softGeo(icoGeo(1.8,2)),color:'#E8C84E',x:.4,y:9.1,sy:1.18},{geo:softGeo(icoGeo(1.3,2)),color:'#9ACD4E',x:-2.8,y:6.0,z:1.4},{geo:softGeo(icoGeo(1.1,2)),color:'#3E7D33',x:2.9,y:6.3,z:-1.3}]);}
+  {geo:softGeo(icoGeo(1.8,2)),color:'#C9A83E',x:.4,y:9.1,sy:1.18},{geo:softGeo(icoGeo(1.3,2)),color:'#9ACD4E',x:-2.8,y:6.0,z:1.4},{geo:softGeo(icoGeo(1.1,2)),color:'#3E7D33',x:2.9,y:6.3,z:-1.3}]);}
   function bushGeometry(){return S.mergeColoredGeometries([
   {geo:softGeo(icoGeo(0.95, 2)), color:'#4C8A38', sy:.94},
-  {geo:softGeo(icoGeo(0.70, 2)), color:'#7FB84A', x:0.84, y:0.62, sy:1.12},
+  {geo:softGeo(icoGeo(0.70, 2)), color:'#5C9438', x:0.84, y:0.62, sy:1.12},
   {geo:softGeo(icoGeo(.64,2)),color:'#2E6B34',x:-.82,y:.46,sy:.86},{geo:softGeo(icoGeo(.48,2)),color:'#D9B84A',x:.28,y:1.02,z:.48}]);}
   function houseGeometry(){var roofShape = new THREE.Shape();
   roofShape.moveTo(-4.3, 0); roofShape.lineTo(4.3, 0); roofShape.lineTo(0, 3.3); roofShape.closePath();
