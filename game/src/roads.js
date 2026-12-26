@@ -130,7 +130,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var cap = meshOf(sphereGeo(0.5, 10, 8),
   mkMat({color:'#D6A549', roughness:0.3, metalness:0.65}));
   cap.position.set(fx, fy+12.35, fz); group.add(cap);
-  [['← SUN RIM 940m', '#FFD859', 11.0, -1], ['SHADOW CUT 460m →', '#22E6FF', 9.2,
+  [['↖ SUN RIM 940m', '#FFD859', 11.0, -1], ['SHADOW CUT 460m ↗', '#22E6FF', 9.2,
   1]].forEach(function (b){var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var cx = cv.getContext('2d');
   cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96); cx.font = '900 54px system-ui, sans-serif'; cx.fillStyle = b[1];
   cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256, 50, 496); var tex = new THREE.CanvasTexture(cv);
