@@ -76,8 +76,8 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   new THREE.Vector3(lm.x+30+off*Math.cos(0.45), lm.baseY+lm.height*0.62, lm.z+18-off*Math.sin(0.45)), 0.22, '#3E4454', 0.9);
   cable.material.blending = THREE.NormalBlending; g.add(cable); }); g.traverse(function (o){o.castShadow = false; }); return g; }function buildHeliostatCrown(lm){var g = new THREE.Group(),
   P = SOLSPAN_CONFIG.palette, spinners = []; g.add(cyl(49.3, 66.7, 14.5, 12, P.basalt, lm.x, lm.baseY+7.25, lm.z)); for (var ci = 0; ci<14;
-  ci++){var ca = ci/14*Math.PI*2, cr = 150+(ci%4)*38, ch = 18+(ci*7%17); var crag = new THREE.Mesh(new THREE.ConeGeometry(13+(ci%3)*5, ch,
-  5), mat(P.basalt)); var cxp = lm.x+Math.cos(ca)*cr, czp = lm.z+Math.sin(ca)*cr; crag.position.set(cxp, S.heightAt(cxp, czp)+ch/2-4, czp);
+  ci++){var ca = ci/14*Math.PI*2, cr = 150+(ci%4)*38, ch = 18+(ci*7%17); var crag = new THREE.Mesh(new THREE.ConeGeometry(13+(ci%3)*5, ch*0.35,
+  5), mat('#4B525C')); var cxp = lm.x+Math.cos(ca)*cr, czp = lm.z+Math.sin(ca)*cr; crag.position.set(cxp, S.heightAt(cxp, czp)+ch*0.175-3, czp);
   crag.rotation.y = ca*2.3; crag.castShadow = true; crag.name = 'CalderaCrag'; g.add(crag); }for (var i = 0; i<6;
   i++){var a = i/6*Math.PI*2; var petal = new THREE.Mesh(new THREE.CylinderGeometry(1.3, 7.54, 81.2, 4), mat(P.basalt));
   petal.scale.z = 0.38; petal.position.set(lm.x+Math.cos(a)*36.25, lm.baseY+55.1, lm.z+Math.sin(a)*36.25); petal.rotation.order = 'YXZ';
@@ -96,7 +96,7 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   LANDMARKS.forEach(function (lm){var g = LANDMARK_BUILDERS[lm.kind](lm); g.name = lm.name; var dial = null, orb = null;
   if (lm.beacon>0){var topY = lm.baseY+lm.height*0.86; dial = lm.id==='lighthouse'?g.userData.balconyDial:addMirrorDial(g, lm, lm.x+13,
   lm.baseY+2, lm.z+13); orb = addBeaconOrb(g, lm, lm.baseY+lm.height+6); var rd = {lighthouse:[-0.85, 0.45], astrolabe:[0.25, -1],
-  sundial:[0.7, 0.7], skyarch:[0.7, 0.7], mills:[-0.7, 0.7], monolith:[0.85, 0.4]}[lm.id]||[0.7, 0.7]; buildRamp(g, lm, rd[0], rd[1],
+  sundial:[0.7, 0.7], skyarch:[0.7, 0.7], mills:[-0.7, 0.7], monolith:[0.85, 0.4]}[lm.id]||[0.7, 0.7]; if (lm.id!=='monolith')buildRamp(g, lm, rd[0], rd[1],
   topY); }landmarkObjects[lm.id] = {group:g, dial:dial, orb:orb?orb.orb:null, halo:orb?orb.halo:null, beam:null, beamCore:null,
   preview:null, spinners:g.userData.spinners||[], prism:g.userData.prism||null}; group.add(g); }); scene.add(group); return group;
   }function crownPoint(){return new THREE.Vector3(SOLSPAN_CONFIG.crown.x, SOLSPAN_CONFIG.crown.baseY+SOLSPAN_CONFIG.crown.height*0.78,

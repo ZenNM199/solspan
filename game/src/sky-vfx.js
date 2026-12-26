@@ -52,11 +52,11 @@ var skyVfxState = {clouds:null, sun:null, halos:[], beams:[], dust:[], dustIndex
   puff.mesh.material.opacity = 0.16; }return 2; }Object.assign(window.SOLSPAN, {mergeColoredGeometries:mergeColoredGeometries,
   buildStylizedSkyDome:buildStylizedSkyDome, buildCloudLayer:buildCloudLayer, createVolumetricSunbeam:createVolumetricSunbeam,
   updateSkyLighting:updateSkyLighting, spawnDustBurst:spawnDustBurst, updateSunbeamPulse:updateSunbeamPulse});
-  function buildBeamThermals(scene, lm){var parts = []; [0.28, 0.52, 0.76].forEach(function (u,
+  function buildBeamThermals(scene, lm){var parts = []; [0.52].forEach(function (u,
   i){var x = lm.x+(SOLSPAN_CONFIG.crown.x-lm.x)*u; var z = lm.z+(SOLSPAN_CONFIG.crown.z-lm.z)*u;
-  parts.push({geo:new THREE.TorusGeometry(7.5-i, 0.38, 8, 28), color:i===1?'#FFF3B8':'#FFB82E', x:x, y:window.SOLSPAN.heightAt(x,
+  parts.push({geo:new THREE.TorusGeometry(7.5-i, 0.38, 8, 28), color:'#FFB82E', x:x, y:window.SOLSPAN.heightAt(x,
   z)+20+i*9, z:z, rx:Math.PI/2.25}); }); var mesh = new THREE.Mesh(mergeColoredGeometries(parts),
-  new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, opacity:0.82, blending:THREE.AdditiveBlending, depthWrite:false}));
+  new THREE.MeshBasicMaterial({vertexColors:true, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false}));
   mesh.name = 'BeamThermalRings_'+lm.id; scene.add(mesh); skyVfxState.thermals.push(mesh); return mesh;
   }function buildLaunchPads(scene){var parts = []; ['harbor', 'arch', 'astrolabe'].forEach(function (id){var lm = landmarkById(id),
   x = lm.x+24, z = lm.z+20, y = window.SOLSPAN.heightAt(x, z); parts.push({geo:new THREE.CylinderGeometry(5.2, 5.8, 0.7, 18),

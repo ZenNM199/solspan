@@ -44,7 +44,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   980]); houses.forEach(function (p){p.s*=1.55; }); group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'Houses', ['#FFFFFF',
   '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4'])); total+=houses.length; var rocks = scatterPoints(100, function (x, z,
   h){var b = S.biomeAt(x, z).id; return b==='canyon'||b==='caldera'; }, 24680, [-1020, 300, -520, 520]);
-  rocks = rocks.filter(function (p){return slopeDiff(p.x, p.z, 4)<9; }); rocks.forEach(function (p){p.y = groundY(p.x, p.z, 3*p.s)+1.1*p.s-0.8; }); group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38',
+  rocks = rocks.filter(function (p){return slopeDiff(p.x, p.z, 4)<9; }); rocks.forEach(function (p){p.y = groundY(p.x, p.z, 3*p.s)+1.1*p.s-0.8; if (S.biomeAt(p.x, p.z).id==='caldera'){p.sy = p.s*0.18; p.y-=p.s*0.9; }}); group.add(instanced(new THREE.DodecahedronGeometry(2.6, 0), '#A85A38',
   rocks, 0, 'Rocks')); total+=rocks.length; var docks = []; for (var i = 0; i<28; i++){var dx = 352+(i%2)*9, dz = 468+Math.floor(i/2)*11;
   docks.push({x:dx, z:dz, h:0, y:1.6, r:0, s:1}); }group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 0,
   'DockPosts')); total+=docks.length; var planks = new THREE.Mesh(new THREE.BoxGeometry(11, 0.35, 124),
@@ -67,7 +67,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:new THREE.ConeGeometry(1.7, 4.4, 4), color:'#8A4A26', y:0.8, z:-7, rx:-Math.PI/2, ry:Math.PI/4},
   {geo:new THREE.CylinderGeometry(0.16, 0.2, 11, 6), color:'#5A3A1E', y:6.4}, {geo:new THREE.ConeGeometry(3.1, 9.6, 3), color:'#FFF6E0',
   y:6.6, z:1.8, sx:0.16, sz:0.72}, {geo:new THREE.ConeGeometry(2.2, 7.4, 3), color:'#FF8A3D', y:5.4, z:-2.6, sx:0.16, sz:0.66}]);
-  var boats = [[150, 505, 0.7, 2.6], [225, 565, 2.4, 3.1], [95, 445, 1.2, 2.1], [270, 475, 2.9, 2.3], [175, 625, 0.2, 1.9], [290, 590, 1.8,
+  var boats = [[150, 505, 0.7, 2.6], [225, 565, 2.4, 3.1], [109, 445, 1.2, 2.1], [270, 475, 2.9, 2.3], [175, 625, 0.2, 1.9], [290, 590, 1.8,
   1.7]].map(function (b){return{x:b[0], z:b[1], h:0, y:0.25, r:b[2], s:b[3]*0.55}; }); group.add(instanced(boatGeo, '#FFFFFF', boats, 0,
   'Boats')); total+=boats.length; var tentGeo = S.mergeColoredGeometries([{geo:new THREE.BoxGeometry(5.4, 2.6, 5.4), color:'#FFF3DC',
   y:1.3}, {geo:new THREE.ConeGeometry(4.6, 3.4, 4), color:'#FFFFFF', y:4.3, ry:Math.PI/4}, {geo:new THREE.CylinderGeometry(0.12, 0.12, 2.2,
@@ -127,18 +127,18 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   total+=fg.length+cr.length+bu.length; total+=6; group.add(buildNpcSurveyors()); total+=12; group.add(buildWaystones()); group.add(buildSunCairns());
   group.add(buildWindGates()); group.userData.instanceTotal = total; S.instanceTotal = total; scene.add(group); return group;
   }function buildNpcSurveyors(){var group = new THREE.Group(); group.name = 'NpcSurveyors';
-  var robeGeo = S.mergeColoredGeometries([{geo:new THREE.CylinderGeometry(0.34, 0.62, 1.75, 8), color:'#FFF1D6', y:0.88},
-  {geo:new THREE.CylinderGeometry(0.36, 0.42, 0.5, 8), color:'#E86A2A', y:1.55}]);
-  var headGeo = S.mergeColoredGeometries([{geo:new THREE.SphereGeometry(0.34, 10, 8), color:'#E8B08A', y:2.05},
-  {geo:new THREE.CylinderGeometry(0.62, 0.72, 0.14, 10), color:'#FFCC33', y:2.32}, {geo:new THREE.CylinderGeometry(0.05, 0.05, 2.3, 5),
-  color:'#5A3A1E', x:0.62, y:1.15}, {geo:new THREE.SphereGeometry(0.2, 8, 6), color:'#FFD859', x:0.62, y:2.35}]);
-  var robes = S.NPCS.map(function (n){return{x:n.x, z:n.z, h:S.heightAt(n.x, n.z), r:0.6, s:2.25}; }); group.add(instanced(robeGeo,
+  var robeGeo = S.mergeColoredGeometries([{geo:new THREE.CylinderGeometry(0.22, 0.36, 1.05, 8), color:'#C84B28', y:0.53},
+  {geo:new THREE.CylinderGeometry(0.3, 0.24, 0.28, 8), color:'#F2E2C4', y:1.16}]);
+  var headGeo = S.mergeColoredGeometries([{geo:new THREE.SphereGeometry(0.22, 8, 6), color:'#E8B892', y:1.52},
+  {geo:new THREE.CylinderGeometry(0.45, 0.48, 0.07, 10), color:'#E6B83A', y:1.72}, {geo:new THREE.CylinderGeometry(0.035, 0.035, 1.8, 5),
+  color:'#5A3A1E', x:0.42, y:0.9}, {geo:new THREE.SphereGeometry(0.13, 8, 6), color:'#FFD24D', x:0.42, y:1.86}]);
+  var robes = S.NPCS.map(function (n){return{x:n.x, z:n.z, h:S.heightAt(n.x, n.z), r:0.6, s:1}; }); group.add(instanced(robeGeo,
   '#FFFFFF', robes, 0, 'NpcRobes')); group.add(instanced(headGeo, '#FFFFFF', robes, 0, 'NpcHeads')); return group;
   }function buildWaystones(){var group = new THREE.Group(); group.name = 'Waystones';
   WAYSTONES.forEach(function (w){var y = S.heightAt(w.x, w.z); var stone = new THREE.Mesh(new THREE.BoxGeometry(1.5, w.height, 0.8),
   new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); stone.position.set(w.x, y+w.height/2-2.7,
   w.z); stone.rotation.y = w.id*0.7; stone.name = 'WaystoneRelic_'+w.id; var gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.75),
-  new THREE.MeshBasicMaterial({color:'#BFF6FF'})); gem.position.set(w.x, y+w.height+0.9, w.z); group.add(stone); group.add(gem);
+  new THREE.MeshBasicMaterial({color:'#3CEEFF'})); gem.position.set(w.x, y+w.height+0.9, w.z); group.add(stone); group.add(gem);
   propObjects.waystones.push({data:w, stone:stone, gem:gem, y:y}); }); return group;
   }function buildSunCairns(){var group = new THREE.Group(); group.name = 'SunCairns6';
   SUN_CAIRNS.forEach(function (c){var y = S.heightAt(c.x, c.z); var g = new THREE.Group(); g.position.set(c.x, y, c.z); [2.6, 1.9,
