@@ -199,7 +199,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {coat:'#35506B', scarf:'#C45A3D', hat:'#C2AD88'},
   {coat:'#4F6B40', scarf:'#D49E48', hat:'#544235', hatScale:0.78},
   {coat:'#5C4D6E', scarf:'#DFC27D', hat:'#493E58', hatScale:0.86}];
-  var rots = [-2.6, 1.25, -0.64, 2.6, -1.1, 0.8];
+  var rots = [-0.6, 1.25, -0.64, 2.6, -1.1, 0.8];
   S.NPCS.forEach(function (n, ni){var mesh = meshOf(S.travelerGeometry(cfgs[ni]),
   mkMat({vertexColors:true, roughness:0.88, metalness:0.03}));
   mesh.position.set(n.x, S.heightAt(n.x, n.z), n.z); mesh.rotation.y = rots[ni];
