@@ -1,4 +1,4 @@
-var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, mkMat({color, roughness:0.85, metalness:0.04}));
+var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, mkMat({color, map:S.grainTex(), bumpMap:S.grainTex(), bumpScale:0.06, roughness:0.82, metalness:0.05}));
   m.position.set(x, y, z); m.castShadow = true; return m; }function buildTraveler(cfg){cfg = cfg||{}; var coat = cfg.coat||'#29536E', scarfC = cfg.scarf||'#D99B3C';
   var rig = groupOf(); rig.name = 'Traveler';
   function add(geo, color, x, y, z, parent){var m = part(geo, color, x||0, y||0, z||0);

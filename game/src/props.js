@@ -28,16 +28,16 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   for (var gy = q; gy<=n; gy+=43){c.beginPath(); c.moveTo(0, gy); c.lineTo(q, gy); c.stroke(); }
   for (var sx = 0; sx<q; sx+=64){c.fillStyle = sx%128?'#EFE3CB':'#B84F35';
   c.fillRect(q+sx, q, 64, q); }
-  c.fillStyle = 'rgba(255,255,255,0.16)'; c.fillRect(q, q, q, 26); }, 1, 1); }
+  c.fillStyle = 'rgba(255,255,255,0.16)'; c.fillRect(q, q, q, 26); for (var gi = 0; gi<2600; gi++){c.fillStyle = gi%2?'#46321E1A':'#FFFAEE1A'; c.fillRect((gi*40503)%n, (gi*65599)%n, 2, 2); } }, 1, 1); }
   S.atlasTex = atlasTex;
-  function grassTex(){return S.canvasTex(128, function (c, n){c.clearRect(0, 0, n, n);
-  for (var i = 0; i<46; i++){var x = 8+(i*37)%112, h = 52+(i*29)%62;
-  c.strokeStyle = i%3?'rgba(150,124,62,0.95)':'rgba(104,122,58,0.95)'; c.lineWidth = 4;
+  function grassTex(){return S.canvasTex(256, function (c, n){c.clearRect(0, 0, n, n);
+  for (var i = 0; i<150; i++){var x = 6+(i*37)%244, h = 90+(i*29)%130;
+  c.strokeStyle = i%3?'rgba(150,124,62,0.95)':'rgba(92,116,52,0.95)'; c.lineWidth = 3;
   c.beginPath(); c.moveTo(x, n); c.quadraticCurveTo(x+((i%5)-2)*5, n-h*0.6, x+((i%7)-3)*7, n-h); c.stroke(); } }, 1, 1); }
   function instanced(geo, color,
-  points, yOff, name, colors){var vc = !!geo.attributes.color; var mesh = new THREE.InstancedMesh(geo,
-  mkMat({color:colors||vc?'#FFFFFF':color, vertexColors:vc, flatShading:true, roughness:0.92, metalness:0.02,
-  map:(name==='Houses'||name==='Tents'||name==='Umbrellas')?atlasTex():name==='Grass'?grassTex():null,
+  points, yOff, name, colors){var vc = !!geo.attributes.color; var tx = (name==='Houses'||name==='Tents'||name==='Umbrellas')?atlasTex():name==='Grass'?grassTex():S.grainTex();
+  var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFFFFF':color, vertexColors:vc, flatShading:true, roughness:0.94, metalness:0.02,
+  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:0.12,
   transparent:name==='Grass', alphaTest:name==='Grass'?0.42:0, side:name==='Grass'?THREE.DoubleSide:THREE.FrontSide}), points.length); var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
   v = new THREE.Vector3(), sc = new THREE.Vector3(); points.forEach(function (p, i){e.set(p.tilt?((p.r*7)%1-0.5)*0.122:0, p.r,
   p.tilt?((p.r*13)%1-0.5)*0.122:0); q.setFromEuler(e); v.set(p.x, p.y!=null?p.y:p.h+yOff*p.s, p.z); sc.set(p.sx||p.s, p.sy||p.s,

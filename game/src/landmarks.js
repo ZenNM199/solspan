@@ -1,5 +1,5 @@
 var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var o = {color};
-  if (opts)for (var k in opts)o[k] = opts[k]; o.roughness = o.roughness==null?0.85:o.roughness; o.metalness = o.metalness==null?0.04:o.metalness; return mkMat(o); }function box(w, h, d, color, x, y, z,
+  if (opts)for (var k in opts)o[k] = opts[k]; if (!o.map){o.map = S.grainTex(); o.bumpMap = S.grainTex(); o.bumpScale = 0.10; }o.roughness = o.roughness==null?0.85:o.roughness; o.metalness = o.metalness==null?0.04:o.metalness; return mkMat(o); }function box(w, h, d, color, x, y, z,
   ry){var m = meshOf(boxGeo(w, h, d), mat(color)); m.position.set(x, y, z); if (ry)m.rotation.y = ry;
   return m; }function cyl(rt, rb, h, seg, color, x, y,
   z){var m = meshOf(cylinderGeo(rt, rb, h, seg), mat(color)); m.position.set(x, y, z); m.castShadow = true;
