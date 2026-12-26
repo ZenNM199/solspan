@@ -10,7 +10,7 @@ window.SOLSPAN = window.SOLSPAN||{}; var SOLSPAN_CONFIG = {bannerMain:'ALIGN 6 S
   fogDensityDay:0.00045, buggy:{length:3.8, width:2.2, height:2.1, topSpeed:18.3, boostSpeed:24.4, limpSpeed:5, accel:5.2, brake:14,
   boostDrain:9, saltBonus:1.15, windBonus:1.4, windSeconds:3, pitchAccelDeg:3.5, pitchBrakeDeg:-4, rollMaxDeg:7, slopeHeavyDeg:18,
   slopeBlockDeg:34}, foot:{walk:6.5, sprint:11.0, accelTime:0.18, jumpVy:9.2, gravity:22, step:0.85, height:2.0,
-  surveyorScaleInBuggy:1.18}, camera:{fov:54, fovBoost:60, buggyDist:9.2, buggyHeight:3.9, lookUp:2.8, lookAhead:18, footDist:5.8,
+  surveyorScaleInBuggy:0.92}, camera:{fov:54, fovBoost:60, buggyDist:9.2, buggyHeight:3.9, lookUp:2.8, lookAhead:18, footDist:5.8,
   footHeight:2.7, shoulder:0.9}, solar:{sunlitRate:8, driftRate:3, eclipseRate:-1, corridorRate:12, shadowRate:-5, boostRate:-9,
   startBattery:84, cycleSeconds:120}, score:{beacon:600, beaconFirst:500, waystone:250, cairn:150, shortcut:300, ignition:1500}};
   var BIOMES = [{id:'harbor', name:'SUNCOAST HARBOR', x0:-420, x1:480, z0:320, z1:980}, {id:'canyon', name:'AMBER CANYON', x0:-1020,
