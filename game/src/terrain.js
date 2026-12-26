@@ -33,7 +33,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   len = Math.hypot(nx, ny, nz)||1; return{x:nx/len, y:ny/len, z:nz/len}; }function terrainColor(x, z, h){var P = SOLSPAN_CONFIG.palette, c;
   var bx = x+hashNoise(x*0.6, z*0.6)*75, bz = z+hashNoise(z*0.6, x*0.6)*75; var b = biomeAt(bx, bz);
   if (h<-0.4)c = new THREE.Color(P.sea).lerp(new THREE.Color('#0A6E8C'), clamp01(-h/14)); else if (h<=1.2+hashNoise(x*2.2,
-  z*2.2)*2.4)c = new THREE.Color(P.foam); else if (h<=3.4)c = new THREE.Color('#E8D9A8'); else if (inShadow(x,
+  z*2.2)*2.4)c = new THREE.Color(Math.max(Math.abs(heightAt(x+4, z)-h), Math.abs(heightAt(x, z+4)-h))/4>0.22?'#B99B6B':'#D6C396'); else if (h<=3.4)c = new THREE.Color('#E8D9A8'); else if (inShadow(x,
   z)&&h<16)c = new THREE.Color(P.canyonShadow).lerp(new THREE.Color(Math.floor((x+z)/9)%2?'#E0B8E8':'#241C48'), 0.80); else if (b.id==='salt'){var lakes = [[-760, -650, 70, 32.5], [-430, -760, 55, 25], [-320,
   -430, 45, 21]]; var pool = lakes.some(function (L){return Math.pow((x-L[0])/L[2], 2)+Math.pow((z-L[1])/L[3], 2)<1; });
   c = new THREE.Color(pool?P.saltPool:P.salt).lerp(new THREE.Color('#AFCFD8'), pool?0:clamp01((h-6)/8)*0.55);
@@ -45,17 +45,8 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   c.g*shade), Math.min(1, c.b*shade)]; }function canvasTex(size, draw, rx, ry){var cv = document.createElement('canvas');
   cv.width = cv.height = size; draw(cv.getContext('2d'), size); var t = new THREE.CanvasTexture(cv);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
-  }function grainTex(){return canvasTex(256, function (c, n){c.fillStyle = '#F4EFE4'; c.fillRect(0, 0, n, n); for (var i = 0; i<15000;
-  i++){var x = (i*73)%n, y = (i*149)%n; c.fillStyle = i%3?'rgba(60,40,24,0.27)':'rgba(255,255,255,0.33)'; c.fillRect(x, y, i%5?2:3, i%5?2:3);
-  }c.save(); c.translate(n/2, n/2); c.rotate(0.6); for (var st = -n; st<n; st+=9){c.fillStyle = (st/9)%2?'rgba(255,255,255,0.44)':'rgba(40,20,10,0.44)'; c.fillRect(st, -n, 4.5, n*2); }c.restore();
-  c.strokeStyle = 'rgba(70,45,25,0.24)'; c.lineWidth = 1.4; for (var k = -n; k<n*2; k+=16){c.beginPath(); c.moveTo(k, 0);
-  c.bezierCurveTo(k+28, 70, k-24, 170, k+12, n); c.stroke(); }c.strokeStyle = 'rgba(255,255,255,0.34)'; for (var hx = 0; hx<=n;
-  hx+=32)for (var hy = 0; hy<=n; hy+=28){c.beginPath(); for (var a = 0; a<6; a++){var px = hx+((hy/28)%2)*16+Math.cos(a*Math.PI/3)*15;
-  var py = hy+Math.sin(a*Math.PI/3)*13; if (a)c.lineTo(px, py); else c.moveTo(px, py); }c.closePath(); c.stroke(); }}, 118, 118);
-  }function waterTex(){return canvasTex(256, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#146B9E');
-  g.addColorStop(0.45, '#1B8AB8'); g.addColorStop(0.75, '#259FC0'); g.addColorStop(1, '#2FA8C4'); c.fillStyle = g; c.fillRect(0, 0, n, n); for (var i = 0; i<210;
-  i++){var y = (i*37)%n, x = (i*91)%n, w = 24+(i%5)*13; c.strokeStyle = i%4?'rgba(190,240,255,0.20)':'rgba(8,70,110,0.20)';
-  c.lineWidth = i%4?1.6:2.6; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-4, x+w, y); c.stroke(); }}, 72, 72);
+  }function grainTex(){return canvasTex(256, function (c, n){c.fillStyle = '#F6F1E6'; c.fillRect(0, 0, n, n); for (var i = 0; i<90; i++){var x = (i*73)%n, y = (i*149)%n, r = 18+(i*29)%31; var g = c.createRadialGradient(x, y, 0, x, y, r); var a = 0.04+(i%4)*0.01; g.addColorStop(0, i%2?'rgba(96,72,40,'+a+')':'rgba(255,255,255,'+a+')'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }c.strokeStyle = 'rgba(90,64,36,0.06)'; c.lineWidth = 5; for (var k = -n; k<n*2; k+=34){c.beginPath(); c.moveTo(k, 0); c.bezierCurveTo(k+34, 80, k-28, 176, k+14, n); c.stroke(); }}, 118, 118);
+  }function waterTex(){return canvasTex(256, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#1F7FA3'); g.addColorStop(0.55, '#278DAD'); g.addColorStop(1, '#2F9EB8'); c.fillStyle = g; c.fillRect(0, 0, n, n); for (var i = 0; i<130; i++){var y = (i*37)%n, x = (i*91)%n, w = 18+(i%5)*9; c.strokeStyle = 'rgba(188,232,242,0.07)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-3, x+w, y); c.stroke(); }}, 72, 72);
   }S.canvasTex = canvasTex; function buildTerrainMesh(scene){var seg = 216, size = SOLSPAN_CONFIG.worldSize;
   var geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI/2); var pos = geo.attributes.position,
   colors = new Float32Array(pos.count*3); for (var i = 0; i<pos.count; i++){var x = pos.getX(i), z = pos.getZ(i), h = heightAt(x, z);
@@ -63,7 +54,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   new THREE.BufferAttribute(colors, 3)); geo.computeVertexNormals(); var mesh = new THREE.Mesh(geo,
   new THREE.MeshLambertMaterial({vertexColors:true, flatShading:false, map:grainTex()})); mesh.name = 'SolspanIslandTerrain2400m';
   mesh.receiveShadow = true; scene.add(mesh); return mesh; }function buildOceanMesh(scene){var geo = new THREE.PlaneGeometry(5200, 5200, 1,
-  1); geo.rotateX(-Math.PI/2); var mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({map:waterTex(), shininess:28, specular:0x2A6A8A,
+  1); geo.rotateX(-Math.PI/2); var mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({map:waterTex(), shininess:48, specular:0x8A7A52,
   transparent:true, opacity:0.98})); mesh.position.y = 0; mesh.name = 'Sea'; scene.add(mesh); return mesh;
   }function buildSkyDome(scene){var geo = new THREE.SphereGeometry(3400, 24, 14); var mat = new THREE.ShaderMaterial({side:THREE.BackSide,
   depthWrite:false, fog:false, uniforms:{zenith:{value:new THREE.Color(SOLSPAN_CONFIG.palette.skyZenith)},
