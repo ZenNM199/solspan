@@ -37,11 +37,11 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   var cell = Math.sin(Math.floor(gx)*127+Math.floor(gz)*312)*43758; cell-=Math.floor(cell);
   c.lerp(colorOf(cell>.66?'#E8C890':cell>.33?'#D9A860':'#BE843E'), map?0.10:0.97);
   if (Math.max(fx,fz)>(map?.48:.44))c.lerp(colorOf('#5A3418'),map?.05:.62); }
-  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf('#6E3418').lerp(colorOf('#E09A52'),.5+.5*Math.sin(h*.20+hashNoise(x*.07,z*.07)*9)), .30+Math.abs(hashNoise(x*.2,z*.2))*.18);
+  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf('#6E3418').lerp(colorOf('#E09A52'),.5+.5*Math.sin(h*.16+hashNoise(x*.07,z*.07)*7)), .38+Math.abs(hashNoise(x*.2,z*.2))*.20);
   else if (b.id==='ridge')c = colorOf(h>82?'#C2B45E':h>48?'#6FA843':'#4C8A38');
   else if (b.id==='caldera')c = colorOf('#4A4038').lerp(colorOf('#6E5A42'),.5+.5*Math.sin(h*.34)).lerp(colorOf(P.brass), h>122?0.3:0.06);
   else c = colorOf(h>30?'#9A7A38':'#5C9438').lerp(colorOf('#356B2A'), .38+Math.abs(hashNoise(x*.9,z*.9))*.48);
-  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf('#7A6248').lerp(colorOf('#97805E'),.5+.5*Math.sin(h*.15+hashNoise(x,z)*7)), Math.min(0.30, sl/12));
+  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf('#7A6248').lerp(colorOf('#97805E'),.5+.5*Math.sin(h*.12+hashNoise(x,z)*7)), Math.min(0.30, sl/12));
   var shade = 0.88+clamp01(h/150)*0.10+(map?0:hashNoise(x*5, z*5)*0.16+hashNoise(x*17, z*17)*0.08+Math.sin(h*0.5+hashNoise(x*2, z*2)*3)*0.004); return[Math.min(1, c.r*shade), Math.min(1,
   c.g*shade), Math.min(1, c.b*shade)]; }function canvasTex(size, draw, rx, ry){var cv = document.createElement('canvas');
   cv.width = cv.height = size; draw(cv.getContext('2d'), size); var t = new THREE.CanvasTexture(cv);

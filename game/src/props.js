@@ -34,9 +34,9 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   for (var i = 0; i<150; i++){var x = 6+(i*37)%244, h = 90+(i*29)%130;
   c.strokeStyle = i%3?'rgba(150,124,62,0.95)':'rgba(92,116,52,0.95)'; c.lineWidth = 3;
   c.beginPath(); c.moveTo(x, n); c.quadraticCurveTo(x+((i%5)-2)*5, n-h*0.6, x+((i%7)-3)*7, n-h); c.stroke(); } }, 1, 1); }
-  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#DCE8CC';c.fillRect(0,0,n,n);for(var i=0;i<4200;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=2+(i%4)*2;c.fillStyle=i%4?'rgba(24,66,26,.38)':i%3?'rgba(70,130,40,.34)':'rgba(190,170,70,.30)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},4,4));}
+  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#C4D2AC';c.fillRect(0,0,n,n);for(var i=0;i<4200;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=1+(i%4)*1.5;c.fillStyle=i%4?'rgba(24,66,26,.44)':i%3?'rgba(70,130,40,.34)':'rgba(190,170,70,.30)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},5,5));}
   function instanced(geo,color,points,yOff,name,colors){var vc = !!geo.attributes.color; var leaf = /Broad|Pine|Bush/.test(name); var tx = leaf?leafTex():/Houses|Tents|Umbrellas/.test(name)?atlasTex():name==='Grass'?grassTex():/Harbor|Boats/.test(name)?null:S.grainTex();var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFF':color, vertexColors:vc, flatShading:'Houses Tents Umbrellas Rocks ShoreRocks CanyonForeground'.includes(name.split('_')[0])||/HarborForeground/.test(name), roughness:0.94, metalness:0.02,
-  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.16:.04,
+  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.12:.04,
   transparent:name==='Grass', alphaTest:name==='Grass'?0.42:0, side:name==='Grass'?THREE.DoubleSide:THREE.FrontSide}), points.length); var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
   v = new THREE.Vector3(), sc = new THREE.Vector3(); points.forEach(function (p, i){e.set(p.tilt?((p.r*7)%1-0.5)*0.122:0, p.r,
   p.tilt?((p.r*13)%1-0.5)*0.122:0); q.setFromEuler(e); v.set(p.x, p.y!=null?p.y:p.h+yOff*p.s, p.z); sc.set(p.sx||p.s, p.sy||p.s,
@@ -49,9 +49,9 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   function broadleafGeometry(canopy){var parts = [{geo:cylinderGeo(0.40, 0.66, 3.6, 8), color:'#5E4028', y:1.8, rz:0.05}];
   [[-1.5, 4.7, 0.5, 0.72], [1.6, 5.0, -0.4, -0.68], [0.3, 5.3, 1.3, 0.28]].forEach(function (b){
   parts.push({geo:cylinderGeo(0.12, 0.24, 2.7, 6), color:'#5E4028', x:b[0]*0.55, y:b[1], z:b[2]*0.55, rz:b[3]}); });
-  [[0, 6.8, 0, 2.1, canopy], [2.6, 7.9, 0.7, 1.5, '#4E8A34'], [-2.7, 7.5, -0.6, 1.4, '#2E6B34'],
-  [0.6, 9.4, 0.2, 1.3, '#5E9A3E'], [-1.9, 9.0, 1.5, 1.0, '#7FB84A'], [3.2, 6.4, -1.5, .95, '#3E7D33'],
-  [-3.4, 6.2, 1.6, .90, '#5C9438'], [1.5, 8.6, -2.0, .95, '#7A9434'], [-1.0, 5.8, -2.4, .85, '#356B2A'], [2.0, 6.1, 2.1, .75, '#A8A83E']].forEach(function (l, i){
+  [[0, 6.8, 0, 2.1, canopy], [2.6, 7.9, 0.7, 1.5, '#3E7430'], [-2.7, 7.5, -0.6, 1.4, '#2E6B34'],
+  [0.6, 9.4, 0.2, 1.3, '#4C8438'], [-1.9, 9.0, 1.5, 1.0, '#63963E'], [3.2, 6.4, -1.5, .95, '#3E7D33'],
+  [-3.4, 6.2, 1.6, .90, '#5C9438'], [1.5, 8.6, -2.0, .95, '#7A9434'], [-1.0, 5.8, -2.4, .85, '#356B2A'], [2.0, 6.1, 2.1, .75, '#8A8A34']].forEach(function (l, i){
   parts.push({geo:softGeo(icoGeo(l[3], 3)), color:l[4], x:l[0], y:l[1], z:l[2], sx:1.12-(i%3)*.18, sy:0.82+(i%4)*0.18, sz:.82+(i%4)*.19, ry:i*0.9}); });
   return mergeGeo(parts); }
   function bushGeometry(){return mergeGeo([
@@ -98,7 +98,7 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   }shore.slice(0, 20).forEach(function (q, k){var c = [[70, 612], [128, 662], [205, 700], [42, 545]][k/5|0]; q.x = c[0]+(k%5-2)*9;
   q.z = c[1]+(k%2)*8-4; q.y = 0.25; q.sx = 2.4; q.sy = 0.7; q.sz = 2.1; }); addInst(softGeo(icoGeo(1.9, 1)), '#666', shore, 0, 'ShoreRocks', ['#666', '#776']); var bushes = scatterPoints(96, function (x,
   z){return S.distanceToRoad(x, z)<38; }, 97531, [330, 600, 370, 555]); bushes.forEach(function (p){p.s*=1.50; p.sy = p.s*1.15; p.y = p.h+0.18*p.s; });
-  addInst(bushGeometry(), '#574', bushes, 0, 'RoadsideFlowerBushes', ['#9ACD4E', '#7FB84A', '#C9D86A', '#5C9438']);
+  addInst(bushGeometry(), '#574', bushes, 0, 'RoadsideFlowerBushes', ['#7FB84A', '#7FB84A', '#A8BE5A', '#5C9438']);
   var boatGeo = mergeGeo([{geo:boxGeo(3.2, 1.4, 10), color:'#842', y:0.8},
   {geo:coneGeo(1.7, 4.4, 4), color:'#842', y:0.8, z:-7, rx:-PI/2, ry:PI/4},
   {geo:cylinderGeo(0.16, 0.2, 11, 6), color:'#532', y:6.4}, {geo:coneGeo(3.1, 9.6, 3), color:'#E8B85C',
@@ -137,7 +137,7 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   if (ri%2===0&&mile.length<20){var ms = mile.length%2?1:-1; var mx = ra.x+rox*ms*8.2, mz = ra.z+roz*ms*8.2; mile.push({x:mx, z:mz,
   h:hAt(mx, mz), r:rhd, s:1}); }if (ri%2===0)[-1, 1].forEach(function (sg){var ex = ra.x+rox*sg*8.6, ez = ra.z+roz*sg*8.6;
   if (ra.z<608&&hAt(ex, ez)>1.5)edge.push({x:ex, z:ez, h:0, y:hAt(ex, ez)+0.7, r:ri*sg, s:1.60}); });
-  }  edge.forEach(function (p){p.sy = p.s*1.15; }); addInst(bushGeometry(), '#473', edge, 0, 'Bushes', ['#9ACD4E', '#C9D86A', '#7FB84A', '#5C9438']); addInst(mergeGeo([
+  }  edge.forEach(function (p){p.sy = p.s*1.15; }); addInst(bushGeometry(), '#473', edge, 0, 'Bushes', ['#7FB84A', '#A8BE5A', '#7FB84A', '#5C9438']); addInst(mergeGeo([
   {geo:cylinderGeo(0.30, 0.42, 1.55, 6), color:'#CBA', y:0.78},
   {geo:cylinderGeo(0.34, 0.34, 0.16, 6), color:'#974', y:1.32},
   {geo:cylinderGeo(0.24, 0.30, 0.22, 6), color:'#DCB', y:1.62}]), '#FFF', mile, 0,
@@ -164,7 +164,7 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   mkMat({color:'#EDC', roughness:0.9, side:THREE.DoubleSide})); var holder = groupOf(); blade.position.y = 6.75; holder.add(blade); [3.4, 6.75, 10.1].forEach(function (ly){var lat = meshOf(boxGeo(2.05, 0.30, 0.22), mkMat({color:'#864', roughness:0.9})); lat.position.y = ly; holder.add(lat); });
   holder.rotation.z = bi*PI/2+0.5; holder.position.set(0, 22.5, -4.4); mill.add(holder); }mill.name = 'HarborWindmill'; group.add(mill);
   var fg = [], cr = [], bu = []; for (var fi = 0; fi<112; fi++){var fx = 252+(fi*37)%228, fz = 502+(fi*53)%178;
-  if (S.distanceToRoad(fx, fz)>7){var fs = 0.62+(fi%5)*0.24; fg.push({x:fx, z:fz, h:hAt(fx, fz), r:fi*1.7, s:fs, sy:fs*0.95}); }}addInst(bushGeometry(), '#473', fg, 0.32, 'HarborForeground', ['#9ACD4E', '#7FB84A', '#C9D86A', '#5C9438', '#7FB84A']);
+  if (S.distanceToRoad(fx, fz)>7){var fs = 0.62+(fi%5)*0.24; fg.push({x:fx, z:fz, h:hAt(fx, fz), r:fi*1.7, s:fs, sy:fs*0.95}); }}addInst(bushGeometry(), '#473', fg, 0.32, 'HarborForeground', ['#7FB84A', '#7FB84A', '#A8BE5A', '#5C9438', '#7FB84A']);
   var canyonFg = []; for (var cfi = 0; cfi<210; cfi++){var cfx = cfi%2?-636+(cfi*29)%78:-764+(cfi*31)%92, cfz = 132+(cfi*53)%216;
   if (S.distanceToRoad(cfx, cfz)>9)canyonFg.push({x:cfx, z:cfz, h:groundY(cfx, cfz, 4), r:cfi*1.31, s:1.05+(cfi%5)*0.45}); }
   canyonFg = canyonFg.filter(function (p){return slopeDiff(p.x, p.z, 4)<24; }); canyonFg.forEach(function (p){p.sy = p.s*0.70; }); addInst(softGeo(icoGeo(1.25, 1)), '#853', canyonFg, -0.55, 'CanyonForeground', ['#954', '#743', '#B75', '#68453B']);
@@ -190,8 +190,8 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   var saltParts = []; for (var sgx = 0; sgx<102; sgx++)for (var sgz = 0; sgz<82; sgz++){
   var spx = -806+sgx*1.4+(sgz%2)*.7+Math.sin(sgx*12.9+sgz*7.7)*1.05, spz = -562+sgz*1.3+Math.cos(sgx*5.3+sgz*11.1)*.95;
   if (S.distanceToRoad(spx, spz)<10)continue;
-  saltParts.push({geo:cylinderGeo(.42, .48, .03, 7), color:['#D9B57E', '#C99A58', '#B98542', '#E8D8B0'][(sgx*3+sgz)%4],
-  x:spx, y:hAt(spx, spz)-0.012+((sgx+sgz)%3)*.008, z:spz, sx:.70+((sgx*7+sgz)%5)*.11, sz:.70+((sgx+sgz*3)%5)*.11, ry:Math.sin(sgx*3.1+sgz)*1.6}); }
+  saltParts.push({geo:cylinderGeo(.66, .72, .025, 7), color:['#D9A860', '#C9934E', '#B98542', '#E0BE82'][(sgx*3+sgz)%4],
+  x:spx, y:hAt(spx, spz)-0.012+((sgx+sgz)%3)*.008, z:spz, sx:.82+((sgx*7+sgz)%5)*.10, sz:.82+((sgx+sgz*3)%5)*.10, ry:Math.sin(sgx*3.1+sgz)*1.6}); }
   var saltCrust = meshOf(mergeGeo(saltParts),
   (function(){var t=S.grainTex().clone();t.repeat.set(4,4);t.needsUpdate=true;return mkMat({vertexColors:true,map:t,roughness:.82,metalness:.02});})()); saltCrust.castShadow = false;
   group.add(saltCrust);
