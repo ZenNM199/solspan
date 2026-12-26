@@ -70,7 +70,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var f0 = pts[pts.length-2], f1 = pts[pts.length-1], fl = Math.hypot(f1.x-f0.x, f1.z-f0.z)||1;
   pts.push({x:f1.x+(f1.x-f0.x)/fl*7, z:f1.z+(f1.z-f0.z)/fl*7, h:f1.h+(f1.h-f0.h)/fl*7, dist:f1.dist+7}); }
   var pos = [], idx = [], col = [], uv = [],
-  cRoad = colorOf(kind==='shadow'?'#667':'#A97844'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#F2E3C2'),
+  cRoad = colorOf(kind==='shadow'?'#667':'#9C6C38'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#F2E3C2'),
   cDash = colorOf(kind==='shadow'?'#8FD8E8':kind==='salt'||kind==='wind'?'#63B0B8':'#FFF0C8'),
   cBand=colorOf(kind==='shadow'?'#4A505C':'#7A5630'), cTrack = colorOf(kind==='shadow'?'#363B45':'#5E3E22'), cSkirt = colorOf(kind==='shadow'?'#2C303A':'#7A5A38');
   pts.forEach(function (s, i2){var nx = pts[Math.min(pts.length-1, i2+1)], pv = pts[Math.max(0, i2-1)];
@@ -104,12 +104,12 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var g = new THREE.BufferGeometry(); setAttr(g, 'position', pos, 3);
   setAttr(g, 'color', col, 3);
   setAttr(g, 'uv', uv, 2); g.setIndex(idx); g.computeVertexNormals(); return g;
-  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#EDE4D2'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.30)':'rgba(255,252,244,.24)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = '#A98A62'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n); c.fillStyle='rgba(74,48,26,.24)'; [64,174].forEach(function(wx){c.fillRect(wx,0,18,n);}); c.fillStyle='rgba(255,244,214,.16)'; c.fillRect(118,0,20,n);
+  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#EDE4D2'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.28)':'rgba(255,252,244,.22)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = '#A98A62'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n); c.fillStyle='rgba(74,48,26,.24)'; [64,174].forEach(function(wx){c.fillRect(wx,0,18,n);}); c.fillStyle='rgba(255,244,214,.16)'; c.fillRect(118,0,20,n);
   c.strokeStyle='rgba(107,96,79,.4)';c.lineWidth=1;
   for(var e2=0;e2<=n;e2+=128){c.beginPath(); c.moveTo(0, e2); c.lineTo(36, e2);
   c.moveTo(n-36, e2+16); c.lineTo(n, e2+16); c.stroke(); }
   c.beginPath(); c.moveTo(36, 0); c.lineTo(36, n); c.moveTo(n-36, 0); c.lineTo(n-36, n); c.stroke(); }, 1, 1); }function buildRoadNetwork(scene){var group = groupOf(); group.name = 'SunRingRoads';
-  var rt = roadTex(); var mat = mkMat({map:rt, bumpMap:rt, bumpScale:.05,roughness:.95, metalness:0.02, vertexColors:true, side:THREE.DoubleSide, polygonOffset:true,
+  var rt = roadTex(); var mat = mkMat({map:rt, bumpMap:rt, bumpScale:.06,roughness:.95, metalness:0.02, vertexColors:true, side:THREE.DoubleSide, polygonOffset:true,
   polygonOffsetFactor:-2, polygonOffsetUnits:-2});
   ROAD_ROUTES.forEach(function (route){var mesh = meshOf(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, route.kind==='shortcut'?0.31:0.24, route.id, route.closed),
   mat); mesh.castShadow = false; mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh); });var ring = roadSamples.sunring, posts = [];
