@@ -36,7 +36,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   z*2.2)*2.4)c = new THREE.Color(Math.max(Math.abs(heightAt(x+4, z)-h), Math.abs(heightAt(x, z+4)-h))/4>0.22?'#B99B6B':'#D6C396'); else if (h<=3.4)c = new THREE.Color('#E8D9A8'); else if (inShadow(x,
   z)&&h<16)c = new THREE.Color(P.canyonShadow).lerp(new THREE.Color(Math.floor((x+z)/9)%2?'#E0B8E8':'#241C48'), 0.80); else if (b.id==='salt'){var lakes = [[-760, -650, 70, 32.5], [-430, -760, 55, 25], [-320,
   -430, 45, 21]]; var pool = lakes.some(function (L){return Math.pow((x-L[0])/L[2], 2)+Math.pow((z-L[1])/L[3], 2)<1; });
-  c = new THREE.Color(pool?P.saltPool:P.salt).lerp(new THREE.Color('#AFCFD8'), pool?0:clamp01((h-6)/8)*0.55);
+  c = new THREE.Color(pool?P.saltPool:P.salt).lerp(new THREE.Color('#AFCFD8'), pool?0:clamp01((h-6)/8)*0.55); if (!pool)c.lerp(new THREE.Color(Math.abs(hashNoise(x*1.7, z*1.7))>0.72?'#93AEA8':'#EFE6D2'), 0.62);
   }else if (b.id==='canyon')c = new THREE.Color(h>55?P.canyonTerrace:P.canyonWall).lerp(new THREE.Color(Math.floor(h/6)%2?'#F2C078':'#8A3B22'), 0.42);
   else if (b.id==='ridge')c = new THREE.Color(h>82?'#B8A888':'#2F7A38');
   else if (b.id==='caldera')c = new THREE.Color(Math.floor(h/16)%2===0?'#3E4454':'#252B38').lerp(new THREE.Color(P.brass), h>122?0.3:0.06);
@@ -46,7 +46,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   cv.width = cv.height = size; draw(cv.getContext('2d'), size); var t = new THREE.CanvasTexture(cv);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
   }function grainTex(){return canvasTex(256, function (c, n){c.fillStyle = '#F6F1E6'; c.fillRect(0, 0, n, n); for (var i = 0; i<90; i++){var x = (i*73)%n, y = (i*149)%n, r = 18+(i*29)%31; var g = c.createRadialGradient(x, y, 0, x, y, r); var a = 0.04+(i%4)*0.01; g.addColorStop(0, i%2?'rgba(96,72,40,'+a+')':'rgba(255,255,255,'+a+')'); g.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }c.strokeStyle = 'rgba(90,64,36,0.06)'; c.lineWidth = 5; for (var k = -n; k<n*2; k+=34){c.beginPath(); c.moveTo(k, 0); c.bezierCurveTo(k+34, 80, k-28, 176, k+14, n); c.stroke(); }}, 118, 118);
-  }function waterTex(){return canvasTex(256, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#1F7FA3'); g.addColorStop(0.55, '#278DAD'); g.addColorStop(1, '#2F9EB8'); c.fillStyle = g; c.fillRect(0, 0, n, n); for (var i = 0; i<130; i++){var y = (i*37)%n, x = (i*91)%n, w = 18+(i%5)*9; c.strokeStyle = 'rgba(188,232,242,0.07)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-3, x+w, y); c.stroke(); }}, 72, 72);
+  }function waterTex(){return canvasTex(256, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#176B8C'); g.addColorStop(0.55, '#1F82A0'); g.addColorStop(1, '#2A93AC'); for (var j = 0; j<26; j++){var px = (j*83)%n, py = (j*131)%n, pr = 34+(j%5)*17; var pg = c.createRadialGradient(px, py, 0, px, py, pr); pg.addColorStop(0, j%2?'rgba(8,62,88,0.38)':'rgba(165,228,238,0.30)'); pg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = pg; c.beginPath(); c.arc(px, py, pr, 0, 7); c.fill(); } c.fillStyle = g; c.fillRect(0, 0, n, n); for (var i = 0; i<130; i++){var y = (i*37)%n, x = (i*91)%n, w = 18+(i%5)*9; c.strokeStyle = 'rgba(215,246,250,0.28)'; c.lineWidth = 4; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-3, x+w, y); c.stroke(); }}, 55, 55);
   }S.canvasTex = canvasTex; function buildTerrainMesh(scene){var seg = 216, size = SOLSPAN_CONFIG.worldSize;
   var geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI/2); var pos = geo.attributes.position,
   colors = new Float32Array(pos.count*3); for (var i = 0; i<pos.count; i++){var x = pos.getX(i), z = pos.getZ(i), h = heightAt(x, z);
@@ -54,7 +54,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   new THREE.BufferAttribute(colors, 3)); geo.computeVertexNormals(); var mesh = new THREE.Mesh(geo,
   new THREE.MeshLambertMaterial({vertexColors:true, flatShading:false, map:grainTex()})); mesh.name = 'SolspanIslandTerrain2400m';
   mesh.receiveShadow = true; scene.add(mesh); return mesh; }function buildOceanMesh(scene){var geo = new THREE.PlaneGeometry(5200, 5200, 1,
-  1); geo.rotateX(-Math.PI/2); var mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({map:waterTex(), shininess:48, specular:0x8A7A52,
+  1); geo.rotateX(-Math.PI/2); var mesh = new THREE.Mesh(geo, new THREE.MeshPhongMaterial({color:'#A8CBD2', map:waterTex(), shininess:48, specular:0x8A7A52,
   transparent:true, opacity:0.98})); mesh.position.y = 0; mesh.name = 'Sea'; scene.add(mesh); return mesh;
   }function buildSkyDome(scene){var geo = new THREE.SphereGeometry(3400, 24, 14); var mat = new THREE.ShaderMaterial({side:THREE.BackSide,
   depthWrite:false, fog:false, uniforms:{zenith:{value:new THREE.Color(SOLSPAN_CONFIG.palette.skyZenith)},

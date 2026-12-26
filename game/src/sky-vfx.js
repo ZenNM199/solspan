@@ -13,11 +13,11 @@ var skyVfxState = {clouds:null, sun:null, halos:[], beams:[], dust:[], dustIndex
   for (var j = 0; j<puffs; j++){var pr = 15+rnd()*19; parts.push({geo:new THREE.IcosahedronGeometry(pr, 1),
   color:j===puffs-1?'#EFE3D2':'#FFF7EA', x:cx+(j-(puffs-1)/2)*pr*1.15, y:cy+(rnd()-0.5)*12, z:cz+(rnd()-0.5)*36, ry:rnd()*Math.PI,
   sy:0.55}); }}var mesh = new THREE.Mesh(mergeColoredGeometries(parts), new THREE.MeshLambertMaterial({vertexColors:true, flatShading:false, transparent:true, opacity:0.96})); mesh.name = 'StylizedCloudLayer16'; scene.add(mesh); skyVfxState.clouds = mesh; return mesh;
-  }function buildSunDisc(scene){var az = -38*Math.PI/180, el = 24*Math.PI/180, dist = 2100;
+  }function buildSunDisc(scene){var az = 16*Math.PI/180, el = 26*Math.PI/180, dist = 2100;
   var dir = new THREE.Vector3(Math.sin(az)*Math.cos(el), Math.sin(el), -Math.cos(az)*Math.cos(el)); var group = new THREE.Group();
   group.name = 'SunDisc'; group.position.copy(dir).multiplyScalar(dist); group.lookAt(0, 0, 0);
-  var disc = new THREE.Mesh(new THREE.CircleGeometry(36, 36), new THREE.MeshBasicMaterial({color:'#FFF6DC', fog:false, depthWrite:false}));
-  disc.name = 'SunDisc36m'; group.add(disc); [[55, 0.25], [95, 0.10]].forEach(function (h){var halo = new THREE.Mesh(new THREE.CircleGeometry(h[0], 36), new THREE.MeshBasicMaterial({color:'#FFE2A8',
+  var disc = new THREE.Mesh(new THREE.CircleGeometry(48, 36), new THREE.MeshBasicMaterial({color:'#FFF6DC', fog:false, depthWrite:false}));
+  disc.name = 'SunDisc36m'; group.add(disc); [[90, 0.18], [150, 0.07]].forEach(function (h){var halo = new THREE.Mesh(new THREE.CircleGeometry(h[0], 36), new THREE.MeshBasicMaterial({color:'#FFE2A8',
   transparent:true, opacity:h[1], blending:THREE.AdditiveBlending, fog:false, depthWrite:false})); halo.position.z = -2; group.add(halo);
   skyVfxState.halos.push(halo); }); scene.add(group); skyVfxState.sun = group; return group;
   }function buildStylizedSkyDome(scene){var dome = window.SOLSPAN.buildSkyDome(scene); buildCloudLayer(scene); buildSunDisc(scene);
@@ -38,8 +38,8 @@ var skyVfxState = {clouds:null, sun:null, halos:[], beams:[], dust:[], dustIndex
   if (skyVfxState.clouds)skyVfxState.clouds.rotation.y = time*0.0016; skyVfxState.thermals.forEach(function (m,
   i){m.material.opacity = 0.68+Math.sin(time*3+i)*0.18; }); skyVfxState.dust.forEach(function (p){if (p.life>0){p.life-=0.022;
   p.mesh.position.y+=0.05; p.mesh.scale.multiplyScalar(1.035); p.mesh.material.opacity = Math.max(0, p.life*0.16);
-  if (p.life<=0)p.mesh.visible = false; }}); }function updateSkyLighting(dusk){if (skyVfxState.sun){var az = (-38-dusk*26)*Math.PI/180,
-  el = (24-dusk*17)*Math.PI/180; skyVfxState.sun.position.set(Math.sin(az)*Math.cos(el)*2100, Math.sin(el)*2100,
+  if (p.life<=0)p.mesh.visible = false; }}); }function updateSkyLighting(dusk){if (skyVfxState.sun){var az = (16-dusk*20)*Math.PI/180,
+  el = (26-dusk*16)*Math.PI/180; skyVfxState.sun.position.set(Math.sin(az)*Math.cos(el)*2100, Math.sin(el)*2100,
   -Math.cos(az)*Math.cos(el)*2100); skyVfxState.sun.lookAt(0, 0, 0);
   }if (skyVfxState.clouds){skyVfxState.clouds.material.color.set('#FFFFFF').lerp(new THREE.Color('#F7B98A'), dusk*0.75);
   }skyVfxState.halos.forEach(function (h, i){h.material.opacity = (i?0.10:0.25)*(1+dusk*0.5); }); }function spawnDustBurst(scene, x, y,

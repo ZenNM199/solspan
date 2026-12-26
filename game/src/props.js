@@ -68,11 +68,11 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   1.7]].map(function (b){return{x:b[0], z:b[1], h:0, y:0.25, r:b[2], s:b[3]*0.55}; }); group.add(instanced(boatGeo, '#FFFFFF', boats, 0,
   'Boats')); total+=boats.length; var tentGeo = S.mergeColoredGeometries([{geo:new THREE.BoxGeometry(5.4, 2.6, 5.4), color:'#FFF3DC',
   y:1.3}, {geo:new THREE.ConeGeometry(4.6, 3.4, 4), color:'#FFFFFF', y:4.3, ry:Math.PI/4}, {geo:new THREE.CylinderGeometry(0.12, 0.12, 2.2,
-  5), color:'#7A4A26', y:6.8}, {geo:new THREE.ConeGeometry(0.9, 1.8, 3), color:'#FFD859', y:7.4, x:0.8, sx:0.18}]);
+  5), color:'#7A4A26', y:6.8}, {geo:new THREE.ConeGeometry(0.9, 1.8, 3), color:'#E8C996', y:7.4, x:0.8, sx:0.18}]);
   var tents = scatterPoints(30, function (x, z){var d = S.distanceToRoad(x, z); return d>17&&d<52; }, 424242, [395, 580, 430, 625]);
   tents.forEach(function (p){p.s*=1.40; }); [[387, 591, 1.2], [400, 568, 1.25], [414, 544, 1.2], [428, 520,
   1.15]].forEach(function (p){tents.push({x:p[0], z:p[1], h:hAt(p[0], p[1]), r:0.5, s:p[2]}); }); group.add(instanced(tentGeo, '#FFFFFF',
-  tents, 0, 'Tents', ['#E48A3A', '#F6EBD6', '#C65B3C', '#3B6D8C', '#EFE0C4', '#D9A05B'])); total+=tents.length;
+  tents, 0, 'Tents', ['#CBB28A', '#F6EBD6', '#C9A184', '#8FA8B8', '#EFE0C4', '#B7C3C9'])); total+=tents.length;
   var umbGeo = S.mergeColoredGeometries([{geo:new THREE.CylinderGeometry(0.14, 0.18, 7.5, 6), color:'#7A4A26', y:3.75},
   {geo:new THREE.ConeGeometry(5.2, 1.9, 9), color:'#FFFFFF', y:7.9}]); var umbs = [[392, 586], [407, 561], [422, 537], [437, 513], [380,
   598]].map(function (p){return{x:p[0], z:p[1], h:hAt(p[0], p[1]), r:0.4, s:0.90}; }); group.add(instanced(umbGeo, '#FFFFFF', umbs, 0,
@@ -108,10 +108,10 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   canyonFg = canyonFg.filter(function (p){return slopeDiff(p.x, p.z, 4)<24; }); canyonFg.forEach(function (p){p.sy = p.s*0.70; }); group.add(instanced(softGeo(new THREE.IcosahedronGeometry(1.25, 1)), '#8A5A3A', canyonFg, -0.55, 'CanyonForeground', ['#8A5A3A', '#B07A4B', '#C99A5B', '#5B8D3E', '#7E7868', '#A88A62'])); total+=canyonFg.length;
   var canyonSpires = []; for (var csi = 0; csi<202; csi++){var csx = -628+(csi*23)%76, csz = 178+(csi*41)%168;
   if (S.distanceToRoad(csx, csz)>11)canyonSpires.push({x:csx, z:csz, h:hAt(csx, csz), y:groundY(csx, csz, 4)+0.6, r:csi*0.9,
-  s:1, sx:2.1+(csi%3)*0.7, sy:3.0+(csi%4)*0.7, sz:2.1+(csi%3)*0.7}); }
-  var spireGeo = S.mergeColoredGeometries([0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k){return{geo:new THREE.OctahedronGeometry(0.62-(k%3)*0.12, 0), color:k%2?'#8A5A3A':'#FFFFFF', x:(k%3-1)*0.75, z:((k/3|0)-1)*0.7, y:-0.6+(k%3)*0.55, sx:1.15, sy:1.7, sz:1.15, ry:k*0.8, rz:(k%3-1)*0.22}; }));
-  for (var sfi = 0; sfi<20; sfi++){var sfx = -606+(sfi*17)%52, sfz = 238+(sfi*23)%58; canyonSpires.push({x:sfx, z:sfz, h:groundY(sfx, sfz, 3), y:groundY(sfx, sfz, 3)+0.4, r:sfi*1.3, s:1, sx:1.5+(sfi%3)*0.5, sy:2.4+(sfi%4)*0.6, sz:1.5+(sfi%3)*0.5}); } canyonSpires = canyonSpires.filter(function (p){return slopeDiff(p.x, p.z, 4)<24; }); group.add(instanced(spireGeo, '#7CD4EC', canyonSpires, 0, 'CanyonCrystalSpires',
-  ['#38E8FF', '#FFD859', '#FF8A3D', '#F2E2C4', '#3B8B59', '#E0B8E8'])); total+=canyonSpires.length;
+  s:1, sx:2.1+(csi%3)*0.7, sy:2.3+(csi%4)*0.5, sz:2.1+(csi%3)*0.7}); }
+  var spireGeo = S.mergeColoredGeometries([0, 1, 2, 3, 4, 5, 6, 7, 8].map(function (k){return{geo:softGeo(new THREE.OctahedronGeometry(0.62-(k%3)*0.12, 1)), color:k%2?'#8A5A3A':'#FFFFFF', x:(k%3-1)*0.75, z:((k/3|0)-1)*0.7, y:-0.6+(k%3)*0.55, sx:1.3, sy:1.35, sz:1.3, ry:k*0.8, rz:(k%3-1)*0.22}; }));
+  for (var sfi = 0; sfi<20; sfi++){var sfx = -606+(sfi*17)%52, sfz = 238+(sfi*23)%58; canyonSpires.push({x:sfx, z:sfz, h:groundY(sfx, sfz, 3), y:groundY(sfx, sfz, 3)+0.4, r:sfi*1.3, s:1, sx:1.5+(sfi%3)*0.5, sy:1.9+(sfi%4)*0.45, sz:1.5+(sfi%3)*0.5}); } canyonSpires = canyonSpires.filter(function (p){return slopeDiff(p.x, p.z, 4)<24; }); group.add(instanced(spireGeo, '#7CD4EC', canyonSpires, 0, 'CanyonCrystalSpires',
+  ['#7FC4C9', '#D9B96A', '#C98A5B', '#E8DCC2', '#6E9A6B', '#C9B8C9'])); total+=canyonSpires.length;
   for (var ci2 = 0; ci2<44; ci2++){var cx2 = -790+(ci2*47)%190, cz2 = -560+(ci2*61)%150;
   if (cx2>-770&&cx2<-670&&cz2>-560&&cz2<-440)cz2+=6; cr.push({x:cx2, z:cz2, h:hAt(cx2, cz2), r:ci2, s:0.32+(ci2%3)*0.18}); }group.add(instanced(new THREE.OctahedronGeometry(0.9, 0),
   '#EAF6F8', cr, 0.7, 'SaltCrystals', ['#FFFFFF', '#AFCFD8', '#7CD4EC']));
@@ -122,7 +122,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   }function buildNpcSurveyors(){var group = new THREE.Group(); group.name = 'NpcSurveyors';
   var npcRobePts = [[0.42, 0], [0.40, 0.25], [0.24, 0.62], [0.28, 0.88], [0.18, 1.05]].map(function (q){return new THREE.Vector2(q[0], q[1]); });
   var robeGeo = S.mergeColoredGeometries([{geo:new THREE.LatheGeometry(npcRobePts, 12), color:'#C4502E', y:0.35},
-  {geo:new THREE.CylinderGeometry(0.3, 0.24, 0.28, 10), color:'#F2E2C4', y:1.28}, {geo:new THREE.CylinderGeometry(0.09, 0.11, 0.72, 7), color:'#C4502E', x:-0.36, y:1.02, rz:0.45}, {geo:new THREE.CylinderGeometry(0.09, 0.11, 0.72, 7), color:'#C4502E', x:0.36, y:1.02, rz:-0.45}, {geo:new THREE.BoxGeometry(0.24, 0.07, 0.85), color:'#D84B2A', x:0.06, y:1.34, z:0.48, ry:0.18}]);
+  {geo:new THREE.CylinderGeometry(0.3, 0.24, 0.28, 10), color:'#F2E2C4', y:1.28}, {geo:new THREE.CylinderGeometry(0.09, 0.11, 0.72, 7), color:'#C4502E', x:-0.34, y:1.0, rz:0.18}, {geo:new THREE.CylinderGeometry(0.09, 0.11, 0.72, 7), color:'#C4502E', x:0.34, y:1.0, rz:-0.18}, {geo:new THREE.CylinderGeometry(0.03, 0.13, 0.55, 8), color:'#C4502E', x:0.05, y:1.32, z:0.38, rx:Math.PI/2.4, ry:0.15}]);
   var npcHatPts = [[0.01, 0.20], [0.24, 0.19], [0.38, 0.10], [0.46, 0.0], [0.48, -0.05]].map(function (q){return new THREE.Vector2(q[0], q[1]); });
   var headGeo = S.mergeColoredGeometries([{geo:new THREE.SphereGeometry(0.24, 12, 10), color:'#E8B892', y:1.58},
   {geo:new THREE.LatheGeometry(npcHatPts, 16), color:'#DEC078', y:1.72}, {geo:new THREE.SphereGeometry(0.28, 12, 9), color:'#DEC078', y:1.86, sy:0.62}, {geo:new THREE.CylinderGeometry(0.035, 0.035, 1.8, 5),
