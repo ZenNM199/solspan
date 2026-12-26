@@ -8,37 +8,37 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(new THREE.CircleGeometry(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -Math.PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.30,.42],[.23,.60],[.16,.78],[.15,.92],[.20,1.10],[.23,1.27],[.12,1.37]]), coat);
+  var robe = add(lathe([[.34,.40],[.24,.58],[.15,.78],[.14,.92],[.21,1.10],[.26,1.27],[.13,1.37]]), coat);
   add(cylinderGeo(0.202, 0.205, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
-  robe.scale.z = .84; var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
+  robe.scale.z = .72; var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
   var tails = [];
-  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.19, 0.62), scarfC, tx, 0.98, 0.27);
+  [-0.07, 0.07].forEach(function (tx){var tail = add(new THREE.PlaneGeometry(0.24, 0.72), scarfC, tx, 0.98, 0.27);
   tail.material.side = THREE.DoubleSide; tail.rotation.x = 0.18; tails.push(tail); });
   var legs = [], arms = [], elbows = [];
   [-1, 1].forEach(function (sg){var leg = groupOf(); leg.position.set(sg*0.105, 0.72, 0); rig.add(leg);
-  add(cylinderGeo(0.095, 0.075, 0.60, 10), cfg.pants||'#4A3B2E', 0, -0.28, 0, leg);
-  add(boxGeo(0.13, 0.13, 0.26), '#3B2920', 0, -0.64, -0.035, leg);
+  add(cylinderGeo(0.105, 0.082, 0.60, 10), cfg.pants||'#4A3B2E', 0, -0.28, 0, leg);
+  add(boxGeo(0.15, 0.14, 0.30), '#3B2920', 0, -0.64, -0.035, leg);
   add(sphereGeo(0.055, 8, 6), '#3B2920', 0, -0.66, -0.12, leg); legs.push(leg);
-  var arm = groupOf(); arm.position.set(sg*0.24, 1.26, 0); rig.add(arm);
-  add(sphereGeo(0.105, 10, 8), coat, 0, 0, 0, arm);
-  add(cylinderGeo(0.092, 0.070, 0.28, 10), coat, 0, -0.14, 0, arm);
+  var arm = groupOf(); arm.position.set(sg*0.26, 1.26, 0); rig.add(arm);
+  add(sphereGeo(0.118, 10, 8), coat, 0, 0, 0, arm);
+  add(cylinderGeo(0.104, 0.078, 0.28, 10), coat, 0, -0.14, 0, arm);
   var elbow = groupOf(); elbow.position.y = -0.28; arm.add(elbow);
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
-  add(cylinderGeo(0.072, 0.056, 0.26, 10), coat, 0, -0.13, 0, elbow);
-  add(sphereGeo(0.048, 8, 8), '#4A3528', 0, -0.28, 0, elbow);
-  arm.rotation.z=sg*.22;elbow.rotation.x=.34; arms.push(arm); elbows.push(elbow); });
+  add(cylinderGeo(0.082, 0.062, 0.26, 10), coat, 0, -0.13, 0, elbow);
+  add(sphereGeo(0.060, 8, 8), '#C98A5E', 0, -0.28, 0, elbow);
+  arm.rotation.z=sg*.16;elbow.rotation.x=.58; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
   var head = add(sphereGeo(0.185, 18, 14), '#B87A4E', 0, 1.53, 0);
   head.scale.set(0.92, 1.08, 0.96);
-  var hair = add(sphereGeo(.165,12,9),'#432',0,1.56,.055);
+  var hair = add(sphereGeo(.172,12,9),'#321',0,1.57,.075);
   hair.scale.set(0.94, 0.82, 0.96);
   add(cylinderGeo(0.132, 0.132, 0.03, 14), '#3D2B22', 0, 1.54, 0);
   [-0.046, 0.046].forEach(function (lx){
-  var ring = add(torusGeo(.074,.019,6,16),'#DA5', lx, 1.54, -0.135);
-  var lens = add(new THREE.CircleGeometry(.066,16),'#144', lx, 1.54, -0.138);
+  var ring = add(torusGeo(.080,.022,6,16),'#FC6', lx, 1.54, -0.148);
+  var lens = add(new THREE.CircleGeometry(.070,16),'#2BC', lx, 1.54, -0.152);
   lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
-  var hat = add(lathe([[.27,1.60],[.25,1.63],[.15,1.66],[.13,1.79],[.06,1.85],[.001,1.86]], 24),
+  var hat = add(lathe([[.31,1.60],[.28,1.63],[.16,1.66],[.14,1.78],[.07,1.84],[.001,1.85]], 24),
   cfg.hat||'#D4B983');
   if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
   add(cylinderGeo(0.148, 0.148, 0.05, 14), scarfC, 0, 1.65, 0);
@@ -63,18 +63,18 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   rig.name = 'Surveyor';
   var glider = groupOf(); glider.name = 'SolarGliderWings';
   var pos = [], col = [], idx = [], vi = 0;
-  [-1, 1].forEach(function (sg){var cols = ['#EDE0C6', '#C04F33', '#D89B3B'];
+  [-1, 1].forEach(function (sg){var cols = ['#F2E3C2', '#D95F33', '#2E8A9A'];
   for (var k = 0; k<3; k++){var x0 = sg*(0.12+k*0.92), x1 = sg*(1.04+k*0.92);
-  var y0 = 0.10+k*0.13, y1 = 0.23+k*0.13, zf = -0.62+k*0.30, zb = 0.55+k*0.16;
-  pos.push(0, 0.08, -0.72, x0, y0, zf, x0, y0, zb, x1, y1, zf+0.30, x1, y1, zb+0.16);
+  var y0 = 0.06+k*0.18, y1 = 0.24+k*0.18, zf = -0.88+k*0.44, zb = 0.74-k*0.10;
+  pos.push(0, 0.08, -0.72, x0, y0, zf, x0, y0, zb, x1, y1, zf+0.44, x1, y1, zb-0.10);
   var c = colorOf(cols[k]);
   for (var q = 0; q<5; q++)col.push(c.r, c.g, c.b);
   if (sg>0)idx.push(vi, vi+1, vi+3, vi+1, vi+2, vi+4, vi+1, vi+4, vi+3);
   else idx.push(vi, vi+3, vi+1, vi+1, vi+4, vi+2, vi+1, vi+3, vi+4);
   vi+=5; }
-  var rib = part(cylinderGeo(0.035, 0.045, 2.9, 6), '#4E3524', sg*1.45, 0.22, -0.08);
+  var rib = part(cylinderGeo(0.050, 0.058, 2.9, 6), '#4E3524', sg*1.45, 0.22, -0.08);
   rib.rotation.z = sg*(Math.PI/2-0.14); rib.rotation.y = -sg*0.30; glider.add(rib);
-  var streamer = part(new THREE.PlaneGeometry(0.16, 0.85), '#C04F33', sg*2.85, 0.28, 0.85);
+  var streamer = part(new THREE.PlaneGeometry(0.22, 1.10), '#D95F33', sg*2.85, 0.28, 0.85);
   streamer.material.side = THREE.DoubleSide; streamer.rotation.x = 1.25; glider.add(streamer); });
   var wingGeo = new THREE.BufferGeometry();
   wingGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
@@ -82,7 +82,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   wingGeo.setIndex(idx); wingGeo.computeVertexNormals();
   var wing = meshOf(wingGeo, mkMat({vertexColors:true,
   side:THREE.DoubleSide, roughness:0.85})); wing.castShadow = true; glider.add(wing);
-  var bar = part(cylinderGeo(0.03, 0.03, 1.5, 6), '#4E3524', 0, -0.40, -0.42);
+  var bar = part(cylinderGeo(0.04, 0.04, 1.5, 6), '#4E3524', 0, -0.40, -0.42);
   bar.rotation.z = Math.PI/2; glider.add(bar);
   [-0.22, 0.22].forEach(function (sx){var st = part(cylinderGeo(0.025, 0.025, 0.78, 5),
   '#4A3222', sx, -0.34, -0.18); st.rotation.x = 0.62; glider.add(st); });

@@ -70,9 +70,9 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var f0 = pts[pts.length-2], f1 = pts[pts.length-1], fl = Math.hypot(f1.x-f0.x, f1.z-f0.z)||1;
   pts.push({x:f1.x+(f1.x-f0.x)/fl*7, z:f1.z+(f1.z-f0.z)/fl*7, h:f1.h+(f1.h-f0.h)/fl*7, dist:f1.dist+7}); }
   var pos = [], idx = [], col = [], uv = [],
-  cRoad = colorOf(kind==='shadow'?'#445':'#A8743F'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#C8BCA4'),
-  cDash = colorOf(kind==='shadow'?'#6997A0':kind==='salt'||kind==='wind'?'#63B0B8':'#D9C9A8'),
-  cBand=colorOf(kind==='shadow'?'#4A505C':'#9E6C3C'), cTrack = colorOf(kind==='shadow'?'#363B45':'#966A3E'), cSkirt = colorOf(kind==='shadow'?'#2C303A':'#7A5A38');
+  cRoad = colorOf(kind==='shadow'?'#445':'#8A5E34'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#E8DCC2'),
+  cDash = colorOf(kind==='shadow'?'#6997A0':kind==='salt'||kind==='wind'?'#63B0B8':'#FFF0C8'),
+  cBand=colorOf(kind==='shadow'?'#4A505C':'#7C5630'), cTrack = colorOf(kind==='shadow'?'#363B45':'#6E4A2A'), cSkirt = colorOf(kind==='shadow'?'#2C303A':'#7A5A38');
   pts.forEach(function (s, i2){var nx = pts[Math.min(pts.length-1, i2+1)], pv = pts[Math.max(0, i2-1)];
   var dx = nx.x-pv.x, dz = nx.z-pv.z, len = Math.hypot(dx, dz)||1; s.ox = -dz/len; s.oz = dx/len;
   s.groundMax = Math.max(renderedTerrainY(s.x-s.ox*width/2, s.z-s.oz*width/2),
@@ -87,10 +87,10 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   registerDeckSegments(pts);
   for (var i2 = 0; i2<pts.length; i2++){var s = pts[i2];
   var ox = s.ox, oz = s.oz, deckY = s.deckY;
-  var dash = Math.floor(s.dist/23)%2===0?cDash:cRoad;
+  var dash = Math.floor(s.dist/17)%2===0?cDash:cRoad;
   var band=Math.floor(s.dist/29)%2===0?cBand:cRoad,band2=Math.floor(s.dist/29)%2===0?cRoad:cBand;
   [[-width/2-0.9, cEdge, -0.35], [-width/2, cRoad, 0], [-3.6, band, 0], [-1.55, cTrack, 0], [-0.85, cRoad, 0],
-  [-0.33, dash, 0], [0.33, dash, 0], [0.85, cRoad, 0], [1.55, cTrack, 0], [3.6, band2, 0], [width/2, cRoad, 0],
+  [-0.45, dash, 0], [0.45, dash, 0], [0.85, cRoad, 0], [1.55, cTrack, 0], [3.6, band2, 0], [width/2, cRoad, 0],
   [width/2+0.9, cEdge, -0.35]].forEach(function (e){var vx = s.x+ox*e[0], vz = s.z+oz*e[0];
   pos.push(vx, deckY+e[2], vz); col.push(e[1].r, e[1].g, e[1].b); uv.push((e[0]/width)+0.5, s.dist/15); });
   [-width/2-0.9, width/2+0.9].forEach(function (e){var vx = s.x+ox*e, vz = s.z+oz*e;
@@ -104,7 +104,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
-  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#E8DFCE'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.04)':'rgba(255,252,244,.04)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = 'rgba(90,60,30,0.12)'; c.fillRect(58, 0, 28, n); c.fillRect(170, 0, 28, n); c.fillStyle = 'rgba(232,185,85,.26)'; c.beginPath(); c.moveTo(104, 52); c.lineTo(128, 24); c.lineTo(152, 52); c.lineTo(152, 76); c.lineTo(128, 50); c.lineTo(104, 76); c.closePath(); c.fill(); c.fillStyle = '#C6B9A0'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n);
+  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#E8DFCE'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.10)':'rgba(255,252,244,.10)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = 'rgba(90,60,30,0.22)'; c.fillRect(58, 0, 28, n); c.fillRect(170, 0, 28, n); c.fillStyle = 'rgba(232,185,85,.38)'; c.beginPath(); c.moveTo(104, 52); c.lineTo(128, 24); c.lineTo(152, 52); c.lineTo(152, 76); c.lineTo(128, 50); c.lineTo(104, 76); c.closePath(); c.fill(); c.fillStyle = '#D8C8A8'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n);
   c.strokeStyle='rgba(107,96,79,.4)';c.lineWidth=1;
   for(var e2=0;e2<=n;e2+=128){c.beginPath(); c.moveTo(0, e2); c.lineTo(36, e2);
   c.moveTo(n-36, e2+16); c.lineTo(n, e2+16); c.stroke(); }
