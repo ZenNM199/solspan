@@ -13,8 +13,8 @@ function createCameraController(camera){return{camera, yaw:0, pitch:0.16, orbitY
   cam.position.set(sp[0], sp[1], sp[2]); cam.lookAt(sl[0], sl[1], sl[2]);
   if (Math.abs(cam.fov-sf)>0.01){cam.fov = sf; cam.updateProjectionMatrix(); }return;
   }if (ctrl.orbitTimer>0)ctrl.orbitTimer-=dt; else {ctrl.orbitYaw*=Math.max(0, 1-dt*1.8); ctrl.orbitPitch*=Math.max(0, 1-dt*1.8);
-  }var targetYaw = state.mode==='buggy'?state.buggyYaw:state.yaw; var dy = targetYaw-ctrl.yaw; while (dy>Math.PI)dy-=Math.PI*2;
-  while (dy<-Math.PI)dy+=Math.PI*2; ctrl.yaw+=dy*Math.min(1, dt*(state.mode==='buggy'?2.4:4.5)); var yaw = ctrl.yaw+ctrl.orbitYaw;
+  }var targetYaw = state.mode==='buggy'?state.buggyYaw:state.yaw; var dy = targetYaw-ctrl.yaw; while (dy>PI)dy-=PI*2;
+  while (dy<-PI)dy+=PI*2; ctrl.yaw+=dy*Math.min(1, dt*(state.mode==='buggy'?2.4:4.5)); var yaw = ctrl.yaw+ctrl.orbitYaw;
   var dist = state.mode==='buggy'?C.buggyDist:C.footDist; var height = state.mode==='buggy'?C.buggyHeight:C.footHeight;
   var px = state.mode==='buggy'?state.buggyX:state.x; var pz = state.mode==='buggy'?state.buggyZ:state.z;
   var py = window.SOLSPAN.heightAt(px, pz); var shoulder = state.mode==='foot'?C.shoulder:0;

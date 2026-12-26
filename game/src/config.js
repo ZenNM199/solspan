@@ -7,7 +7,9 @@ window.SOLSPAN = window.SOLSPAN||{};
   mkPhong = threeFactory('Material', 'MeshPhong'), cylinderGeo = threeFactory('Geometry', 'Cylinder'),
   boxGeo = threeFactory('Geometry', 'Box'), sphereGeo = threeFactory('Geometry', 'Sphere'),
   coneGeo = threeFactory('Geometry', 'Cone'), icoGeo = threeFactory('Geometry', 'Icosahedron'),
-  torusGeo = threeFactory('Geometry', 'Torus');
+  torusGeo = threeFactory('Geometry', 'Torus'), planeGeo = threeFactory('Geometry', 'Plane'),
+  circleGeo = threeFactory('Geometry', 'Circle'), octaGeo = threeFactory('Geometry', 'Octahedron');
+  var PI = Math.PI;
   function meshOf(geo, mat){return new THREE.Mesh(geo, mat); }
   function groupOf(name){var g = new THREE.Group(); if (name)g.name = name; return g; }
   function colorOf(c){return new THREE.Color(c); }

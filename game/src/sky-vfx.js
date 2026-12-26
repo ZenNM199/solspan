@@ -1,5 +1,5 @@
 var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:[]};
-  function mergeColoredGeometries(parts){var pos = [], nor = [], col = [], uv = [];
+  function mergeGeo(parts){var pos = [], nor = [], col = [], uv = [];
   parts.forEach(function (p){var g = p.geo.index?p.geo.toNonIndexed():p.geo; var m = new THREE.Matrix4().compose(new THREE.Vector3(p.x||0,
   p.y||0, p.z||0), new THREE.Quaternion().setFromEuler(new THREE.Euler(p.rx||0, p.ry||0, p.rz||0)), new THREE.Vector3(p.sx==null?1:p.sx,
   p.sy==null?1:p.sy, p.sz==null?1:p.sz)); g.applyMatrix4(m); var pa = g.attributes.position, na = g.attributes.normal,
@@ -9,7 +9,7 @@ var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:
   uv.push(ur[0]+(ua?ua.getX(i):0)*(ur[2]-ur[0]), ur[1]+(ua?ua.getY(i):0)*(ur[3]-ur[1])); }}); var out = new THREE.BufferGeometry(); setAttr(out, 'position', pos, 3); setAttr(out, 'normal', nor, 3);
   setAttr(out, 'color', col, 3);
   setAttr(out, 'uv', uv, 2); return out;
-  }function buildSunDisc(scene){var az = 52*Math.PI/180, el = 26*Math.PI/180, dist = 2100;
+  }function buildSunDisc(scene){var az = 52*PI/180, el = 26*PI/180, dist = 2100;
   var dir = new THREE.Vector3(Math.sin(az)*Math.cos(el), Math.sin(el), -Math.cos(az)*Math.cos(el));
   var cv = document.createElement('canvas'); cv.width = cv.height = 256; var c = cv.getContext('2d');
   var g = c.createRadialGradient(128, 128, 0, 128, 128, 128);
@@ -40,26 +40,26 @@ var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:
   skyVfxState.thermals.forEach(function (m,
   i){m.material.opacity = 0.68+Math.sin(time*3+i)*0.18; }); skyVfxState.dust.forEach(function (p){if (p.life>0){p.life-=0.022;
   p.mesh.position.y+=0.05; p.mesh.scale.multiplyScalar(1.035); p.mesh.material.opacity = Math.max(0, p.life*0.16);
-  if (p.life<=0)p.mesh.visible = false; }}); }function updateSkyLighting(dusk){if (skyVfxState.sun){var az = (52-dusk*24)*Math.PI/180,
-  el = (26-dusk*16)*Math.PI/180; skyVfxState.sun.position.set(Math.sin(az)*Math.cos(el)*2100, Math.sin(el)*2100,
+  if (p.life<=0)p.mesh.visible = false; }}); }function updateSkyLighting(dusk){if (skyVfxState.sun){var az = (52-dusk*24)*PI/180,
+  el = (26-dusk*16)*PI/180; skyVfxState.sun.position.set(Math.sin(az)*Math.cos(el)*2100, Math.sin(el)*2100,
   -Math.cos(az)*Math.cos(el)*2100); skyVfxState.sun.lookAt(0, 0, 0);
   }skyVfxState.halos.forEach(function (h){h.material.opacity = 0.92-dusk*0.25; }); }function spawnDustBurst(scene, x, y,
   z){for (var i = 0; i<2; i++){var puff = skyVfxState.dust[skyVfxState.dustIndex++%24];
   if (!puff){puff = {mesh:meshOf(sphereGeo(0.65, 9, 7), mkBasic({color:'#E8C996',
   transparent:true, opacity:0.16, depthWrite:false})), life:0}; skyVfxState.dust.push(puff); scene.add(puff.mesh); }puff.mesh.castShadow = puff.mesh.receiveShadow = false; puff.life = 1;
   puff.mesh.visible = true; puff.mesh.position.set(x+(i?1.05:-1.05), y, z); puff.mesh.scale.setScalar(1);
-  puff.mesh.material.opacity = 0.16; }return 2; }exportS({mergeColoredGeometries,
+  puff.mesh.material.opacity = 0.16; }return 2; }exportS({mergeColoredGeometries:mergeGeo,
   buildStylizedSkyDome, createVolumetricSunbeam,
   updateSkyLighting, spawnDustBurst, updateSunbeamPulse});
   function buildBeamThermals(scene, lm){var parts = []; [0.52].forEach(function (u,
   i){var x = lm.x+(CFG.crown.x-lm.x)*u; var z = lm.z+(CFG.crown.z-lm.z)*u;
   parts.push({geo:torusGeo(7.5-i, 0.38, 8, 28), color:'#FFB82E', x, y:window.SOLSPAN.heightAt(x,
-  z)+20+i*9, z, rx:Math.PI/2.25}); }); var mesh = meshOf(mergeColoredGeometries(parts),
+  z)+20+i*9, z, rx:PI/2.25}); }); var mesh = meshOf(mergeGeo(parts),
   mkBasic({vertexColors:true, transparent:true, opacity:0.55, blending:THREE.AdditiveBlending, depthWrite:false}));
   mesh.name = 'BeamThermalRings_'+lm.id; scene.add(mesh); skyVfxState.thermals.push(mesh); return mesh;
   }function buildLaunchPads(scene){var parts = []; ['harbor', 'arch', 'astrolabe'].forEach(function (id){var lm = landmarkById(id),
   x = lm.x+24, z = lm.z+20, y = window.SOLSPAN.heightAt(x, z); parts.push({geo:cylinderGeo(5.2, 5.8, 0.7, 18),
   color:'#24365E', x, y:y+0.35, z}); parts.push({geo:torusGeo(3.9, 0.28, 6, 24), color:'#FFD24D', x, y:y+0.78, z,
-  rx:Math.PI/2}); }); var mesh = meshOf(mergeColoredGeometries(parts), mkLambert({vertexColors:true}));
+  rx:PI/2}); }); var mesh = meshOf(mergeGeo(parts), mkLambert({vertexColors:true}));
   mesh.name = 'SolarGliderLaunchPads3'; mesh.castShadow = mesh.receiveShadow = true; scene.add(mesh); return mesh;
   }window.SOLSPAN.buildBeamThermals = buildBeamThermals; window.SOLSPAN.buildLaunchPads = buildLaunchPads; 

@@ -26,23 +26,23 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   dc)); if (dc<70)h = lerp(h, 145, 1-smoothstep(24, 70, dc)); for (var i = 0; i<LANDMARKS.length; i++){var lm = LANDMARKS[i];
   if (lm.id==='crown')continue; var dd = Math.hypot(x-lm.x, z-lm.z); if (dd<110)h = lerp(h, lm.baseY, (1-smoothstep(38, 110, dd))*0.92);
   }return h; }function heightAt(x, z){var h = baseHeight(x, z); if (S.roadSegments&&S.roadSegments.length){var n = S.nearestRoadInfo(x, z);
-  if (n.dist<42){var w = 1-smoothstep(8, 34, n.dist); h = lerp(h, n.h, w*w*0.96); }}return h; }function terrainColor(x, z, h, map){var P = CFG.palette, c;
+  if (n.dist<42){var w = 1-smoothstep(8, 34, n.dist); h = lerp(h, n.h, w*w*0.96); }}return h; }var hAt = heightAt; function terrainColor(x, z, h, map){var P = CFG.palette, c;
   var bx = x+hashNoise(x*0.6, z*0.6)*75, bz = z+hashNoise(z*0.6, x*0.6)*75; var b = biomeAt(bx, bz);
   if (h<-0.4)c = colorOf('#4CA8A8').lerp(colorOf('#1C4E69'), clamp01(-h/14)); else if (h<=1.2+hashNoise(x*2.2,
   z*2.2)*2.4&&b.id!=='salt')c = colorOf(Math.max(Math.abs(heightAt(x+4, z)-h), Math.abs(heightAt(x, z+4)-h))/4>0.22?'#B0824F':'#D9B57E'); else if (h<=3.4&&b.id!=='salt')c = colorOf('#DB8'); else if (inShadow(x,
   z)&&h<16)c = colorOf('#5A4A52').lerp(colorOf(Math.floor((x+z)/9)%2?'#7A5A4E':'#3E3542'), 0.55); else if (b.id==='salt'){var lakes = [[-760, -650, 70, 32.5], [-430, -760, 55, 25], [-320,
   -430, 45, 21]]; var pool = lakes.some(function (L){return Math.pow((x-L[0])/L[2], 2)+Math.pow((z-L[1])/L[3], 2)<1; });
   c = colorOf(pool?P.saltPool:'#CA6');
-  if (!pool){var sd=map?170:21,gx=(x+z*.4+hashNoise(x,z)*26)/sd,gz=(z-x*.4+hashNoise(z,x)*26)/sd, fx = Math.abs(gx-Math.floor(gx)-0.5), fz = Math.abs(gz-Math.floor(gz)-0.5);
+  if (!pool){var sd=map?170:17,gx=(x+z*.4+hashNoise(x,z)*26)/sd,gz=(z-x*.4+hashNoise(z,x)*26)/sd, fx = Math.abs(gx-Math.floor(gx)-0.5), fz = Math.abs(gz-Math.floor(gz)-0.5);
   var cell = Math.sin(Math.floor(gx)*127+Math.floor(gz)*312)*43758; cell-=Math.floor(cell);
   c.lerp(colorOf(cell>.66?'#E8C88A':cell>.33?'#D9B57E':'#C9A468'), map?0.10:0.97);
-  if (Math.max(fx,fz)>(map?.48:.43))c.lerp(colorOf('#3A2210'),map?.05:.9); }
-  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf('#8A4A26').lerp(colorOf('#C47A42'),.5+.5*Math.sin(h*.30+hashNoise(x,z)*2)), 0.06);
+  if (Math.max(fx,fz)>(map?.48:.40))c.lerp(colorOf('#6E4A2E'),map?.05:.65); }
+  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf('#8A4A26').lerp(colorOf('#C47A42'),.5+.5*Math.sin(h*.22+hashNoise(x*.7,z*.7)*5)), .12+hashNoise(x*.8,z*.8)*.05);
   else if (b.id==='ridge')c = colorOf(h>82?'#C2B45E':h>48?'#6FA843':'#4C8A38');
   else if (b.id==='caldera')c = colorOf('#4A4038').lerp(colorOf('#6E5A42'),.5+.5*Math.sin(h*.34)).lerp(colorOf(P.brass), h>122?0.3:0.06);
   else c = colorOf(h>30?'#9A7A38':'#5C9438').lerp(colorOf('#356B2A'), 0.55+clamp01((h-8)/40)*0.25);
-  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf('#7A6248').lerp(colorOf('#97805E'),.5+.5*Math.sin(h*.35)), Math.min(0.08, sl/16));
-  var shade = 0.88+clamp01(h/150)*0.10+(map?0:hashNoise(x*5, z*5)*0.13+hashNoise(x*17, z*17)*0.06+Math.sin(h*0.5+hashNoise(x*2, z*2)*3)*0.004); return[Math.min(1, c.r*shade), Math.min(1,
+  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf('#7A6248').lerp(colorOf('#97805E'),.5+.5*Math.sin(h*.24+hashNoise(x,z)*4)), Math.min(0.20, sl/12));
+  var shade = 0.88+clamp01(h/150)*0.10+(map?0:hashNoise(x*5, z*5)*0.16+hashNoise(x*17, z*17)*0.08+Math.sin(h*0.5+hashNoise(x*2, z*2)*3)*0.004); return[Math.min(1, c.r*shade), Math.min(1,
   c.g*shade), Math.min(1, c.b*shade)]; }function canvasTex(size, draw, rx, ry){var cv = document.createElement('canvas');
   cv.width = cv.height = size; draw(cv.getContext('2d'), size); var t = new THREE.CanvasTexture(cv);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
@@ -56,11 +56,11 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   }
   function waterTex(){return canvasTex(512, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#3FA8C8'); g.addColorStop(0.55, '#2E86B0'); g.addColorStop(1, '#1E6A96'); c.fillStyle = g; c.fillRect(0, 0, n, n); for (var j = 0; j<80; j++){var px = (j*83)%n, py = (j*131)%n, pr = 34+(j%5)*17; var pg = c.createRadialGradient(px, py, 0, px, py, pr); pg.addColorStop(0, j%2?'rgba(8,62,88,0.20)':'rgba(220,235,232,0.16)'); pg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = pg; c.beginPath(); c.arc(px, py, pr, 0, 7); c.fill(); } for (var i = 0; i<520; i++){var y = (i*37)%n, x = (i*91)%n, w = 18+(i%5)*9; c.strokeStyle = i%4?'rgba(220,235,232,0.34)':'rgba(255,244,214,0.42)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-3, x+w, y); c.stroke(); }}, 30, 30);
   }S.canvasTex = canvasTex; S.grainTex = grainTex; function buildTerrainMesh(scene){var seg = 216, size = CFG.worldSize;
-  var geo = new THREE.PlaneGeometry(size, size, seg, seg); geo.rotateX(-Math.PI/2); var pos = geo.attributes.position,
+  var geo = planeGeo(size, size, seg, seg); geo.rotateX(-PI/2); var pos = geo.attributes.position,
   colors = new Float32Array(pos.count*3); for (var i = 0; i<pos.count; i++){var x = pos.getX(i), z = pos.getZ(i), h = heightAt(x, z);
-  pos.setY(i, h); var c = terrainColor(x, z, h); colors[i*3] = c[0]; colors[i*3+1] = c[1]; colors[i*3+2] = c[2]; }setAttr(geo, 'color', colors, 3); geo.computeVertexNormals(); var tt = grainTex().clone(); tt.repeat.set(56, 56); tt.needsUpdate = true; var mesh = meshOf(geo,
-  mkMat({vertexColors:true, map:tt, bumpMap:tt, bumpScale:0.22, roughness:0.97})); mesh.name = 'SolspanIslandTerrain2400m';
-  mesh.castShadow = false; mesh.receiveShadow = true; scene.add(mesh); return mesh; }function buildOceanMesh(scene){var geo = new THREE.PlaneGeometry(5200, 5200, 160, 160); geo.rotateX(-Math.PI/2); var op = geo.attributes.position, oc = new Float32Array(op.count*3); for (var oi = 0; oi<op.count; oi++){var oh = baseHeight(op.getX(oi), op.getZ(oi)); var occ = colorOf('#E8F0EE').lerp(colorOf('#3FA8BC'), clamp01(-oh/4)).lerp(colorOf('#1C4E69'), clamp01((-oh-4)/14)); oc[oi*3] = occ.r; oc[oi*3+1] = occ.g; oc[oi*3+2] = occ.b; }setAttr(geo, 'color', oc, 3); var wt = waterTex(); var mesh = meshOf(geo, mkMat({vertexColors:true, map:wt, bumpMap:wt, bumpScale:0.9, roughness:0.18, metalness:0.12, envMapIntensity:1.1, transparent:true, opacity:0.98})); mesh.position.y = 0; mesh.name = 'Sea'; mesh.castShadow = mesh.receiveShadow = false; scene.add(mesh); return mesh;
+  pos.setY(i, h); var c = terrainColor(x, z, h); colors[i*3] = c[0]; colors[i*3+1] = c[1]; colors[i*3+2] = c[2]; }setAttr(geo, 'color', colors, 3); geo.computeVertexNormals(); var tt = grainTex().clone(); tt.repeat.set(36, 36); tt.needsUpdate = true; var mesh = meshOf(geo,
+  mkMat({vertexColors:true, map:tt, bumpMap:tt, bumpScale:0.05, roughness:0.97})); mesh.name = 'SolspanIslandTerrain2400m';
+  mesh.castShadow = false; mesh.receiveShadow = true; scene.add(mesh); return mesh; }function buildOceanMesh(scene){var geo = planeGeo(5200, 5200, 160, 160); geo.rotateX(-PI/2); var op = geo.attributes.position, oc = new Float32Array(op.count*3); for (var oi = 0; oi<op.count; oi++){var oh = baseHeight(op.getX(oi), op.getZ(oi)); var occ = colorOf('#E8F0EE').lerp(colorOf('#3FA8BC'), clamp01(-oh/4)).lerp(colorOf('#1C4E69'), clamp01((-oh-4)/14)); oc[oi*3] = occ.r; oc[oi*3+1] = occ.g; oc[oi*3+2] = occ.b; }setAttr(geo, 'color', oc, 3); var wt = waterTex(); var mesh = meshOf(geo, mkMat({vertexColors:true, map:wt, bumpMap:wt, bumpScale:0.9, roughness:0.18, metalness:0.12, envMapIntensity:1.1, transparent:true, opacity:0.98})); mesh.position.y = 0; mesh.name = 'Sea'; mesh.castShadow = mesh.receiveShadow = false; scene.add(mesh); return mesh;
   }function buildSkyDome(scene){var cv=document.createElement('canvas');cv.width=1024;cv.height=512;var c=cv.getContext('2d');var g=c.createLinearGradient(0,0,0,512);[[0,'#1F5FA8'],[.38,'#4E8AC4'],[.66,'#9FC4DC'],[1,'#F0C890']].forEach(function(q){g.addColorStop(q[0],q[1]);});c.fillStyle=g;c.fillRect(0,0,1024,512);
   var seed=11,rnd=function(){seed=seed*16807%2147483647;return seed/2147483647;};
   for(var i=0;i<48;i++){var x=rnd()*1024,y=138+Math.sqrt(rnd())*104,s=.3+rnd()*.36;
