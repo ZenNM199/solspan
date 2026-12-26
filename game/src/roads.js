@@ -104,12 +104,12 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
   g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
   g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); return g;
-  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#E8DFCE'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.10)':'rgba(255,252,244,.10)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = 'rgba(90,60,30,0.22)'; c.fillRect(58, 0, 28, n); c.fillRect(170, 0, 28, n); c.fillStyle = 'rgba(232,185,85,.38)'; c.beginPath(); c.moveTo(104, 52); c.lineTo(128, 24); c.lineTo(152, 52); c.lineTo(152, 76); c.lineTo(128, 50); c.lineTo(104, 76); c.closePath(); c.fill(); c.fillStyle = '#D8C8A8'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n);
+  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#E8DFCE'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.10)':'rgba(255,252,244,.10)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = 'rgba(90,60,30,0.34)'; c.fillRect(58, 0, 28, n); c.fillRect(170, 0, 28, n); c.fillStyle = 'rgba(232,185,85,.50)'; c.beginPath(); c.moveTo(104, 52); c.lineTo(128, 24); c.lineTo(152, 52); c.lineTo(152, 76); c.lineTo(128, 50); c.lineTo(104, 76); c.closePath(); c.fill(); c.fillStyle = '#D8C8A8'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n);
   c.strokeStyle='rgba(107,96,79,.4)';c.lineWidth=1;
   for(var e2=0;e2<=n;e2+=128){c.beginPath(); c.moveTo(0, e2); c.lineTo(36, e2);
   c.moveTo(n-36, e2+16); c.lineTo(n, e2+16); c.stroke(); }
   c.beginPath(); c.moveTo(36, 0); c.lineTo(36, n); c.moveTo(n-36, 0); c.lineTo(n-36, n); c.stroke(); }, 1, 1); }function buildRoadNetwork(scene){var group = groupOf(); group.name = 'SunRingRoads';
-  var rt = roadTex(); var mat = mkMat({map:rt, bumpMap:rt, bumpScale:.08,roughness:.95, metalness:0.02, vertexColors:true, side:THREE.DoubleSide, polygonOffset:true,
+  var rt = roadTex(); var mat = mkMat({map:rt, bumpMap:rt, bumpScale:.05,roughness:.95, metalness:0.02, vertexColors:true, side:THREE.DoubleSide, polygonOffset:true,
   polygonOffsetFactor:-2, polygonOffsetUnits:-2});
   ROAD_ROUTES.forEach(function (route){var mesh = meshOf(roadRibbonGeometry(roadSamples[route.id], ROAD_WIDTH, route.kind==='shortcut'?0.31:0.24, route.id, route.closed),
   mat); mesh.castShadow = false; mesh.receiveShadow = true; mesh.name = route.name; group.add(mesh); });var ring = roadSamples.sunring, posts = [];

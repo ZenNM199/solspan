@@ -37,12 +37,12 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   var cell = Math.sin(Math.floor(gx)*127+Math.floor(gz)*312)*43758; cell-=Math.floor(cell);
   c.lerp(colorOf(cell>.66?'#F7D08A':cell>.33?'#E09A44':'#B06A28'), map?0.10:0.97);
   if (Math.max(fx,fz)>(map?.48:.34))c.lerp(colorOf('#4A2A12'),map?.05:.92); }
-  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf(Math.floor(h/13)%3===0?'#8A4A26':Math.floor(h/13)%3===1?'#A85A2C':'#96502A'), 0.34);
+  }else if (b.id==='canyon')c = colorOf(h>55?P.canyonTerrace:P.canyonWall).lerp(colorOf(Math.floor(h/13)%3===0?'#8A4A26':Math.floor(h/13)%3===1?'#A85A2C':'#96502A'), 0.20);
   else if (b.id==='ridge')c = colorOf(h>82?'#C2B45E':h>48?'#6FA843':'#4C8A38');
   else if (b.id==='caldera')c = colorOf(Math.floor(h/16)%2===0?'#4A4038':'#33291F').lerp(colorOf(P.brass), h>122?0.3:0.06);
   else c = colorOf(h>30?'#9A7A38':'#5C9438').lerp(colorOf('#356B2A'), 0.55+clamp01((h-8)/40)*0.25);
-  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf(Math.floor(h/11)%2?'#7A6248':'#97805E'), Math.min(0.42, sl/11));
-  var shade = 0.88+clamp01(h/150)*0.10+(map?0:hashNoise(x*5, z*5)*0.055+hashNoise(x*17, z*17)*0.04+Math.sin(h*0.5+hashNoise(x*2, z*2)*3)*0.010); return[Math.min(1, c.r*shade), Math.min(1,
+  var sl = Math.abs(heightAt(x+6, z)-h)+Math.abs(heightAt(x, z+6)-h); if (sl>2.4&&h>3.4)c.lerp(colorOf(Math.floor(h/11)%2?'#7A6248':'#97805E'), Math.min(0.26, sl/11));
+  var shade = 0.88+clamp01(h/150)*0.10+(map?0:hashNoise(x*5, z*5)*0.09+hashNoise(x*17, z*17)*0.06+Math.sin(h*0.5+hashNoise(x*2, z*2)*3)*0.010); return[Math.min(1, c.r*shade), Math.min(1,
   c.g*shade), Math.min(1, c.b*shade)]; }function canvasTex(size, draw, rx, ry){var cv = document.createElement('canvas');
   cv.width = cv.height = size; draw(cv.getContext('2d'), size); var t = new THREE.CanvasTexture(cv);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, ry); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
@@ -51,7 +51,7 @@ var S = window.SOLSPAN; function clamp01(v){return Math.max(0, Math.min(1, v)); 
   var a = Math.sin(3*u+2*Math.sin(2*v))+Math.sin(5*v+3*Math.sin(3*u))+0.6*Math.sin(11*u+7*Math.sin(9*v))+0.6*Math.sin(13*v+5*Math.sin(7*u));
   var b = Math.sin(31*u+19*Math.sin(23*v))*Math.sin(37*v+17*Math.sin(29*u));
   var q = Math.sin(((x>>2)%128)*127.1+((y>>2)%128)*311.7)*43758.5; q-=Math.floor(q);
-  var t = 0.86+a*0.035+b*0.034+(q-0.5)*0.08, k = (y*n+x)*4;
+  var t = 0.86+a*0.055+b*0.05+(q-0.5)*0.08, k = (y*n+x)*4;
   d[k] = 255*t; d[k+1] = 248*t*(0.97+a*0.012); d[k+2] = 232*t*(0.94-a*0.015); d[k+3] = 255; }c.putImageData(im, 0, 0); }, 140, 140));
   }
   function waterTex(){return canvasTex(512, function (c, n){var g = c.createLinearGradient(0, 0, n, n); g.addColorStop(0, '#3FA8C8'); g.addColorStop(0.55, '#2E86B0'); g.addColorStop(1, '#1E6A96'); c.fillStyle = g; c.fillRect(0, 0, n, n); for (var j = 0; j<80; j++){var px = (j*83)%n, py = (j*131)%n, pr = 34+(j%5)*17; var pg = c.createRadialGradient(px, py, 0, px, py, pr); pg.addColorStop(0, j%2?'rgba(8,62,88,0.20)':'rgba(220,235,232,0.16)'); pg.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = pg; c.beginPath(); c.arc(px, py, pr, 0, 7); c.fill(); } for (var i = 0; i<520; i++){var y = (i*37)%n, x = (i*91)%n, w = 18+(i%5)*9; c.strokeStyle = i%4?'rgba(220,235,232,0.34)':'rgba(255,244,214,0.42)'; c.lineWidth = 2; c.beginPath(); c.moveTo(x, y); c.quadraticCurveTo(x+w/2, y-3, x+w, y); c.stroke(); }}, 30, 30);

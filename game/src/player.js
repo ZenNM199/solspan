@@ -8,7 +8,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(new THREE.CircleGeometry(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -Math.PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.34,.40],[.24,.58],[.15,.78],[.14,.92],[.21,1.10],[.26,1.27],[.13,1.37]]), coat);
+  var robe = add(lathe([[.36,.38],[.22,.56],[.135,.78],[.13,.92],[.20,1.10],[.27,1.27],[.12,1.37]]), coat);
   add(cylinderGeo(0.202, 0.205, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.20);
   robe.scale.z = .72; var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
@@ -27,7 +27,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(sphereGeo(0.052, 8, 8), coat, 0, 0, 0, elbow);
   add(cylinderGeo(0.082, 0.062, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(sphereGeo(0.060, 8, 8), '#C98A5E', 0, -0.28, 0, elbow);
-  arm.rotation.z=sg*.16;elbow.rotation.x=.58; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z=sg*.22;arm.rotation.x=sg*.30;elbow.rotation.x=.62+sg*.24; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
   var head = add(sphereGeo(0.185, 18, 14), '#B87A4E', 0, 1.53, 0);
   head.scale.set(0.92, 1.08, 0.96);
@@ -38,7 +38,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ring = add(torusGeo(.080,.022,6,16),'#FC6', lx, 1.54, -0.148);
   var lens = add(new THREE.CircleGeometry(.070,16),'#2BC', lx, 1.54, -0.152);
   lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
-  var hat = add(lathe([[.31,1.60],[.28,1.63],[.16,1.66],[.14,1.78],[.07,1.84],[.001,1.85]], 24),
+  var hat = add(lathe([[.27,1.60],[.24,1.64],[.15,1.67],[.135,1.80],[.06,1.86],[.001,1.87]], 24),
   cfg.hat||'#D4B983');
   if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
   add(cylinderGeo(0.148, 0.148, 0.05, 14), scarfC, 0, 1.65, 0);
@@ -63,9 +63,9 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   rig.name = 'Surveyor';
   var glider = groupOf(); glider.name = 'SolarGliderWings';
   var pos = [], col = [], idx = [], vi = 0;
-  [-1, 1].forEach(function (sg){var cols = ['#F2E3C2', '#D95F33', '#2E8A9A'];
+  [-1, 1].forEach(function (sg){var cols=['#F2E3C2','#E8A34E','#F2E3C2'];
   for (var k = 0; k<3; k++){var x0 = sg*(0.12+k*0.92), x1 = sg*(1.04+k*0.92);
-  var y0 = 0.06+k*0.18, y1 = 0.24+k*0.18, zf = -0.88+k*0.44, zb = 0.74-k*0.10;
+  var y0 = 0.06+k*0.18, y1 = 0.24+k*0.18, zf = -0.95+k*0.55, zb = 0.74-k*0.10;
   pos.push(0, 0.08, -0.72, x0, y0, zf, x0, y0, zb, x1, y1, zf+0.44, x1, y1, zb-0.10);
   var c = colorOf(cols[k]);
   for (var q = 0; q<5; q++)col.push(c.r, c.g, c.b);
