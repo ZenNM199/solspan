@@ -71,7 +71,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   pts.push({x:f1.x+(f1.x-f0.x)/fl*7, z:f1.z+(f1.z-f0.z)/fl*7, h:f1.h+(f1.h-f0.h)/fl*7, dist:f1.dist+7}); }
   var pos = [], idx = [], col = [], uv = [],
   cRoad = colorOf(kind==='shadow'?'#667':'#9C6C38'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#F2E3C2'),
-  cDash = colorOf(kind==='shadow'?'#8FD8E8':kind==='salt'||kind==='wind'?'#63B0B8':'#E8D9B0'),
+  cDash = colorOf(kind==='shadow'?'#7FB8C8':kind==='salt'||kind==='wind'?'#63B0B8':'#D8C49A'),
   cBand=colorOf(kind==='shadow'?'#4A505C':'#7A5630'), cTrack = colorOf(kind==='shadow'?'#363B45':'#5E3E22'), cSkirt = colorOf(kind==='shadow'?'#2C303A':'#7A5A38');
   pts.forEach(function (s, i2){var nx = pts[Math.min(pts.length-1, i2+1)], pv = pts[Math.max(0, i2-1)];
   var dx = nx.x-pv.x, dz = nx.z-pv.z, len = Math.hypot(dx, dz)||1; s.ox = -dz/len; s.oz = dx/len;
@@ -87,8 +87,8 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   registerDeckSegments(pts);
   for (var i2 = 0; i2<pts.length; i2++){var s = pts[i2];
   var ox = s.ox, oz = s.oz, deckY = s.deckY;
-  var dash = Math.floor(s.dist/9)%2===0?cDash:cRoad;
-  var band=Math.floor(s.dist/21)%2===0?cBand:cRoad,band2=Math.floor(s.dist/21)%2===0?cRoad:cBand;
+  var dash = s.dist%14<5?cDash:cRoad;
+  var band=cRoad,band2=cRoad;
   [[-width/2-0.9, cEdge, -0.35], [-width/2, cRoad, 0], [-3.6, band, 0], [-1.55, cTrack, 0], [-0.85, cRoad, 0],
   [-0.45, dash, 0], [0.45, dash, 0], [0.85, cRoad, 0], [1.55, cTrack, 0], [3.6, band2, 0], [width/2, cRoad, 0],
   [width/2+0.9, cEdge, -0.35]].forEach(function (e){var vx = s.x+ox*e[0], vz = s.z+oz*e[0];
@@ -104,7 +104,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var g = new THREE.BufferGeometry(); setAttr(g, 'position', pos, 3);
   setAttr(g, 'color', col, 3);
   setAttr(g, 'uv', uv, 2); g.setIndex(idx); g.computeVertexNormals(); return g;
-  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#EDE4D2'; c.fillRect(0, 0, n, n); for (var i = 0; i<1700; i++){c.fillStyle = i%3?'rgba(96,64,32,.07)':'rgba(255,252,244,.10)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1,1);}c.fillStyle = '#A98A62'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n); c.fillStyle='rgba(74,48,26,.32)'; [64,174].forEach(function(wx){c.fillRect(wx,0,18,n);}); c.fillStyle='rgba(255,244,214,.16)'; c.fillRect(118,0,20,n);
+  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#EDE4D2'; c.fillRect(0, 0, n, n); for (var i = 0; i<1700; i++){c.fillStyle = i%3?'rgba(96,64,32,.05)':'rgba(255,252,244,.10)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1,1);}c.fillStyle = '#A98A62'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n); c.fillStyle='rgba(74,48,26,.20)'; [64,174].forEach(function(wx){c.fillRect(wx,0,18,n);}); c.fillStyle='rgba(255,244,214,.16)'; c.fillRect(118,0,20,n);
   c.strokeStyle='rgba(107,96,79,.4)';c.lineWidth=1;
   for(var e2=0;e2<=n;e2+=128){c.beginPath(); c.moveTo(0, e2); c.lineTo(36, e2);
   c.moveTo(n-36, e2+16); c.lineTo(n, e2+16); c.stroke(); }

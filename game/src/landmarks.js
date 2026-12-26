@@ -62,11 +62,11 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function lmY(lm, f){return lm.
   P.saltPool, lm.x, lm.baseY+0.4, lm.z)); return g; }function buildMonolithBridge(lm){var g = groupOf(),
   P = CFG.palette; g.add(box(9, lm.height, 9, P.canyonWall, lm.x, lm.baseY+lm.height/2, lm.z)); g.add(box(13, 5, 13,
   P.canyonTerrace, lm.x, lm.baseY+lm.height+2, lm.z)); g.add(cone(8, 10, 4, P.basalt, lm.x, lm.baseY+lm.height+9, lm.z));
-  var deck = box(84, 2.2, 6.5, '#853', lm.x+30, lmY(lm,0.62), lm.z+18, 0.45); g.add(deck); [-28,
-  28].forEach(function (off){var arch = meshOf(torusGeo(19, 2.7, 8, 24, PI), mat('#A53'));
+  var deck = box(84, 2.2, 6.5, '#6E4A2E', lm.x+30, lmY(lm,0.62), lm.z+18, 0.45); g.add(deck); [-28,
+  28].forEach(function (off){var arch = meshOf(torusGeo(19, 2.9, 6, 18, PI), mat('#8A4A2E',{flatShading:true}));
   arch.position.set(lm.x+30+off*Math.cos(0.45), lmY(lm,0.62)-19, lm.z+18-off*Math.sin(0.45)); arch.rotation.y = 0.45;
   arch.castShadow = false; g.add(arch); [-19, 19].forEach(function (e){var px = arch.position.x+e*0.9, pz = arch.position.z-e*0.435,
-  py = hAt(px, pz); g.add(box(3.8, 82.7-py, 3.8, '#632', px, (76.7+py-6)/2, pz)); }); }); for (var wi = 0; wi<4;
+  py = hAt(px, pz); g.add(box(3.8, 82.7-py, 3.8, '#54382A', px, (76.7+py-6)/2, pz)); }); }); for (var wi = 0; wi<4;
   wi++)g.add(box(1.6, 2.6, 0.4, '#FD5', lm.x, lm.baseY+14+wi*13, lm.z+4.7)); [-30,
   30].forEach(function (off){var cable = beamBetween(new THREE.Vector3(lm.x, lmY(lm,1), lm.z),
   new THREE.Vector3(lm.x+30+off*Math.cos(0.45), lmY(lm,0.62), lm.z+18-off*Math.sin(0.45)), 0.22, '#445', 0.9);
