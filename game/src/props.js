@@ -4,7 +4,7 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   while (out.length<count&&guard++<count*60){var x = b[0]+rnd()*(b[1]-b[0]), z = b[2]+rnd()*(b[3]-b[2]); var h = hAt(x, z);
   if (h<2.2)continue; if (S.distanceToRoad(x, z)<13)continue; var nearLm = LANDMARKS.some(function (lm){return Math.hypot(x-lm.x,
   z-lm.z)<46; }); if (nearLm)continue; if (accept(x, z, h, rnd))out.push({x, z, h, r:rnd()*PI*2, s:0.5+rnd()*0.45});
-  }return out; }function groundY(x, z, r){return Math.min(hAt(x, z), hAt(x+r, z), hAt(x-r, z), hAt(x, z+r), hAt(x, z-r)); }function slopeDiff(x, z, r){var h = hAt(x, z); return Math.max(Math.abs(hAt(x+r, z)-h), Math.abs(hAt(x-r, z)-h), Math.abs(hAt(x, z+r)-h), Math.abs(hAt(x, z-r)-h)); }function softGeo(geo){var p=geo.attributes.position,n=geo.attributes.normal;for(var i=0;i<p.count;i++){var h=1+Math.sin(p.getX(i)*12.9+p.getY(i)*7.7+p.getZ(i)*5.3)*.11,x=p.getX(i)*h,y=p.getY(i)*h,z=p.getZ(i)*h,l=Math.hypot(x,y,z)||1;p.setXYZ(i,x,y,z);if(n)n.setXYZ(i,x/l,y/l,z/l);}return geo;}function atlasTex(){return S.canvasTex(512, function (c, n){var q = 256;
+  }return out; }function groundY(x, z, r){return Math.min(hAt(x, z), hAt(x+r, z), hAt(x-r, z), hAt(x, z+r), hAt(x, z-r)); }function slopeDiff(x, z, r){var h = hAt(x, z); return Math.max(Math.abs(hAt(x+r, z)-h), Math.abs(hAt(x-r, z)-h), Math.abs(hAt(x, z+r)-h), Math.abs(hAt(x, z-r)-h)); }function softGeo(geo){var p=geo.attributes.position,n=geo.attributes.normal;for(var i=0;i<p.count;i++){var h=1+Math.sin(p.getX(i)*12.9+p.getY(i)*7.7+p.getZ(i)*5.3)*.13+Math.sin(p.getX(i)*31+p.getZ(i)*23)*.045,x=p.getX(i)*h,y=p.getY(i)*h,z=p.getZ(i)*h,l=Math.hypot(x,y,z)||1;p.setXYZ(i,x,y,z);if(n)n.setXYZ(i,x/l,y/l,z/l);}return geo;}function atlasTex(){return S.canvasTex(512, function (c, n){var q = 256;
   c.fillStyle = '#EDB'; c.fillRect(0, 0, q, q);
   c.strokeStyle = '#643'; c.lineWidth = 13;
   [8, 84, 170, 248].forEach(function (x){c.beginPath(); c.moveTo(x, 0); c.lineTo(x, q); c.stroke(); });
@@ -34,9 +34,9 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   for (var i = 0; i<150; i++){var x = 6+(i*37)%244, h = 90+(i*29)%130;
   c.strokeStyle = i%3?'rgba(150,124,62,0.95)':'rgba(92,116,52,0.95)'; c.lineWidth = 3;
   c.beginPath(); c.moveTo(x, n); c.quadraticCurveTo(x+((i%5)-2)*5, n-h*0.6, x+((i%7)-3)*7, n-h); c.stroke(); } }, 1, 1); }
-  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#7FA85E';c.fillRect(0,0,n,n);for(var i=0;i<4200;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=3+(i%5)*2;c.fillStyle=i%4?'rgba(18,58,24,.78)':i%3?'rgba(92,160,52,.80)':'rgba(214,190,92,.70)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},3,3));}
+  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#B9CC96';c.fillRect(0,0,n,n);for(var i=0;i<4200;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=3+(i%5)*2;c.fillStyle=i%4?'rgba(36,86,38,.40)':i%3?'rgba(104,166,62,.38)':'rgba(226,204,110,.48)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},3,3));}
   function instanced(geo,color,points,yOff,name,colors){var vc = !!geo.attributes.color; var leaf = /Broad|Pine|Bush/.test(name); var tx = leaf?leafTex():/Houses|Tents|Umbrellas/.test(name)?atlasTex():name==='Grass'?grassTex():/Harbor|Boats/.test(name)?null:S.grainTex();var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFF':color, vertexColors:vc, flatShading:'Houses Tents Umbrellas Rocks ShoreRocks CanyonForeground'.includes(name.split('_')[0])||/HarborForeground/.test(name), roughness:0.94, metalness:0.02,
-  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.12:.04,
+  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.035:.04,
   transparent:name==='Grass', alphaTest:name==='Grass'?0.42:0, side:name==='Grass'?THREE.DoubleSide:THREE.FrontSide}), points.length); var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
   v = new THREE.Vector3(), sc = new THREE.Vector3(); points.forEach(function (p, i){e.set(p.tilt?((p.r*7)%1-0.5)*0.122:0, p.r,
   p.tilt?((p.r*13)%1-0.5)*0.122:0); q.setFromEuler(e); v.set(p.x, p.y!=null?p.y:p.h+yOff*p.s, p.z); sc.set(p.sx||p.s, p.sy||p.s,
@@ -187,11 +187,11 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   {geo:planeGeo(2.6, 1.7), color:'#FFF', y:0.85},
   {geo:planeGeo(2.6, 1.7), color:'#F2E8D8', y:0.85, ry:PI/2}]);
   addInst(grassGeo, '#FFF', grassPts, 0, 'Grass');
-  var saltParts = []; for (var sgx = 0; sgx<72; sgx++)for (var sgz = 0; sgz<58; sgz++){
-  var spx = -806+sgx*2.0+(sgz%2)*1.0+Math.sin(sgx*12.9+sgz*7.7)*.8, spz = -562+sgz*1.9+Math.cos(sgx*5.3+sgz*11.1)*.7;
+  var saltParts = []; for (var sgx = 0; sgx<102; sgx++)for (var sgz = 0; sgz<82; sgz++){
+  var spx = -806+sgx*1.4+(sgz%2)*.7+Math.sin(sgx*12.9+sgz*7.7)*.55, spz = -562+sgz*1.3+Math.cos(sgx*5.3+sgz*11.1)*.5;
   if (S.distanceToRoad(spx, spz)<10)continue;
-  saltParts.push({geo:cylinderGeo(.84, .90, .04, 7), color:['#D8A860', '#C48F42', '#AC7430', '#8F5E24'][(sgx*3+sgz)%4],
-  x:spx, y:hAt(spx, spz)-0.012, z:spz, sx:.68+((sgx*7+sgz)%5)*.12, sz:.68+((sgx+sgz*3)%5)*.12, ry:Math.sin(sgx*3.1+sgz)*1.6}); }
+  saltParts.push({geo:cylinderGeo(.62, .68, .025, 7), color:['#E2BC7C', '#D2A45A', '#BC843E', '#9E6A2E'][(sgx*3+sgz)%4],
+  x:spx, y:hAt(spx, spz)-0.012, z:spz, sx:.92+((sgx*7+sgz)%5)*.10, sz:.92+((sgx+sgz*3)%5)*.10, ry:Math.sin(sgx*3.1+sgz)*1.6}); }
   var saltCrust = meshOf(mergeGeo(saltParts),
   (function(){var t=S.grainTex().clone();t.repeat.set(4,4);t.needsUpdate=true;return mkMat({vertexColors:true,map:t,roughness:.82,metalness:.02});})()); saltCrust.castShadow = false;
   group.add(saltCrust);

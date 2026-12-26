@@ -1,4 +1,4 @@
-var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, mkMat({color, map:S.grainTex(), bumpMap:S.grainTex(), bumpScale:0.06, roughness:0.82, metalness:0.05}));
+var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, mkMat({color, map:S.grainTex(), bumpMap:S.grainTex(), bumpScale:0.02, roughness:0.82, metalness:0.05}));
   m.position.set(x, y, z); m.castShadow = true; return m; }function buildTraveler(cfg){cfg = cfg||{}; var coat = cfg.coat||'#29536E', scarfC = cfg.scarf||'#D99B3C';
   var rig = groupOf(); rig.name = 'Traveler';
   function add(geo, color, x, y, z, parent){var m = part(geo, color, x||0, y||0, z||0);
@@ -8,10 +8,10 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(circleGeo(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.205,.36],[.165,.54],[.145,.74],[.135,.90],[.19,1.08],[.25,1.24],[.20,1.34],[.105,1.40]]), coat);
+  var robe = add(lathe([[.24,.36],[.20,.48],[.16,.62],[.14,.78],[.13,.90],[.16,1.02],[.23,1.16],[.27,1.26],[.20,1.35],[.105,1.40]]), coat);
   add(cylinderGeo(0.170, 0.175, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.175);
-  robe.scale.set(1.02,1,.78);
+  robe.scale.set(1.04,1,.68);
   var collar = add(torusGeo(0.155, 0.05, 8, 18), scarfC, 0, 1.35, 0); collar.rotation.x = PI/2;
   [-1, 1].forEach(function (sg){var coatTail = add(boxGeo(0.17, 0.54, 0.035), coat, sg*0.10, 0.58, 0.19);
   coatTail.rotation.x = 0.24; coatTail.rotation.z = sg*0.09;
@@ -33,7 +33,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(cylinderGeo(0.068, 0.052, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(cylinderGeo(0.075, 0.075, 0.08, 10), scarfC, 0, -0.24, 0, elbow);
   add(sphereGeo(0.060, 8, 8), '#C98A5E', 0, -0.28, 0, elbow);
-  arm.rotation.z=sg*.14;arm.rotation.x=.10+sg*.16;elbow.rotation.x=.42+sg*.22; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z=sg*.07;arm.rotation.x=.18+sg*.24;elbow.rotation.x=.58+sg*.30; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
   var head = add(sphereGeo(0.172, 18, 14), '#B87A4E', 0, 1.54, 0);
   head.scale.set(0.90, 1.10, 0.94);
@@ -45,7 +45,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ring = add(torusGeo(.052,.014,6,16),'#FC6', lx, 1.55, -0.165);
   var lens = add(circleGeo(.040,16),'#2BC', lx, 1.55, -0.169);
   lens.material.metalness = 0.4; lens.material.roughness = 0.15; lens.material.side = THREE.DoubleSide; });
-  var hat = add(lathe([[.20,1.63],[.185,1.66],[.13,1.69],[.12,1.83],[.07,1.89],[.001,1.90]], 24),
+  var hat = add(lathe([[.17,1.63],[.16,1.66],[.11,1.69],[.10,1.84],[.055,1.90],[.001,1.91]], 24),
   cfg.hat||'#D4B983');
   hat.rotation.z=.06; if (cfg.hatScale)hat.scale.set(cfg.hatScale, 1, cfg.hatScale);
   add(cylinderGeo(0.132, 0.132, 0.05, 14), scarfC, 0, 1.66, 0);
@@ -73,12 +73,12 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   rig.name = 'Surveyor';
   var glider = groupOf(); glider.name = 'SolarGliderWings';
   var pos = [], col = [], idx = [], vi = 0;
-  [-1, 1].forEach(function (sg){var cols=['#F2B84B','#E85A24','#B83A18'];
+  [-1, 1].forEach(function (sg){var cols=['#E8A83E','#D95F24','#A83A18'];
   for (var k = 0; k<3; k++){var x0 = sg*(0.12+k*0.92), x1 = sg*(1.04+k*0.92);
   var y0 = 0.04+k*0.11, y1 = 0.15+k*0.11, zf = -0.95+k*0.55, zb = 0.74-k*0.10;
   pos.push(0, 0.14, -0.72, x0, y0+.07, zf, x0, y0, zb, x1, y1+.07, zf+0.44, x1, y1, zb-0.10);
   var c = colorOf(cols[k]);
-  for (var q = 0; q<5; q++)col.push(c.r, c.g, c.b);
+  for (var q = 0; q<5; q++)col.push(c.r*(.82+q*.09), c.g*(.82+q*.09), c.b*(.82+q*.09));
   if (sg>0)idx.push(vi, vi+1, vi+3, vi+1, vi+2, vi+4, vi+1, vi+4, vi+3);
   else idx.push(vi, vi+3, vi+1, vi+1, vi+4, vi+2, vi+1, vi+3, vi+4);
   vi+=5; }
