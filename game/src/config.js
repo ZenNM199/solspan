@@ -6,7 +6,7 @@ window.SOLSPAN = window.SOLSPAN||{}; var SOLSPAN_CONFIG = {bannerMain:'ALIGN 6 S
   canyonShadow:'#3A355C', salt:'#C9C2B2', saltPool:'#8FAEB8', ridgeGrass:'#6E8C4A', ridgePine:'#1E5941', ridgeCliff:'#EAE4D6',
   basalt:'#3E4454', brass:'#F5B82E', road:'#AE7530', roadEdge:'#B56E2C', beam:'#FFD859', beamCore:'#FFFCE6', beaconIdle:'#38E8FF',
   buggy:'#C46B33', buggyCream:'#E2D7C1', batteryLed:'#2AF5D2', robe:'#33526E', robeWhite:'#F2E2C4', sunHat:'#DEC078'},
-  light:{hemiSky:'#8BB8E8', hemiGround:'#C89B6E', hemiIntensity:0.55, sun:'#FFF0D1', sunIntensity:2.45, shadowMap:1024, shadowRadius:78},
+  light:{hemiSky:'#8BB8E8', hemiGround:'#C89B6E', hemiIntensity:0.82, sun:'#FFF0D1', sunIntensity:1.95, shadowMap:1024, shadowRadius:78},
   fogDensityDay:0.00060, buggy:{length:3.8, width:2.2, height:2.1, topSpeed:18.3, boostSpeed:24.4, limpSpeed:5, accel:5.2, brake:14,
   boostDrain:9, saltBonus:1.15, windBonus:1.4, windSeconds:3, pitchAccelDeg:3.5, pitchBrakeDeg:-4, rollMaxDeg:7, slopeHeavyDeg:18,
   slopeBlockDeg:34}, foot:{walk:6.5, sprint:11.0, accelTime:0.18, jumpVy:9.2, gravity:22, step:0.85, height:2.0,

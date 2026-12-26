@@ -4,7 +4,7 @@ var S = window.SOLSPAN; var scene, camera, renderer, sunLight, hemiLight, skyDom
   function initScene(){scene = new THREE.Scene(); scene.fog = new THREE.FogExp2(SOLSPAN_CONFIG.palette.fogDay,
   SOLSPAN_CONFIG.fogDensityDay); camera = new THREE.PerspectiveCamera(SOLSPAN_CONFIG.camera.fov, window.innerWidth/window.innerHeight, 0.1,
   6000); renderer = new THREE.WebGLRenderer({antialias:true, preserveDrawingBuffer:true}); renderer.setPixelRatio(1);
-  renderer.setSize(window.innerWidth, window.innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.04; renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.setSize(window.innerWidth, window.innerHeight); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 0.99; renderer.outputColorSpace = THREE.SRGBColorSpace;
   document.getElementById('game').appendChild(renderer.domElement); hemiLight = new THREE.HemisphereLight(SOLSPAN_CONFIG.light.hemiSky,
   SOLSPAN_CONFIG.light.hemiGround, SOLSPAN_CONFIG.light.hemiIntensity); scene.add(hemiLight);
   sunLight = new THREE.DirectionalLight(SOLSPAN_CONFIG.light.sun, SOLSPAN_CONFIG.light.sunIntensity); sunLight.castShadow = true;

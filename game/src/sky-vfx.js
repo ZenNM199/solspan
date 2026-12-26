@@ -11,7 +11,7 @@ var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:
   }function buildSunDisc(scene){var az = 52*Math.PI/180, el = 25*Math.PI/180, dist = 2100;
   var dir = new THREE.Vector3(Math.sin(az)*Math.cos(el), Math.sin(el), -Math.cos(az)*Math.cos(el)); var group = new THREE.Group();
   group.name = 'SunDisc'; group.position.copy(dir).multiplyScalar(dist); group.lookAt(0, 0, 0);
-  var disc = new THREE.Mesh(new THREE.CircleGeometry(48, 36), new THREE.MeshBasicMaterial({color:'#FFF6DC', fog:false, depthWrite:false}));
+  var disc = new THREE.Mesh(new THREE.CircleGeometry(48, 36), new THREE.MeshBasicMaterial({color:'#FFF3D6', transparent:true, opacity:0.82, fog:false, depthWrite:false}));
   disc.name = 'SunDisc36m'; group.add(disc); [[90, 0.18], [150, 0.07]].forEach(function (h){var halo = new THREE.Mesh(new THREE.CircleGeometry(h[0], 36), new THREE.MeshBasicMaterial({color:'#FFE2A8',
   transparent:true, opacity:h[1], blending:THREE.AdditiveBlending, fog:false, depthWrite:false})); halo.position.z = -2; group.add(halo);
   skyVfxState.halos.push(halo); }); scene.add(group); skyVfxState.sun = group; return group;
@@ -35,7 +35,7 @@ var skyVfxState = {sun:null, halos:[], beams:[], dust:[], dustIndex:0, thermals:
   if (p.life<=0)p.mesh.visible = false; }}); }function updateSkyLighting(dusk){if (skyVfxState.sun){var az = (52-dusk*24)*Math.PI/180,
   el = (26-dusk*16)*Math.PI/180; skyVfxState.sun.position.set(Math.sin(az)*Math.cos(el)*2100, Math.sin(el)*2100,
   -Math.cos(az)*Math.cos(el)*2100); skyVfxState.sun.lookAt(0, 0, 0);
-  }skyVfxState.halos.forEach(function (h, i){h.material.opacity = (i?0.10:0.25)*(1+dusk*0.5); }); }function spawnDustBurst(scene, x, y,
+  }skyVfxState.halos.forEach(function (h, i){h.material.opacity = (i?0.06:0.16)*(1+dusk*0.5); }); }function spawnDustBurst(scene, x, y,
   z){for (var i = 0; i<2; i++){var puff = skyVfxState.dust[skyVfxState.dustIndex++%24];
   if (!puff){puff = {mesh:new THREE.Mesh(new THREE.SphereGeometry(0.65, 9, 7), new THREE.MeshBasicMaterial({color:'#E8C996',
   transparent:true, opacity:0.16, depthWrite:false})), life:0}; skyVfxState.dust.push(puff); scene.add(puff.mesh); }puff.life = 1;
