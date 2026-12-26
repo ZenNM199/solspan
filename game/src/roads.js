@@ -71,7 +71,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   pts.push({x:f1.x+(f1.x-f0.x)/fl*7, z:f1.z+(f1.z-f0.z)/fl*7, h:f1.h+(f1.h-f0.h)/fl*7, dist:f1.dist+7}); }
   var pos = [], idx = [], col = [], uv = [],
   cRoad = colorOf(kind==='shadow'?'#667':'#9C6C38'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#F2E3C2'),
-  cDash = colorOf(kind==='shadow'?'#8FD8E8':kind==='salt'||kind==='wind'?'#63B0B8':'#FFF0C8'),
+  cDash = colorOf(kind==='shadow'?'#8FD8E8':kind==='salt'||kind==='wind'?'#63B0B8':'#E8D9B0'),
   cBand=colorOf(kind==='shadow'?'#4A505C':'#7A5630'), cTrack = colorOf(kind==='shadow'?'#363B45':'#5E3E22'), cSkirt = colorOf(kind==='shadow'?'#2C303A':'#7A5A38');
   pts.forEach(function (s, i2){var nx = pts[Math.min(pts.length-1, i2+1)], pv = pts[Math.max(0, i2-1)];
   var dx = nx.x-pv.x, dz = nx.z-pv.z, len = Math.hypot(dx, dz)||1; s.ox = -dz/len; s.oz = dx/len;
@@ -87,10 +87,10 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   registerDeckSegments(pts);
   for (var i2 = 0; i2<pts.length; i2++){var s = pts[i2];
   var ox = s.ox, oz = s.oz, deckY = s.deckY;
-  var dash = Math.floor(s.dist/7)%2===0?cDash:cRoad;
+  var dash = Math.floor(s.dist/9)%2===0?cDash:cRoad;
   var band=Math.floor(s.dist/21)%2===0?cBand:cRoad,band2=Math.floor(s.dist/21)%2===0?cRoad:cBand;
   [[-width/2-0.9, cEdge, -0.35], [-width/2, cRoad, 0], [-3.6, band, 0], [-1.55, cTrack, 0], [-0.85, cRoad, 0],
-  [-0.62, dash, 0], [0.62, dash, 0], [0.85, cRoad, 0], [1.55, cTrack, 0], [3.6, band2, 0], [width/2, cRoad, 0],
+  [-0.45, dash, 0], [0.45, dash, 0], [0.85, cRoad, 0], [1.55, cTrack, 0], [3.6, band2, 0], [width/2, cRoad, 0],
   [width/2+0.9, cEdge, -0.35]].forEach(function (e){var vx = s.x+ox*e[0], vz = s.z+oz*e[0];
   pos.push(vx, deckY+e[2], vz); col.push(e[1].r, e[1].g, e[1].b); uv.push((e[0]/width)+0.5, s.dist/15); });
   [-width/2-0.9, width/2+0.9].forEach(function (e){var vx = s.x+ox*e, vz = s.z+oz*e;
