@@ -8,7 +8,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(circleGeo(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.25,.34],[.21,.48],[.17,.62],[.145,.78],[.135,.90],[.16,1.02],[.23,1.16],[.25,1.26],[.19,1.35],[.105,1.40]]), coat);
+  var robe = add(lathe([[.22,.34],[.19,.48],[.16,.62],[.15,.78],[.15,.90],[.17,1.02],[.24,1.16],[.26,1.26],[.19,1.35],[.105,1.40]]), coat);
   add(cylinderGeo(0.170, 0.175, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.175);
   robe.scale.set(1.02,1,.78);
@@ -33,7 +33,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   add(cylinderGeo(0.068, 0.052, 0.26, 10), coat, 0, -0.13, 0, elbow);
   add(cylinderGeo(0.075, 0.075, 0.08, 10), scarfC, 0, -0.24, 0, elbow);
   add(sphereGeo(0.060, 8, 8), '#C98A5E', 0, -0.28, 0, elbow);
-  arm.rotation.z=sg*.30;arm.rotation.x=.30+sg*.22;elbow.rotation.x=.72+sg*.34; arms.push(arm); elbows.push(elbow); });
+  arm.rotation.z=sg*.17;arm.rotation.x=.32+sg*.30;elbow.rotation.x=.70+sg*.45; arms.push(arm); elbows.push(elbow); });
   add(cylinderGeo(0.072, 0.082, 0.09, 10), '#D8AA85', 0, 1.38, 0);
   var head = add(sphereGeo(0.172, 18, 14), '#B87A4E', 0, 1.54, 0);
   head.scale.set(0.90, 1.10, 0.94);
@@ -69,16 +69,16 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
   parts.push({geo:g, color:'#'+o.material.color.getHexString()}); });
   return mergeGeo(parts); }
-  function createPlayerRig(){var rig = buildTraveler({coat:'#C94A24', scarf:'#D99B3C', hat:'#8A5A2E'});
+  function createPlayerRig(){var rig = buildTraveler({coat:'#D95A2B', scarf:'#D99B3C', hat:'#8A5A2E'});
   rig.name = 'Surveyor';
   var glider = groupOf(); glider.name = 'SolarGliderWings';
   var pos = [], col = [], idx = [], vi = 0;
-  [-1, 1].forEach(function (sg){var cols=['#F2B84B','#E8763A','#C95024'];
+  [-1, 1].forEach(function (sg){var cols=['#E89A2E','#D95A24','#A83A18'];
   for (var k = 0; k<3; k++){var x0 = sg*(0.12+k*0.92), x1 = sg*(1.04+k*0.92);
-  var y0 = 0.04+k*0.11, y1 = 0.15+k*0.11, zf = -0.95+k*0.55, zb = 0.74-k*0.10;
+  var y0 = 0.04+k*0.11, y1 = 0.15+k*0.11, zf = -1.00+k*0.62, zb = 0.76-k*0.19;
   pos.push(0, 0.14, -0.72, x0, y0+.07, zf, x0, y0, zb, x1, y1+.07, zf+0.44, x1, y1, zb-0.10);
   var c = colorOf(cols[k]);
-  for (var q = 0; q<5; q++)col.push(c.r*(.85+q*.04), c.g*(.85+q*.04), c.b*(.85+q*.04));
+  for (var q = 0; q<5; q++)col.push(c.r*(.68+q*.10), c.g*(.68+q*.10), c.b*(.68+q*.10));
   if (sg>0)idx.push(vi, vi+1, vi+3, vi+1, vi+2, vi+4, vi+1, vi+4, vi+3);
   else idx.push(vi, vi+3, vi+1, vi+1, vi+4, vi+2, vi+1, vi+3, vi+4);
   vi+=5; }
