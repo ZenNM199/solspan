@@ -34,9 +34,9 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   for (var i = 0; i<150; i++){var x = 6+(i*37)%244, h = 90+(i*29)%130;
   c.strokeStyle = i%3?'rgba(150,124,62,0.95)':'rgba(92,116,52,0.95)'; c.lineWidth = 3;
   c.beginPath(); c.moveTo(x, n); c.quadraticCurveTo(x+((i%5)-2)*5, n-h*0.6, x+((i%7)-3)*7, n-h); c.stroke(); } }, 1, 1); }
-  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#B9CC96';c.fillRect(0,0,n,n);for(var i=0;i<4200;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=2+(i%4)*2;c.fillStyle=i%4?'rgba(30,78,32,.58)':i%3?'rgba(96,158,54,.52)':'rgba(232,208,104,.55)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},3,3));}
+  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#8FAE72';c.fillRect(0,0,n,n);for(var i=0;i<4200;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=2+(i%4)*2;c.fillStyle=i%4?'rgba(30,78,32,.30)':i%3?'rgba(96,158,54,.28)':'rgba(232,208,104,.26)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},3,3));}
   function instanced(geo,color,points,yOff,name,colors){var vc = !!geo.attributes.color; var leaf = /Broad|Pine|Bush/.test(name); var tx = leaf?leafTex():/Houses|Tents|Umbrellas/.test(name)?atlasTex():name==='Grass'?grassTex():/Harbor|Boats/.test(name)?null:S.grainTex();var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFF':color, vertexColors:vc, flatShading:'Houses Tents Umbrellas Rocks ShoreRocks CanyonForeground'.includes(name.split('_')[0])||/HarborForeground/.test(name), roughness:0.94, metalness:0.02,
-  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.06:.04,
+  map:leaf?null:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.025:.04,
   transparent:name==='Grass', alphaTest:name==='Grass'?0.42:0, side:name==='Grass'?THREE.DoubleSide:THREE.FrontSide}), points.length); var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
   v = new THREE.Vector3(), sc = new THREE.Vector3(); points.forEach(function (p, i){e.set(p.tilt?((p.r*7)%1-0.5)*0.122:0, p.r,
   p.tilt?((p.r*13)%1-0.5)*0.122:0); q.setFromEuler(e); v.set(p.x, p.y!=null?p.y:p.h+yOff*p.s, p.z); sc.set(p.sx||p.s, p.sy||p.s,
@@ -190,7 +190,7 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   var saltParts = []; for (var sgx = 0; sgx<102; sgx++)for (var sgz = 0; sgz<82; sgz++){
   var spx = -806+sgx*1.4+(sgz%2)*.7+Math.sin(sgx*12.9+sgz*7.7)*1.05, spz = -562+sgz*1.3+Math.cos(sgx*5.3+sgz*11.1)*.95;
   if (S.distanceToRoad(spx, spz)<10)continue;
-  saltParts.push({geo:cylinderGeo(.62, .68, .025, 7), color:['#E2BC7C', '#D2A45A', '#BC843E', '#9E6A2E'][(sgx*3+sgz)%4],
+  saltParts.push({geo:cylinderGeo(.48, .54, .018, 7), color:['#C99A58', '#B98542', '#A06A30', '#8A5A28'][(sgx*3+sgz)%4],
   x:spx, y:hAt(spx, spz)-0.012+((sgx+sgz)%3)*.008, z:spz, sx:.92+((sgx*7+sgz)%5)*.10, sz:.92+((sgx+sgz*3)%5)*.10, ry:Math.sin(sgx*3.1+sgz)*1.6}); }
   var saltCrust = meshOf(mergeGeo(saltParts),
   (function(){var t=S.grainTex().clone();t.repeat.set(4,4);t.needsUpdate=true;return mkMat({vertexColors:true,map:t,roughness:.82,metalness:.02});})()); saltCrust.castShadow = false;

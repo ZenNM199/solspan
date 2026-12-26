@@ -8,16 +8,16 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var ao = meshOf(circleGeo(0.32, 14),
   mkBasic({color:'#1A1E26', transparent:true, opacity:0.22, depthWrite:false}));
   ao.rotation.x = -PI/2; ao.position.y = 0.025; rig.add(ao);
-  var robe = add(lathe([[.24,.36],[.20,.48],[.16,.62],[.14,.78],[.13,.90],[.16,1.02],[.23,1.16],[.27,1.26],[.20,1.35],[.105,1.40]]), coat);
+  var robe = add(lathe([[.20,.36],[.18,.50],[.165,.64],[.15,.78],[.145,.90],[.17,1.02],[.23,1.16],[.25,1.26],[.19,1.35],[.105,1.40]]), coat);
   add(cylinderGeo(0.170, 0.175, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.175);
   robe.scale.set(1.04,1,.68);
   var collar = add(torusGeo(0.155, 0.05, 8, 18), scarfC, 0, 1.35, 0); collar.rotation.x = PI/2;
   [-1, 1].forEach(function (sg){var coatTail = add(boxGeo(0.17, 0.54, 0.035), coat, sg*0.10, 0.58, 0.19);
   coatTail.rotation.x = 0.24; coatTail.rotation.z = sg*0.09;
-  add(boxGeo(0.11, 0.16, 0.08), '#6E4A2E', sg*0.23, 0.81, 0.04); }); var scarf = add(lathe([[.21, 1.20], [.19, 1.29], [.14, 1.38], [.13, 1.42]]), scarfC);
+  add(boxGeo(0.11, 0.16, 0.08), '#6E4A2E', sg*0.23, 0.81, 0.04); }); var scarf = add(lathe([[.17, 1.22], [.16, 1.30], [.13, 1.38], [.12, 1.42]]), scarfC);
   var tails = [];
-  [-0.17, 0.17].forEach(function (tx){var tail = add(planeGeo(0.17, 0.80), scarfC, tx, 1.06, 0.31);
+  [-0.13, 0.13].forEach(function (tx){var tail = add(planeGeo(0.11, 0.68), scarfC, tx, 1.10, 0.30);
   tail.material.side = THREE.DoubleSide; tail.rotation.x = 0.18; tails.push(tail); });
   var legs = [], arms = [], elbows = [];
   [-1, 1].forEach(function (sg){var leg = groupOf(); leg.position.set(sg*0.115, 0.72, 0); rig.add(leg);
@@ -69,11 +69,11 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
   parts.push({geo:g, color:'#'+o.material.color.getHexString()}); });
   return mergeGeo(parts); }
-  function createPlayerRig(){var rig = buildTraveler({coat:'#C94A24', scarf:'#F2E3C2', hat:'#C9A86A'});
+  function createPlayerRig(){var rig = buildTraveler({coat:'#C94A24', scarf:'#D99B3C', hat:'#C9A86A'});
   rig.name = 'Surveyor';
   var glider = groupOf(); glider.name = 'SolarGliderWings';
   var pos = [], col = [], idx = [], vi = 0;
-  [-1, 1].forEach(function (sg){var cols=['#F09A2E','#D94E16','#8F2C10'];
+  [-1, 1].forEach(function (sg){var cols=['#F2B84B','#E8763A','#C95024'];
   for (var k = 0; k<3; k++){var x0 = sg*(0.12+k*0.92), x1 = sg*(1.04+k*0.92);
   var y0 = 0.04+k*0.11, y1 = 0.15+k*0.11, zf = -0.95+k*0.55, zb = 0.74-k*0.10;
   pos.push(0, 0.14, -0.72, x0, y0+.07, zf, x0, y0, zb, x1, y1+.07, zf+0.44, x1, y1, zb-0.10);
@@ -82,9 +82,9 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   if (sg>0)idx.push(vi, vi+1, vi+3, vi+1, vi+2, vi+4, vi+1, vi+4, vi+3);
   else idx.push(vi, vi+3, vi+1, vi+1, vi+4, vi+2, vi+1, vi+3, vi+4);
   vi+=5; }
-  var rib = part(cylinderGeo(0.050, 0.056, 2.55, 6), '#6E4526', sg*1.28, 0.16, -0.08);
+  var rib = part(cylinderGeo(0.034, 0.040, 1.80, 6), '#6E4526', sg*1.05, 0.14, -0.20);
   rib.rotation.z = sg*(PI/2-0.14); rib.rotation.y = -sg*0.30; glider.add(rib);
-  var streamer = part(planeGeo(0.17, 0.72), '#E85A24', sg*2.85, 0.22, 0.78);
+  var streamer = part(planeGeo(0.11, 0.46), '#E85A24', sg*2.85, 0.22, 0.72);
   streamer.material.side = THREE.DoubleSide; streamer.rotation.x = 1.25; glider.add(streamer); });
   var wingGeo = new THREE.BufferGeometry();
   setAttr(wingGeo, 'position', pos, 3);
@@ -193,9 +193,9 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   rig.userData.elbows.forEach(function (el){el.rotation.x = 0.18; });
   rig.userData.staffParts.forEach(function (o){o.visible = false; }); }
   else {rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing;
-  rig.userData.arms[0].rotation.set(state.aimBeacon?1.22:-swing*.8,0,-.18);
-  rig.userData.arms[1].rotation.set(state.aimBeacon?.28:.35+swing*.5,0,.30);
-  rig.userData.elbows[0].rotation.x = state.aimBeacon?.14:.62; rig.userData.elbows[1].rotation.x = state.aimBeacon?.82:.48; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRings)rig.userData.thermalRings.forEach(function (ring, ri){
+  rig.userData.arms[0].rotation.set(state.aimBeacon?.72:-swing*.8,0,-.18);
+  rig.userData.arms[1].rotation.set(state.aimBeacon?.16:.35+swing*.5,0,.30);
+  rig.userData.elbows[0].rotation.x = state.aimBeacon?.38:.62; rig.userData.elbows[1].rotation.x = state.aimBeacon?.66:.48; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRings)rig.userData.thermalRings.forEach(function (ring, ri){
   ring.visible = !!state.gliding&&state.thermalRate>0; ring.rotation.z = time*(2.2-ri*0.5); });
   rig.userData.tails.forEach(function (tail, ti){tail.rotation.x = 0.18+Math.sin(time*7+ti)*0.14+
   Math.min(0.55, Math.abs(state.speed)*0.025); }); if (state.mode==='buggy'&&(Math.abs(state.speed)*3.6>25||Math.abs(state.steer)>0.7)){var puff = u.dust[u.dustIndex++%u.dust.length]; puff.life = 1; puff.mesh.visible = true; puff.mesh.position.set((Math.random()-0.5)*2, 0.5, 2.1); puff.mesh.scale.setScalar(0.7); }u.dust.forEach(function (p){if (p.life>0){p.life-=0.03; p.mesh.position.z+=0.12; p.mesh.position.y+=0.03; p.mesh.scale.multiplyScalar(1.04); p.mesh.material.opacity = Math.max(0, p.life*0.16); if (p.life<=0)p.mesh.visible = false; }}); }exportS({buildTraveler, travelerGeometry, createPlayerRig, createSolarBuggy, createPlayerState, updateBuggyPhysics, updateFootPhysics, toggleMountMode, recoverToRoad, summonBuggy, syncPlayerMeshes, deployGlider}); 
