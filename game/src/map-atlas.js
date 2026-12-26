@@ -30,7 +30,7 @@ var bakedMapCanvas = null; function worldToMap(x, z, size){return[(x+1200)/2400*
   ctx.fillStyle = '#FFF6E0'; ctx.textBaseline = 'middle'; ctx.fillText(label, lx+10, ly+(fontPx+8)/2); }}); }function drawPlayerOnMap(ctx,
   size, state){var bp = worldToMap(state.buggyX, state.buggyZ, size); ctx.fillStyle = '#FF6B2B'; ctx.fillRect(bp[0]-4, bp[1]-4, 8, 8);
   ctx.strokeStyle = '#FFF'; ctx.lineWidth = 1.5; ctx.strokeRect(bp[0]-4, bp[1]-4, 8, 8); var p = worldToMap(state.x, state.z, size);
-  ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, Math.PI*2); ctx.fillStyle = '#FFFFFF'; ctx.fill(); ctx.strokeStyle = '#1E56D9';
+  ctx.beginPath(); ctx.arc(p[0], p[1], 5, 0, Math.PI*2); ctx.fillStyle = '#FFF'; ctx.fill(); ctx.strokeStyle = '#1E56D9';
   ctx.lineWidth = 2.5; ctx.stroke(); var yaw = state.mode==='buggy'?state.buggyYaw:state.yaw; ctx.beginPath(); ctx.moveTo(p[0], p[1]);
   ctx.lineTo(p[0]+Math.sin(yaw)*15, p[1]-Math.cos(yaw)*15); ctx.strokeStyle = '#FFD859'; ctx.lineWidth = 3; ctx.stroke();
   }function renderMinimap(canvas, missions, state){var size = canvas.width, ctx = canvas.getContext('2d');

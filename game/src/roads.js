@@ -70,9 +70,9 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var f0 = pts[pts.length-2], f1 = pts[pts.length-1], fl = Math.hypot(f1.x-f0.x, f1.z-f0.z)||1;
   pts.push({x:f1.x+(f1.x-f0.x)/fl*7, z:f1.z+(f1.z-f0.z)/fl*7, h:f1.h+(f1.h-f0.h)/fl*7, dist:f1.dist+7}); }
   var pos = [], idx = [], col = [], uv = [],
-  cRoad = colorOf(kind==='shadow'?'#424752':'#A8743F'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#C8BCA4'),
+  cRoad = colorOf(kind==='shadow'?'#445':'#A8743F'), cEdge = colorOf(kind==='shadow'?'#2C303A':'#C8BCA4'),
   cDash = colorOf(kind==='shadow'?'#6997A0':kind==='salt'||kind==='wind'?'#63B0B8':'#D9C9A8'),
-  cBand = colorOf(kind==='shadow'?'#4A505C':'#B88652'), cTrack = colorOf(kind==='shadow'?'#363B45':'#966A3E'), cSkirt = colorOf(kind==='shadow'?'#2C303A':'#7A5A38');
+  cBand = colorOf(kind==='shadow'?'#4A505C':'#B85'), cTrack = colorOf(kind==='shadow'?'#363B45':'#966A3E'), cSkirt = colorOf(kind==='shadow'?'#2C303A':'#7A5A38');
   pts.forEach(function (s, i2){var nx = pts[Math.min(pts.length-1, i2+1)], pv = pts[Math.max(0, i2-1)];
   var dx = nx.x-pv.x, dz = nx.z-pv.z, len = Math.hypot(dx, dz)||1; s.ox = -dz/len; s.oz = dx/len;
   s.groundMax = Math.max(renderedTerrainY(s.x-s.ox*width/2, s.z-s.oz*width/2),
@@ -130,10 +130,10 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var cap = meshOf(sphereGeo(0.5, 10, 8),
   mkMat({color:'#D6A549', roughness:0.3, metalness:0.65}));
   cap.position.set(fx, fy+12.35, fz); group.add(cap);
-  [['↖ SUN RIM 940m', '#FFD859', 11.0, -1], ['SHADOW CUT 460m ↗', '#22E6FF', 9.2,
+  [['SUN RIM 940m', '#FFD859', 11.0, -1], ['SHADOW CUT 460m', '#22E6FF', 9.2,
   1]].forEach(function (b){var cv = document.createElement('canvas'); cv.width = 512; cv.height = 96; var cx = cv.getContext('2d');
-  cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96); cx.font = '900 54px system-ui, sans-serif'; cx.fillStyle = b[1];
-  cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256, 50, 496); var tex = new THREE.CanvasTexture(cv);
+  cx.fillStyle = '#2A1E12'; cx.fillRect(0, 0, 512, 96); cx.font = '900 46px system-ui, sans-serif'; cx.fillStyle = b[1];
+  cx.textAlign = 'center'; cx.textBaseline = 'middle'; cx.fillText(b[0], 256+b[3]*42, 50, 364); cx.strokeStyle = b[1]; cx.lineWidth = 13; cx.lineCap = 'round'; var ax = b[3]<0?30:482; cx.beginPath(); cx.moveTo(ax-b[3]*22, 72); cx.lineTo(ax+b[3]*22, 26); cx.moveTo(ax+b[3]*22, 52); cx.lineTo(ax+b[3]*22, 26); cx.lineTo(ax-b[3]*4, 26); cx.stroke(); var tex = new THREE.CanvasTexture(cv);
   var boardMesh = meshOf(boxGeo(9.2, 1.55, 0.22), [wood, wood, wood, wood, mkBasic({map:tex}),
   wood]); boardMesh.position.set(fx+b[3]*5.5, fy+b[2], fz); boardMesh.rotation.y = 0.32; boardMesh.name = 'ForkBoard';
   group.add(boardMesh);

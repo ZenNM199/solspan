@@ -35,7 +35,7 @@ var S = window.SOLSPAN; var scene, camera, renderer, sunLight, hemiLight, skyDom
   sunLight.intensity = CFG.light.sunIntensity+dusk*0.05;
   sunLight.color.set('#FFE6B8').lerp(colorOf('#FFB46E'), dusk);
   hemiLight.intensity = CFG.light.hemiIntensity-dusk*0.10;
-  hemiLight.color.set('#78A9DF').lerp(colorOf('#6B78B4'), dusk);
+  hemiLight.color.set('#7AD').lerp(colorOf('#6B78B4'), dusk);
   hemiLight.groundColor.set('#B58E62').lerp(colorOf('#8A4D32'), dusk);
   }function toggleAtlas(force){atlasOpen = force!=null?force:!atlasOpen; var atlas = el('atlas');
   atlas.style.display = atlasOpen?'flex':'none'; document.body.classList.toggle('atlas-open', atlasOpen);
