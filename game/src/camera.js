@@ -7,9 +7,11 @@ function createCameraController(camera){return{camera:camera, yaw:0, pitch:0.16,
   if (window.SOLSPAN.onCameraDrag)window.SOLSPAN.onCameraDrag(dx); }); }function setShowcaseCamera(ctrl, pos, look,
   fov){ctrl.showcase = {pos:pos, look:look, fov:fov}; }function setAimCamera(ctrl, state, lm){var dx = lm.x-state.x, dz = lm.z-state.z;
   ctrl.yaw = Math.atan2(dx, -dz); ctrl.orbitYaw = 0; ctrl.orbitPitch = 0.05; ctrl.showcase = null; }function updateHorizonCamera(ctrl,
-  state, dt){var cam = ctrl.camera, C = SOLSPAN_CONFIG.camera; if (ctrl.showcase){cam.position.set(ctrl.showcase.pos[0],
-  ctrl.showcase.pos[1], ctrl.showcase.pos[2]); cam.lookAt(ctrl.showcase.look[0], ctrl.showcase.look[1], ctrl.showcase.look[2]);
-  var sf = ctrl.showcase.fov||C.fov; if (Math.abs(cam.fov-sf)>0.01){cam.fov = sf; cam.updateProjectionMatrix(); }return;
+  state, dt){var cam = ctrl.camera, C = SOLSPAN_CONFIG.camera; if (ctrl.showcase){var sp = ctrl.showcase.pos, sl = ctrl.showcase.look;
+  var sf = ctrl.showcase.fov||C.fov; if (cam.aspect<0.72){var dx = sl[0]-sp[0], dz = sl[2]-sp[2], dl = Math.hypot(dx, dz)||1;
+  sp = [sp[0]-dx/dl*24, sp[1]+2.5, sp[2]-dz/dl*24]; sl = [sl[0]+dz/dl*30, sl[1], sl[2]-dx/dl*30]; sf = Math.min(80, sf+18); }
+  cam.position.set(sp[0], sp[1], sp[2]); cam.lookAt(sl[0], sl[1], sl[2]);
+  if (Math.abs(cam.fov-sf)>0.01){cam.fov = sf; cam.updateProjectionMatrix(); }return;
   }if (ctrl.orbitTimer>0)ctrl.orbitTimer-=dt; else {ctrl.orbitYaw*=Math.max(0, 1-dt*1.8); ctrl.orbitPitch*=Math.max(0, 1-dt*1.8);
   }var targetYaw = state.mode==='buggy'?state.buggyYaw:state.yaw; var dy = targetYaw-ctrl.yaw; while (dy>Math.PI)dy-=Math.PI*2;
   while (dy<-Math.PI)dy+=Math.PI*2; ctrl.yaw+=dy*Math.min(1, dt*(state.mode==='buggy'?2.4:4.5)); var yaw = ctrl.yaw+ctrl.orbitYaw;

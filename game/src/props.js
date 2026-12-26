@@ -49,11 +49,11 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   docks.push({x:dx, z:dz, h:0, y:1.6, r:0, s:1}); }group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 0,
   'DockPosts')); total+=docks.length; var planks = new THREE.Mesh(new THREE.BoxGeometry(11, 0.35, 124),
   new THREE.MeshLambertMaterial({color:'#9A6A3A'})); planks.position.set(356, 3.1, 523); planks.rotation.y = 0.06;
-  planks.name = 'BayDockPlanks'; group.add(planks); var forkStone = new THREE.Mesh(new THREE.BoxGeometry(1.7, 5.2, 0.9),
+  planks.name = 'BayDockPlanks'; group.add(planks); var forkStone = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 1.05, 4.6, 6),
   new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); var fsY = groundY(-678, 218, 5);
-  forkStone.position.set(-678, fsY+1.4, 218); forkStone.rotation.y = 0.6; forkStone.name = 'ForkWaystone52m'; group.add(forkStone);
-  var forkHalo = new THREE.Mesh(new THREE.SphereGeometry(1.8, 14, 10), new THREE.MeshBasicMaterial({color:'#38E8FF', transparent:true,
-  opacity:0.22, blending:THREE.AdditiveBlending, depthWrite:false})); forkHalo.position.set(-678, fsY+4.4, 218); group.add(forkHalo);
+  forkStone.position.set(-678, fsY+2.1, 218); forkStone.rotation.y = 0.6; forkStone.name = 'ForkWaystone52m'; group.add(forkStone);
+  var forkGem = new THREE.Mesh(new THREE.OctahedronGeometry(0.62), new THREE.MeshBasicMaterial({color:'#3CEEFF'}));
+  forkGem.position.set(-678, fsY+4.75, 218); forkGem.name = 'ForkWaystoneGem'; group.add(forkGem);
   var shore = [], srnd = seededRandom(13579); for (var si2 = 0; si2<44; si2++){var ang = Math.PI*(0.55+srnd()*1.15);
   var sx = 250+Math.cos(ang)*300*(0.92+srnd()*0.16); var sz = 560+Math.sin(ang)*220*(0.92+srnd()*0.16); if (S.distanceToRoad(sx,
   sz)<16)continue; var ss = 0.7+srnd()*0.9; shore.push({x:sx, z:sz, h:0, y:Math.max(hAt(sx, sz), -0.5)+1.4*ss, r:srnd()*6.28, s:ss});
@@ -136,9 +136,9 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   '#FFFFFF', robes, 0, 'NpcRobes')); group.add(instanced(headGeo, '#FFFFFF', robes, 0, 'NpcHeads')); return group;
   }function buildWaystones(){var group = new THREE.Group(); group.name = 'Waystones';
   WAYSTONES.forEach(function (w){var y = S.heightAt(w.x, w.z); var stone = new THREE.Mesh(new THREE.BoxGeometry(1.5, w.height, 0.8),
-  new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); stone.position.set(w.x, y+w.height/2-2.7,
+  new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); stone.position.set(w.x, y+w.height/2-0.45,
   w.z); stone.rotation.y = w.id*0.7; stone.name = 'WaystoneRelic_'+w.id; var gem = new THREE.Mesh(new THREE.OctahedronGeometry(0.75),
-  new THREE.MeshBasicMaterial({color:'#3CEEFF'})); gem.position.set(w.x, y+w.height+0.9, w.z); group.add(stone); group.add(gem);
+  new THREE.MeshBasicMaterial({color:'#3CEEFF'})); gem.position.set(w.x, y+w.height+0.25, w.z); group.add(stone); group.add(gem);
   propObjects.waystones.push({data:w, stone:stone, gem:gem, y:y}); }); return group;
   }function buildSunCairns(){var group = new THREE.Group(); group.name = 'SunCairns6';
   SUN_CAIRNS.forEach(function (c){var y = S.heightAt(c.x, c.z); var g = new THREE.Group(); g.position.set(c.x, y, c.z); [2.6, 1.9,
@@ -156,6 +156,6 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   var beam = new THREE.Mesh(new THREE.BoxGeometry(13, 0.7, 0.7), new THREE.MeshLambertMaterial({color:'#F5B82E'})); beam.position.y = 11;
   g.add(beam); g.name = 'WindGate_'+gate.id; group.add(g); propObjects.windGates.push({data:gate, group:g, y:y, cooldown:0}); });
   return group; }function updatePropAnimations(time){propObjects.waystones.forEach(function (w,
-  i){if (w.gem.visible){w.gem.rotation.y = time*1.6+i; w.gem.position.y = w.y+w.data.height+0.9+Math.sin(time*2+i)*0.25; }});
+  i){if (w.gem.visible){w.gem.rotation.y = time*1.6+i; w.gem.position.y = w.y+w.data.height+0.25+Math.sin(time*2+i)*0.12; }});
   propObjects.cairns.forEach(function (c, i){c.mirror.rotation.y = time*0.8+i*1.1; });
   propObjects.windGates.forEach(function (g){g.group.children.forEach(function (child){if (child.name==='WindFlag')child.rotation.y = Math.sin(time*5+g.data.id)*0.35; }); }); }Object.assign(window.SOLSPAN, {propObjects:propObjects, buildWorldProps:buildWorldProps, buildNpcSurveyors:buildNpcSurveyors, buildWaystones:buildWaystones, buildSunCairns:buildSunCairns, buildWindGates:buildWindGates, updatePropAnimations:updatePropAnimations}); 

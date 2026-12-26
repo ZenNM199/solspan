@@ -21,7 +21,7 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   lm, y){var orb = new THREE.Mesh(new THREE.SphereGeometry(2.1, 18, 14),
   new THREE.MeshBasicMaterial({color:SOLSPAN_CONFIG.palette.beaconIdle})); orb.position.set(lm.x, y, lm.z);
   orb.name = 'IdleBeaconOrb_'+lm.id; group.add(orb); var halo = new THREE.Mesh(new THREE.SphereGeometry(3.6, 18, 14),
-  new THREE.MeshBasicMaterial({color:SOLSPAN_CONFIG.palette.beaconIdle, transparent:true, opacity:0.22, depthWrite:false}));
+  new THREE.MeshBasicMaterial({color:SOLSPAN_CONFIG.palette.beaconIdle, transparent:true, opacity:0.08, depthWrite:false}));
   halo.position.copy(orb.position); group.add(halo); return{orb:orb, halo:halo}; }function beamBetween(a, b, radius, color,
   opacity){var dir = new THREE.Vector3().subVectors(b, a), len = dir.length(); var geo = new THREE.CylinderGeometry(radius, radius, len,
   10, 1, true); var mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({color:color, transparent:true, opacity:opacity,
@@ -46,8 +46,8 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   lm.z)); [19, 14.5, 9].forEach(function (r, i){var ring = torus(r, 1.7, P.brass, lm.x, lm.baseY+lm.height*0.86, lm.z);
   ring.rotation.x = i*0.7; ring.rotation.y = i*1.1; g.add(ring); spinners.push(ring); });
   var core = new THREE.Mesh(new THREE.SphereGeometry(4.8, 20, 16), new THREE.MeshBasicMaterial({color:'#38E8FF'})); core.position.set(lm.x,
-  lm.baseY+lm.height*0.86, lm.z); core.name = 'CyanCore'; g.add(core); var coreHalo = new THREE.Mesh(new THREE.SphereGeometry(10, 20, 16),
-  new THREE.MeshBasicMaterial({color:'#38E8FF', transparent:true, opacity:0.2, blending:THREE.AdditiveBlending, depthWrite:false}));
+  lm.baseY+lm.height*0.86, lm.z); core.name = 'CyanCore'; g.add(core); var coreHalo = new THREE.Mesh(new THREE.SphereGeometry(6, 20, 16),
+  new THREE.MeshBasicMaterial({color:'#38E8FF', transparent:true, opacity:0.05, blending:THREE.AdditiveBlending, depthWrite:false}));
   coreHalo.position.copy(core.position); g.add(coreHalo); g.add(cone(3.4, 12, 8, P.brass, lm.x, lm.baseY+lm.height+2, lm.z));
   g.userData.spinners = spinners; return g; }function buildAqueductMills(lm){var g = new THREE.Group(), P = SOLSPAN_CONFIG.palette,
   spinners = []; [-24, 24].forEach(function (off){g.add(cyl(6, 9, lm.height*0.82, 10, P.harborStone, lm.x+off, lm.baseY+lm.height*0.41,
@@ -87,7 +87,7 @@ var S = window.SOLSPAN; var landmarkObjects = {}; function mat(color, opts){var 
   }var prism = new THREE.Mesh(new THREE.OctahedronGeometry(20.3), new THREE.MeshPhongMaterial({color:'#FFD859', emissive:0x997711,
   shininess:120, specular:0xFFFFFF, flatShading:true})); prism.position.set(lm.x, lm.baseY+lm.height*0.78, lm.z); prism.scale.y = 1.7;
   prism.name = 'SolarPrism'; g.add(prism); spinners.push(prism); var prismHalo = new THREE.Mesh(new THREE.SphereGeometry(34.8, 20, 16),
-  new THREE.MeshBasicMaterial({color:'#FFD859', transparent:true, opacity:0.34, blending:THREE.AdditiveBlending, depthWrite:false}));
+  new THREE.MeshBasicMaterial({color:'#FFD859', transparent:true, opacity:0.18, blending:THREE.AdditiveBlending, depthWrite:false}));
   prismHalo.position.copy(prism.position); g.add(prismHalo); var ring = torus(43.5, 2.16, P.brass, lm.x, lm.baseY+lm.height*0.55, lm.z);
   ring.rotation.x = Math.PI/2.4; g.add(ring); spinners.push(ring); g.userData.spinners = spinners; g.userData.prism = prism; return g;
   }var LANDMARK_BUILDERS = {sundial:buildSundialGate, skyarch:buildSkyArch, astrolabe:buildAstrolabeSpire, mills:buildAqueductMills,

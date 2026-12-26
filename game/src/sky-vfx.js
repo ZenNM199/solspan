@@ -18,8 +18,8 @@ var skyVfxState = {clouds:null, sun:null, halos:[], beams:[], dust:[], dustIndex
   var dir = new THREE.Vector3(Math.sin(az)*Math.cos(el), Math.sin(el), -Math.cos(az)*Math.cos(el)); var group = new THREE.Group();
   group.name = 'SunDisc'; group.position.copy(dir).multiplyScalar(dist); group.lookAt(0, 0, 0);
   var disc = new THREE.Mesh(new THREE.CircleGeometry(36, 36), new THREE.MeshBasicMaterial({color:'#FFFBE0', fog:false, depthWrite:false}));
-  disc.name = 'SunDisc36m'; group.add(disc); [[75, 0.38], [140,
-  0.15]].forEach(function (h){var halo = new THREE.Mesh(new THREE.CircleGeometry(h[0], 36), new THREE.MeshBasicMaterial({color:'#FFE9A8',
+  disc.name = 'SunDisc36m'; group.add(disc); [[55, 0.16], [95,
+  0.06]].forEach(function (h){var halo = new THREE.Mesh(new THREE.CircleGeometry(h[0], 36), new THREE.MeshBasicMaterial({color:'#FFE9A8',
   transparent:true, opacity:h[1], blending:THREE.AdditiveBlending, fog:false, depthWrite:false})); halo.position.z = -2; group.add(halo);
   skyVfxState.halos.push(halo); }); scene.add(group); skyVfxState.sun = group; return group;
   }function buildStylizedSkyDome(scene){var dome = window.SOLSPAN.buildSkyDome(scene); buildCloudLayer(scene); buildSunDisc(scene);
