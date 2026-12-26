@@ -1,37 +1,36 @@
-var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({color:color}));
+var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:color, roughness:0.85, metalness:0.04}));
   m.position.set(x, y, z); m.castShadow = true; return m; }function createPlayerRig(){var P = SOLSPAN_CONFIG.palette;
-  var rig = new THREE.Group(); rig.name = 'Surveyor'; var robePts = [[0.42, 0], [0.40, 0.25], [0.24, 0.62], [0.28, 0.88], [0.18, 1.05]].map(function (q){return new THREE.Vector2(q[0], q[1]); }); var robe = part(new THREE.LatheGeometry(robePts, 14), P.robe, 0, 0.42, 0); rig.add(robe); var chest = part(new THREE.CylinderGeometry(0.30, 0.25, 0.44, 12), P.robeWhite, 0, 1.42, 0); rig.add(chest);
-  var head = part(new THREE.SphereGeometry(0.31, 16, 12), '#F2C49B', 0, 1.86, 0); rig.add(head); var hatPts = [[0.01, 0.20], [0.24, 0.19], [0.38, 0.10], [0.46, 0.0], [0.48, -0.05]].map(function (q){return new THREE.Vector2(q[0], q[1]); });
+  var rig = new THREE.Group(); rig.name = 'Surveyor'; var robePts = [[0.33, 0], [0.30, 0.30], [0.23, 0.62], [0.28, 0.90], [0.19, 1.08]].map(function (q){return new THREE.Vector2(q[0], q[1]); }); var robe = part(new THREE.LatheGeometry(robePts, 14), P.robe, 0, 0.34, 0); var ao = new THREE.Mesh(new THREE.CircleGeometry(0.52, 20), new THREE.MeshBasicMaterial({color:'#1A140E', transparent:true, opacity:0.24, depthWrite:false})); ao.rotation.x = -Math.PI/2; ao.position.y = 0.03; rig.add(ao); rig.add(robe); var chest = part(new THREE.CylinderGeometry(0.30, 0.25, 0.44, 12), P.robeWhite, 0, 1.42, 0); rig.add(chest);
+  var head = part(new THREE.SphereGeometry(0.29, 16, 12), '#E8B892', 0, 1.84, 0); head.scale.set(1, 1.08, 0.95); rig.add(head); var hatPts = [[0.01, 0.20], [0.24, 0.19], [0.38, 0.10], [0.46, 0.0], [0.48, -0.05]].map(function (q){return new THREE.Vector2(q[0], q[1]); });
   var hatBrim = part(new THREE.LatheGeometry(hatPts, 20), P.sunHat, 0, 2.02, 0); rig.add(hatBrim);
   var hatTop = part(new THREE.SphereGeometry(0.30, 14, 10), P.sunHat, 0, 2.14, 0); hatTop.scale.y = 0.62; rig.add(hatTop);
-  var pack = part(new THREE.CylinderGeometry(0.29, 0.29, 0.72, 12), '#8A5A33', 0, 1.35, 0.36); rig.add(pack); var packBand = part(new THREE.CylinderGeometry(0.31, 0.31, 0.10, 12), '#E5B84B', 0, 1.52, 0.36); rig.add(packBand);
+  var pack = part(new THREE.CylinderGeometry(0.24, 0.24, 0.62, 12), '#E5B84B', 0, 1.35, 0.34); rig.add(pack); var packBand = part(new THREE.CylinderGeometry(0.31, 0.31, 0.10, 12), '#E5B84B', 0, 1.52, 0.36); rig.add(packBand);
   var packLamp = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 9), new THREE.MeshBasicMaterial({color:'#FFD859'}));
   packLamp.position.set(0, 1.52, 0.56); rig.add(packLamp); var antenna = part(new THREE.CylinderGeometry(0.03, 0.03, 1.1, 5), '#3E4454',
   0.28, 2.15, 0.36); rig.add(antenna); var lamp = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 8),
   new THREE.MeshBasicMaterial({color:'#38E8FF'})); lamp.position.set(0.28, 2.74, 0.36); rig.add(lamp);
-  var scarf = part(new THREE.CylinderGeometry(0.05, 0.2, 1.2, 9), '#C4502E', 0.08, 1.68, 0.72); scarf.rotation.set(Math.PI/2.3, 0.18, 0); scarf.scale.set(1.25, 1, 0.55); rig.add(scarf); var legs = [], arms = []; [-0.2,
+  var scarf = part(new THREE.CylinderGeometry(0.05, 0.2, 1.2, 9), '#D84B2A', 0.08, 1.68, 0.72); scarf.rotation.set(Math.PI/2.3, 0.18, 0); scarf.scale.set(1.25, 1, 0.55); rig.add(scarf); var legs = [], arms = []; [-0.2,
   0.2].forEach(function (off){var leg = part(new THREE.CylinderGeometry(0.13, 0.16, 0.85, 7), '#24365E', off, 0.42, 0);
-  leg.geometry.translate(0, -0.3, 0); leg.position.y = 0.72; rig.add(leg); legs.push(leg); var arm = part(new THREE.CylinderGeometry(0.1,
-  0.12, 0.78, 7), P.robe, off*2.4, 1.32, 0); arm.geometry.translate(0, -0.28, 0); arm.position.y = 1.58; rig.add(arm); arms.push(arm); });
+  leg.geometry.translate(0, -0.3, 0); leg.position.y = 0.72; rig.add(leg); legs.push(leg); var shoe = part(new THREE.BoxGeometry(0.24, 0.13, 0.42), '#3A2A1E', off, 0.07, -0.08); rig.add(shoe); var arm = part(new THREE.CylinderGeometry(0.1, 0.12, 0.78, 7), P.robe, off*1.7, 1.32, 0); arm.rotation.z = off>0?-0.17:0.17; arm.geometry.translate(0, -0.28, 0); arm.position.y = 1.58; rig.add(arm); arms.push(arm); });
   var staff = part(new THREE.CylinderGeometry(0.035, 0.035, 1.9, 5), '#8A5A20', 0.58, 1.15, -0.1); staff.rotation.x = 0.25; rig.add(staff);
   var staffTip = new THREE.Mesh(new THREE.SphereGeometry(0.13, 10, 8), new THREE.MeshBasicMaterial({color:'#FFD859'}));
-  staffTip.position.set(0.58, 2.05, -0.34); rig.add(staffTip); var glider = new THREE.Group(); glider.name = 'SolarGliderWings'; [-1, 1].forEach(function (sg){var w1 = part(new THREE.BoxGeometry(1.45, 0.07, 1.05), sg<0?'#FFD24D':'#E86A2B', sg*0.78, 0, 0.1);
+  staffTip.position.set(0.58, 2.05, -0.34); rig.add(staffTip); var glider = new THREE.Group(); glider.name = 'SolarGliderWings'; [-1, 1].forEach(function (sg){var w1 = part(new THREE.BoxGeometry(1.45, 0.07, 1.05), sg<0?'#EDE2C8':'#C45335', sg*0.78, 0, 0.1);
   w1.rotation.z = sg*0.08; w1.castShadow = false; glider.add(w1); var w2 = part(new THREE.BoxGeometry(1.35, 0.06, 0.72),
-  sg<0?'#E86A2B':'#FFD24D', sg*2.05, 0.16, 0.28); w2.rotation.z = sg*0.24; w2.rotation.y = -sg*0.34; w2.castShadow = false;
+  sg<0?'#D99B38':'#EDE2C8', sg*2.05, 0.16, 0.28); w2.rotation.z = sg*0.24; w2.rotation.y = -sg*0.34; w2.castShadow = false;
   glider.add(w2); var tip = part(new THREE.ConeGeometry(0.34, 0.95, 4), '#FFF3B8', sg*2.85, 0.34, 0.48);
   tip.rotation.z = -sg*Math.PI/2; tip.scale.z = 0.35; tip.castShadow = false; glider.add(tip); }); glider.position.set(0, 1.72, 0.34); glider.visible = false;
-  rig.add(glider); var thermalRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.14, 8, 32),
-  new THREE.MeshBasicMaterial({color:'#FFD24D', transparent:true, opacity:0.85, blending:THREE.AdditiveBlending, depthWrite:false}));
-  thermalRing.rotation.x = Math.PI/2.3; thermalRing.position.y = 1.1; thermalRing.visible = false; rig.add(thermalRing);
-  var hands = [-0.38, 0.38].map(function (hx){var hand = part(new THREE.SphereGeometry(0.13, 10, 8), '#F2C49B', hx, 1.20, -0.40); hand.visible = false; rig.add(hand); return hand; }); rig.traverse(function (o){o.castShadow = false; }); rig.userData = {legs:legs, arms:arms, scarf:scarf, lamp:lamp, robe:robe, glider:glider, thermalRing:thermalRing, hands:hands, staffParts:[staff, staffTip, antenna, lamp]}; return rig;
-  }function poseSeatedDriver(rig){rig.position.set(0, 0.58, 0.45); rig.scale.setScalar(SOLSPAN_CONFIG.foot.surveyorScaleInBuggy); rig.rotation.set(0, 0, 0); rig.userData.robe.scale.y = 0.72; rig.userData.legs.forEach(function (leg, li){leg.rotation.set(1.32, 0, li?-0.06:0.06); }); rig.userData.arms.forEach(function (arm, ai){arm.rotation.set(0.86, 0, ai?-0.18:0.18); }); rig.userData.hands.forEach(function (hand){hand.visible = true; }); rig.userData.staffParts.forEach(function (o){o.visible = false; }); }function resetStandingPose(rig){rig.userData.robe.scale.y = 1; rig.userData.hands.forEach(function (hand){hand.visible = false; }); rig.userData.staffParts.forEach(function (o){o.visible = true; }); }function solarTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#164E8C'; c.fillRect(0, 0, n, n); for (var x = 0; x<=n;
+  rig.add(glider); var thermalRing = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.06, 8, 40),
+  new THREE.MeshBasicMaterial({color:'#FFE2A8', transparent:true, opacity:0.30, blending:THREE.AdditiveBlending, depthWrite:false}));
+  thermalRing.rotation.x = Math.PI/2.3; thermalRing.position.y = 0.25; thermalRing.visible = false; rig.add(thermalRing);
+  var hands = [-0.38, 0.38].map(function (hx){var hand = part(new THREE.SphereGeometry(0.13, 10, 8), '#F2C49B', hx, 1.20, -0.40); hand.visible = false; rig.add(hand); return hand; }); rig.traverse(function (o){o.castShadow = true; }); ao.castShadow = false; antenna.visible = false; lamp.visible = false; rig.userData = {legs:legs, arms:arms, scarf:scarf, lamp:lamp, robe:robe, glider:glider, thermalRing:thermalRing, hands:hands, staffParts:[staff, staffTip]}; return rig;
+  }function poseSeatedDriver(rig){rig.position.set(0, 0.58, 0.45); rig.scale.setScalar(SOLSPAN_CONFIG.foot.surveyorScaleInBuggy); rig.rotation.set(0, 0, 0); rig.userData.robe.scale.y = 0.72; rig.userData.legs.forEach(function (leg, li){leg.rotation.set(1.32, 0, li?-0.06:0.06); }); rig.userData.arms.forEach(function (arm, ai){arm.rotation.set(0.86, 0, ai?-0.18:0.18); }); rig.userData.hands.forEach(function (hand){hand.visible = true; }); rig.userData.staffParts.forEach(function (o){o.visible = false; }); }function resetStandingPose(rig){rig.userData.robe.scale.y = 1; rig.userData.hands.forEach(function (hand){hand.visible = false; }); rig.userData.staffParts.forEach(function (o){o.visible = true; }); }function solarTex(){return S.canvasTex(128, function (c, n){c.fillStyle = '#1B3B52'; c.fillRect(0, 0, n, n); for (var x = 0; x<=n;
   x+=16){c.fillStyle = '#FFD24D'; c.fillRect(x, 0, 2, n); }for (var y = 0; y<=n; y+=16){c.fillStyle = '#7CD4EC'; c.fillRect(0, y, n, 2);
   }c.fillStyle = 'rgba(255,255,255,0.18)'; c.fillRect(0, 0, n, 26); }, 1, 1); }function createSolarBuggy(){var P = SOLSPAN_CONFIG.palette;
   var buggy = new THREE.Group(); buggy.name = 'SOL4SolarSailBuggy'; var body = new THREE.Group(); body.name = 'BuggyBody';
   body.position.y = 0.12; buggy.add(body); body.add(part(new THREE.BoxGeometry(2.2, 0.55, 3.8), P.buggy, 0, 0.72, 0));
   body.add(part(new THREE.BoxGeometry(2.0, 0.5, 1.15), P.buggyCream, 0, 1.05, -1.25)); [-1.02,
   1.02].forEach(function (off){body.add(part(new THREE.BoxGeometry(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35)); });
-  body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#24365E', 0, 1.28, 1.05)); [-0.65, 0.65].forEach(function (hx){var headlamp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshBasicMaterial({color:'#FFF3B8'})); headlamp.position.set(hx, 0.88, -1.92); body.add(headlamp); }); body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95),
+  body.add(part(new THREE.BoxGeometry(1.15, 0.85, 0.28), '#8A5A33', 0, 1.28, 1.05)); [-0.65, 0.65].forEach(function (hx){var headlamp = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), new THREE.MeshBasicMaterial({color:'#FFF3B8'})); headlamp.position.set(hx, 0.88, -1.92); body.add(headlamp); }); body.add(part(new THREE.BoxGeometry(1.15, 0.22, 0.95),
   '#24365E', 0, 0.98, 0.62)); var wheel2 = new THREE.Mesh(new THREE.TorusGeometry(0.36, 0.06, 8, 20),
   new THREE.MeshLambertMaterial({color:'#3E4454'})); wheel2.position.set(0, 1.68, 0.08); wheel2.rotation.x = -0.45; body.add(wheel2); var column = part(new THREE.CylinderGeometry(0.07, 0.09, 0.85, 7), '#3E4454', 0, 1.42, -0.22); column.rotation.x = 1.05; body.add(column);
   var sail = new THREE.Group(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail); [-0.82,
@@ -43,17 +42,17 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   var leds = []; for (var i = 0; i<8; i++){var led = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.16, 0.06),
   new THREE.MeshBasicMaterial({color:P.batteryLed})); led.position.set(-0.84+i*0.24, 0.82, 1.94); body.add(led); leds.push(led);
   }var flagPole = part(new THREE.CylinderGeometry(0.035, 0.035, 1.7, 5), '#3E4454', 0.95, 1.9, 1.8); body.add(flagPole);
-  var flag = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.5), new THREE.MeshBasicMaterial({color:'#D93A2B', side:THREE.DoubleSide}));
+  var flag = new THREE.Mesh(new THREE.ConeGeometry(0.30, 1.05, 3), new THREE.MeshBasicMaterial({color:'#C94A38', side:THREE.DoubleSide})); flag.scale.z = 0.18; flag.rotation.z = Math.PI/2;
   flag.position.set(1.45, 2.55, 1.8); body.add(flag); var wheels = []; [[-1.05, -1.32, true], [1.05, -1.32, true], [-1.05, 1.32, false],
   [1.05, 1.32, false]].forEach(function (w){var holder = new THREE.Group(); holder.position.set(w[0], 0.52, w[1]);
-  var tyre = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.54, 20), new THREE.MeshLambertMaterial({color:'#1C1F26'}));
+  var tyre = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.54, 20), new THREE.MeshStandardMaterial({color:'#2B2C30', roughness:0.9}));
   tyre.rotation.z = Math.PI/2; tyre.castShadow = true; holder.add(tyre); var hub = new THREE.Mesh(new THREE.CylinderGeometry(0.25, 0.25,
-  0.58, 14), new THREE.MeshLambertMaterial({color:'#F5B82E'})); hub.rotation.z = Math.PI/2; holder.add(hub); buggy.add(holder);
+  0.58, 14), new THREE.MeshStandardMaterial({color:'#C9B68E', roughness:0.55, metalness:0.35})); hub.rotation.z = Math.PI/2; holder.add(hub); buggy.add(holder);
   wheels.push({holder:holder, tyre:tyre, front:w[2]}); }); [-1.05, 1.05].forEach(function (fx){[-1.32,
   1.32].forEach(function (fz){var fender = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.13, 8, 18, Math.PI),
-  new THREE.MeshLambertMaterial({color:P.buggyCream})); fender.position.set(fx, 0.56, fz); fender.rotation.y = Math.PI/2;
+  new THREE.MeshStandardMaterial({color:P.buggyCream, roughness:0.8})); fender.position.set(fx, 0.56, fz); fender.rotation.y = Math.PI/2;
   fender.castShadow = true; body.add(fender); }); }); var rollBar = new THREE.Mesh(new THREE.TorusGeometry(0.92, 0.09, 8, 20, Math.PI),
-  new THREE.MeshLambertMaterial({color:'#3E4454'})); rollBar.position.set(0, 1.18, 0.92); rollBar.castShadow = true; body.add(rollBar);
+  new THREE.MeshStandardMaterial({color:'#4A3E35', roughness:0.6, metalness:0.4})); rollBar.position.set(0, 1.18, 0.92); rollBar.castShadow = true; body.add(rollBar);
   var flames = []; [-0.55, 0.55].forEach(function (fx){var flame = new THREE.Mesh(new THREE.ConeGeometry(0.34, 2.1, 10),
   new THREE.MeshBasicMaterial({color:'#FFB82E', transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false}));
   flame.position.set(fx, 0.68, 2.95); flame.rotation.x = Math.PI/2; flame.visible = false; body.add(flame); flames.push(flame); });

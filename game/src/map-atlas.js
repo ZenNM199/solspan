@@ -2,7 +2,7 @@ var bakedMapCanvas = null; function worldToMap(x, z, size){return[(x+1200)/2400*
   }function bakeWorldMapCanvas(){if (bakedMapCanvas)return bakedMapCanvas; var grid = 384; var canvas = document.createElement('canvas');
   canvas.width = grid; canvas.height = grid; var ctx = canvas.getContext('2d'); var img = ctx.createImageData(grid, grid); for (var py = 0;
   py<grid; py++){for (var px = 0; px<grid; px++){var x = px/grid*2400-1200, z = py/grid*2400-1200; var h = window.SOLSPAN.baseHeight(x, z);
-  var c = window.SOLSPAN.terrainColor(x, z, h); var contour = (Math.floor(h/18)%2===0)?1:0.93; var i = (py*grid+px)*4;
+  var c = window.SOLSPAN.terrainColor(x, z, h); var contour = ((Math.floor(h/15)%2===0)?1.28:1.16); var i = (py*grid+px)*4;
   img.data[i] = Math.min(255, c[0]*255*contour); img.data[i+1] = Math.min(255, c[1]*255*contour); img.data[i+2] = Math.min(255,
   c[2]*255*contour); img.data[i+3] = 255; }}ctx.putImageData(img, 0, 0); bakedMapCanvas = canvas; return canvas;
   }function drawRoadsOnMap(ctx, size, lineWidth){ROAD_ROUTES.forEach(function (route){var samples = window.SOLSPAN.roadSamples[route.id];
