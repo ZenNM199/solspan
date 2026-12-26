@@ -104,7 +104,7 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var g = new THREE.BufferGeometry(); setAttr(g, 'position', pos, 3);
   setAttr(g, 'color', col, 3);
   setAttr(g, 'uv', uv, 2); g.setIndex(idx); g.computeVertexNormals(); return g;
-  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#B89A72'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.28)':'rgba(255,252,244,.28)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = '#B89A72'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n);
+  }function roadTex(){return S.canvasTex(256, function (c, n){c.fillStyle = '#EDE4D2'; c.fillRect(0, 0, n, n); for (var i = 0; i<5200; i++){c.fillStyle = i%3?'rgba(96,64,32,.28)':'rgba(255,252,244,.28)'; c.fillRect((i*73+i*i*7)%n,(i*149+i*i*13)%n,1+(i%3),1+(i%2));}c.fillStyle = '#B89A72'; c.fillRect(0, 0, 36, n); c.fillRect(n-36, 0, 36, n);
   c.strokeStyle='rgba(107,96,79,.4)';c.lineWidth=1;
   for(var e2=0;e2<=n;e2+=128){c.beginPath(); c.moveTo(0, e2); c.lineTo(36, e2);
   c.moveTo(n-36, e2+16); c.lineTo(n, e2+16); c.stroke(); }
