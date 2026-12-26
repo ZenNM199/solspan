@@ -56,15 +56,19 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   var gx = (x+1200)/step, gz = (z+1200)/step;
   var ix = Math.max(0, Math.min(215, Math.floor(gx))), iz = Math.max(0, Math.min(215, Math.floor(gz)));
   var fx = gx-ix, fz = gz-iz, x0 = -1200+ix*step, z0 = -1200+iz*step;
-  return S.heightAt(x0, z0)*(1-fx)*(1-fz)+S.heightAt(x0+step, z0)*fx*(1-fz)+
-  S.heightAt(x0, z0+step)*(1-fx)*fz+S.heightAt(x0+step, z0+step)*fx*fz;
+  var sw = S.heightAt(x0, z0), se = S.heightAt(x0+step, z0), nw = S.heightAt(x0, z0+step),
+  ne = S.heightAt(x0+step, z0+step);
+  return fz>=fx?sw*(1-fz)+ne*fx+nw*(fz-fx):sw*(1-fx)+se*(fx-fz)+ne*fz;
   }function roadRibbonGeometry(samples, width, lift, kind, closed){var pts = [];
   for (var i = 0; i<samples.length; i++){var a = samples[i], b = samples[(i+1)%samples.length];
   if (i===samples.length-1&&!closed){pts.push(a); break; }
-  var segLen = Math.hypot(b.x-a.x, b.z-a.z), steps = Math.max(1, Math.ceil(segLen/4));
+  var segLen = Math.hypot(b.x-a.x, b.z-a.z), steps = Math.max(1, Math.ceil(segLen/2));
   for (var s2 = 0; s2<steps; s2++){var f = s2/steps;
   pts.push({x:a.x+(b.x-a.x)*f, z:a.z+(b.z-a.z)*f, h:a.h+(b.h-a.h)*f, dist:a.dist+segLen*f}); }}
-  if (closed)pts.push(pts[0]);
+  if (closed)pts.push(pts[0]); else {var e0 = pts[0], e1 = pts[1], el = Math.hypot(e1.x-e0.x, e1.z-e0.z)||1;
+  pts.unshift({x:e0.x-(e1.x-e0.x)/el*7, z:e0.z-(e1.z-e0.z)/el*7, h:e0.h-(e1.h-e0.h)/el*7, dist:e0.dist-7});
+  var f0 = pts[pts.length-2], f1 = pts[pts.length-1], fl = Math.hypot(f1.x-f0.x, f1.z-f0.z)||1;
+  pts.push({x:f1.x+(f1.x-f0.x)/fl*7, z:f1.z+(f1.z-f0.z)/fl*7, h:f1.h+(f1.h-f0.h)/fl*7, dist:f1.dist+7}); }
   var pos = [], idx = [], col = [], uv = [],
   cRoad = new THREE.Color(kind==='shadow'?'#3B4760':'#D99B3E'), cEdge = new THREE.Color(kind==='shadow'?'#2C3648':'#B56E2C'),
   cDash = new THREE.Color(kind==='shadow'||kind==='salt'||kind==='wind'?'#22EEFF':'#FFE07A'),
@@ -72,12 +76,14 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   pts.forEach(function (s, i2){var nx = pts[Math.min(pts.length-1, i2+1)], pv = pts[Math.max(0, i2-1)];
   var dx = nx.x-pv.x, dz = nx.z-pv.z, len = Math.hypot(dx, dz)||1; s.ox = -dz/len; s.oz = dx/len;
   s.groundMax = Math.max(renderedTerrainY(s.x-s.ox*width/2, s.z-s.oz*width/2),
-  renderedTerrainY(s.x, s.z), renderedTerrainY(s.x+s.ox*width/2, s.z+s.oz*width/2));
-  s.deckY = Math.max(s.h+lift, s.groundMax+0.34); });
+  renderedTerrainY(s.x-s.ox*width/4, s.z-s.oz*width/4), renderedTerrainY(s.x, s.z),
+  renderedTerrainY(s.x+s.ox*width/4, s.z+s.oz*width/4),
+  renderedTerrainY(s.x+s.ox*width/2, s.z+s.oz*width/2));
+  s.deckY = Math.max(s.h+lift, s.groundMax+0.7); });
   for (var pass2 = 0; pass2<2; pass2++){var rawY = pts.map(function (q){return q.deckY; });
   pts.forEach(function (s, i2){var sum = 0, cnt = 0;
   for (var w2 = -2; w2<=2; w2++){var j2 = i2+w2; if (j2>=0&&j2<pts.length){sum+=rawY[j2]; cnt++; }}
-  s.deckY = Math.max(sum/cnt, s.groundMax+0.24); }); }
+  s.deckY = Math.max(sum/cnt, s.groundMax+0.6); }); }
   registerDeckSegments(pts);
   for (var i2 = 0; i2<pts.length; i2++){var s = pts[i2];
   var ox = s.ox, oz = s.oz, deckY = s.deckY;
