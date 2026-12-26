@@ -37,25 +37,25 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   function instanced(geo, color,
   points, yOff, name, colors){var vc = !!geo.attributes.color; var tx = (name==='Houses'||name==='Tents'||name==='Umbrellas')?atlasTex():name==='Grass'?grassTex():(/HarborForeground|Boats/.test(name)?null:S.grainTex());
   var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFF':color, vertexColors:vc, flatShading:'Houses Tents Umbrellas Rocks ShoreRocks CanyonForeground'.includes(name.split('_')[0])||/HarborForeground/.test(name), roughness:0.94, metalness:0.02,
-  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:0.04,
+  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:/Broad|Pine|Bush/.test(name)?.06:.04,
   transparent:name==='Grass', alphaTest:name==='Grass'?0.42:0, side:name==='Grass'?THREE.DoubleSide:THREE.FrontSide}), points.length); var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
   v = new THREE.Vector3(), sc = new THREE.Vector3(); points.forEach(function (p, i){e.set(p.tilt?((p.r*7)%1-0.5)*0.122:0, p.r,
   p.tilt?((p.r*13)%1-0.5)*0.122:0); q.setFromEuler(e); v.set(p.x, p.y!=null?p.y:p.h+yOff*p.s, p.z); sc.set(p.sx||p.s, p.sy||p.s,
   p.sz||p.s); m.compose(v, q, sc); mesh.setMatrixAt(i, m); if (colors)mesh.setColorAt(i, colorOf(colors[i%colors.length])); });
   if (colors&&mesh.instanceColor)mesh.instanceColor.needsUpdate = true; mesh.name = name; return mesh;
   }function pineGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.30, 0.48, 3.0, 8), color:'#642',
-  y:1.5}, {geo:coneGeo(3.6, 5.2, 14), color:canopy, y:5.2},
-  {geo:coneGeo(2.8, 4.6, 14), color:'#373', y:7.8, ry:0.45},
+  y:1.5}, {geo:softGeo(coneGeo(3.6,5.2,14)),color:canopy,y:5.2},
+  {geo:softGeo(coneGeo(2.8,4.6,14)),color:'#373',y:7.8,ry:.45},
   {geo:coneGeo(1.9, 3.8, 14), color:'#7A4', y:10.2, ry:0.9}]); }
   function broadleafGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.34, 0.55, 3.4, 8),
-  color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(2.9, 2)), color:canopy, y:5.9, sy:1.02},
+  color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(2.6,2)),color:canopy,y:5.9,sy:1.02},
   {geo:softGeo(icoGeo(2.2, 2)), color:'#6FA843', x:1.9, y:7.6, sy:1.15},
   {geo:softGeo(icoGeo(2.0, 2)), color:'#2E6B34', x:-2.0, y:7.2, sy:1.08},
-  {geo:softGeo(icoGeo(2.0, 2)), color:'#C9A83E', x:0.3, y:8.9, sy:1.12}]); }
+  {geo:softGeo(icoGeo(2,2)),color:'#CA3',x:.3,y:8.9,sy:1.12},{geo:softGeo(icoGeo(1.4,2)),color:'#8C4',x:-2.6,y:6.1,z:1.2},{geo:softGeo(icoGeo(1.2,2)),color:'#253',x:2.7,y:6.4,z:-1.1}]);}
   function bushGeometry(){return S.mergeColoredGeometries([
   {geo:softGeo(icoGeo(0.95, 2)), color:'#4C7A38', sy:1.05},
   {geo:softGeo(icoGeo(0.70, 2)), color:'#6FA843', x:0.80, y:0.55, sy:1.0},
-  {geo:softGeo(icoGeo(0.64, 2)), color:'#356B2A', x:-0.78, y:0.50, sy:.98}]); }
+  {geo:softGeo(icoGeo(.64,2)),color:'#362',x:-.78,y:.5,sy:.98},{geo:softGeo(icoGeo(.48,2)),color:'#AC4',x:.25,y:.95,z:.45}]);}
   function houseGeometry(){var roofShape = new THREE.Shape();
   roofShape.moveTo(-4.3, 0); roofShape.lineTo(4.3, 0); roofShape.lineTo(0, 3.3); roofShape.closePath();
   var roofGeo = new THREE.ExtrudeGeometry(roofShape, {depth:7.0, bevelEnabled:false});
@@ -184,7 +184,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:new THREE.PlaneGeometry(2.6, 1.7), color:'#F2E8D8', y:0.85, ry:Math.PI/2}]);
   group.add(instanced(grassGeo, '#FFF', grassPts, 0, 'Grass')); total+=grassPts.length;
   var saltParts = []; for (var spi = 0; spi<340; spi++){var spx = -825+(spi*73)%235, spz = -580+(spi*149)%195;
-  saltParts.push({geo:cylinderGeo(1.7+(spi%4)*0.5, 2.1+(spi%4)*0.5, 0.13, 7), color:['#D9A05E','#C07F3E','#9A5F2C','#6E4522'][spi%4],
+  saltParts.push({geo:cylinderGeo(2.3+(spi%4)*.6,2.7+(spi%4)*.6,.16,7),color:['#E8B06A','#C47F3E','#8A5226','#5A3418'][spi%4],
   x:spx, y:hAt(spx, spz)+0.20, z:spz, ry:spi*0.7}); }
   var saltCrust = meshOf(S.mergeColoredGeometries(saltParts),
   mkMat({vertexColors:true, roughness:0.82, metalness:0.02})); saltCrust.castShadow = false;
