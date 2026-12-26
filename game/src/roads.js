@@ -1,9 +1,8 @@
 var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', name:'The Sun Ring', kind:'sun', closed:true, points:[[0,
   910], [0, 740], [170, 660], [345, 615], [520, 340], [640, 60], [660, -360], [430, -610], [90, -700], [-330, -680], [-640, -540], [-730,
   -300], [-720, -40], [-660, 240], [-560, 420], [-330, 640], [-120, 830]]}, {id:'caldera-south', name:'Caldera South Spiral', kind:'sun',
-  closed:false, points:[[0, 120], [120, 40], [190, -90], [150, -210], [40, -300], [-60, -270], [-30, -190]]}, {id:'caldera-west',
-  name:'Caldera West Spiral', kind:'sun', closed:false, points:[[-220, -240], [-150, -330], [-40, -360], [60, -300], [40, -190], [-30,
-  -170]]}, {id:'shadow', name:'Amber Shadow Cut', kind:'shortcut', closed:false, points:[[-560, 420], [-625, 300], [-655, 170], [-690, 60],
+  closed:false, points:[[0, 120], [120, 40], [190, -90], [150, -210], [40, -300], [-60, -270], [-38, -205], [-16, -198]]}, {id:'caldera-west',
+  name:'Caldera West Spiral', kind:'sun', closed:false, points:[[-220, -240], [-150, -330], [-40, -360], [60, -300], [40, -190], [-30, -170], [-28, -200]]}, {id:'shadow', name:'Amber Shadow Cut', kind:'shortcut', closed:false, points:[[-560, 420], [-625, 300], [-655, 170], [-690, 60],
   [-720, -40]]}, {id:'salt', name:'Salt-Brine Sprint', kind:'shortcut', closed:false, points:[[-640, -540], [-520, -480], [-400, -400],
   [-290, -310], [-220, -240]]}, {id:'wind', name:'Pine Wind-Ridge', kind:'shortcut', closed:false, points:[[520, 340], [565, 140], [610,
   -40], [645, -230], [660, -360]]}]; var roadSegments = []; var roadSamples = {}; function catmull(p0, p1, p2, p3, t){var t2 = t*t,
@@ -52,9 +51,17 @@ var S = window.SOLSPAN; var ROAD_WIDTH = 11; var ROAD_ROUTES = [{id:'sunring', n
   cRoad = new THREE.Color(kind==='shadow'?'#3B4760':'#D99B3E'), cEdge = new THREE.Color(kind==='shadow'?'#2C3648':'#B56E2C'),
   cDash = new THREE.Color(kind==='shadow'||kind==='salt'||kind==='wind'?'#22EEFF':'#FFE07A'),
   cBand = new THREE.Color(kind==='shadow'?'#46536B':'#D9A45C'), cTrack = new THREE.Color(kind==='shadow'?'#333F55':'#C99A55'), cSkirt = new THREE.Color(kind==='shadow'?'#232B3A':'#6E4520');
-  for (var i2 = 0; i2<pts.length; i2++){var s = pts[i2], nx = pts[Math.min(pts.length-1, i2+1)],
-  pv = pts[Math.max(0, i2-1)]; var dx = nx.x-pv.x, dz = nx.z-pv.z, len = Math.hypot(dx, dz)||1;
-  var ox = -dz/len, oz = dx/len, deckY = s.h+lift;
+  pts.forEach(function (s, i2){var nx = pts[Math.min(pts.length-1, i2+1)], pv = pts[Math.max(0, i2-1)];
+  var dx = nx.x-pv.x, dz = nx.z-pv.z, len = Math.hypot(dx, dz)||1; s.ox = -dz/len; s.oz = dx/len;
+  s.groundMax = Math.max(renderedTerrainY(s.x-s.ox*width/2, s.z-s.oz*width/2),
+  renderedTerrainY(s.x, s.z), renderedTerrainY(s.x+s.ox*width/2, s.z+s.oz*width/2));
+  s.deckY = Math.max(s.h+lift, s.groundMax+0.34); });
+  for (var pass2 = 0; pass2<2; pass2++){var rawY = pts.map(function (q){return q.deckY; });
+  pts.forEach(function (s, i2){var sum = 0, cnt = 0;
+  for (var w2 = -2; w2<=2; w2++){var j2 = i2+w2; if (j2>=0&&j2<pts.length){sum+=rawY[j2]; cnt++; }}
+  s.deckY = Math.max(sum/cnt, s.groundMax+0.24); }); }
+  for (var i2 = 0; i2<pts.length; i2++){var s = pts[i2];
+  var ox = s.ox, oz = s.oz, deckY = s.deckY;
   var dash = Math.floor(s.dist/15)%2===0?cDash:cRoad;
   var band = Math.floor(s.dist/7)%2===0?cBand:cRoad, band2 = Math.floor(s.dist/7)%2===0?cRoad:cBand;
   [[-width/2-0.9, cEdge, -0.35], [-width/2, cRoad, 0], [-3.6, band, 0], [-1.55, cTrack, 0], [-0.85, cRoad, 0],

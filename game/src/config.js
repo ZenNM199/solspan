@@ -24,7 +24,7 @@ window.SOLSPAN = window.SOLSPAN||{}; var SOLSPAN_CONFIG = {bannerMain:'ALIGN 6 S
   kind:'lighthouse'}, {id:'monolith', name:'Canyon Monolith Bridge', short:'Canyon Monolith', x:-720, z:-40, baseY:54, height:64, beacon:6,
   kind:'monolith'}, {id:'crown', name:'Great Heliostat Crown', short:'Crown', x:0, z:-220, baseY:145, height:110, beacon:0, kind:'crown'}];
   var WAYSTONES = [[-120, 860], [210, 700], [430, 560], [-330, 640], [-700, 470], [-652, 212], [-760, -160], [-520, -420], [-820, -700],
-  [-300, -760], [90, -640], [420, -560], [700, -120], [610, 90], [760, 300], [400, 520], [-90, 300], [150, -60]].map(function (p,
+  [-300, -760], [90, -640], [420, -560], [700, -120], [610, 90], [760, 300], [434, 512], [-90, 300], [150, -60]].map(function (p,
   i){return{id:i+1, x:p[0], z:p[1], height:4.5}; }); var SUN_CAIRNS = [[60, 800], [-420, 500], [-680, 120], [-460, -470], [560, 40], [180,
   -300]].map(function (p, i){return{id:i+1, x:p[0], z:p[1]}; }); var WIND_GATES = [[565, 140], [610, -40], [645, -230]].map(function (p,
   i){return{id:i+1, x:p[0], z:p[1]}; }); var SHORTCUT_ROUTES = [{id:'shadow', name:'Amber Shadow Cut', label:'SHADOW CUT', from:'arch',

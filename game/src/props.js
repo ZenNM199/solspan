@@ -44,10 +44,10 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   980]); houses.forEach(function (p){p.s*=1.55; }); group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'Houses', ['#FFFFFF',
   '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4'])); total+=houses.length; var rocks = scatterPoints(100, function (x, z,
   h){var b = S.biomeAt(x, z).id; return b==='canyon'||b==='caldera'; }, 24680, [-1020, 300, -520, 520]);
-  rocks = rocks.filter(function (p){return slopeDiff(p.x, p.z, 4)<9; }); rocks.forEach(function (p){p.sy = p.s*0.65; p.y = groundY(p.x, p.z, 3*p.s)+0.8*p.s-0.8; if (S.biomeAt(p.x, p.z).id==='caldera'){p.sy = p.s*0.18; p.y-=p.s*0.9; }}); group.add(instanced(softGeo(new THREE.IcosahedronGeometry(2.6, 1)), '#7E7868', rocks, 0, 'Rocks', ['#7E7868', '#646D63', '#8A7A62'])); total+=rocks.length; var docks = []; for (var i = 0; i<28; i++){var dx = 352+(i%2)*9, dz = 468+Math.floor(i/2)*11;
+  rocks = rocks.filter(function (p){return slopeDiff(p.x, p.z, 4)<9; }); rocks.forEach(function (p){p.sy = p.s*0.65; p.y = groundY(p.x, p.z, 3*p.s)+0.8*p.s-0.8; if (S.biomeAt(p.x, p.z).id==='caldera'){p.sy = p.s*0.18; p.y-=p.s*0.9; }}); group.add(instanced(softGeo(new THREE.IcosahedronGeometry(2.6, 1)), '#7E7868', rocks, 0, 'Rocks', ['#7E7868', '#646D63', '#8A7A62'])); total+=rocks.length; var docks = []; for (var i = 0; i<28; i++){var dx = 320+(i%2)*9, dz = 468+Math.floor(i/2)*11;
   docks.push({x:dx, z:dz, h:0, y:1.6, r:0, s:1}); }group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 0,
   'DockPosts')); total+=docks.length; var planks = new THREE.Mesh(new THREE.BoxGeometry(11, 0.35, 124),
-  new THREE.MeshLambertMaterial({color:'#9A6A3A'})); planks.position.set(356, 3.1, 523); planks.rotation.y = 0.06;
+  new THREE.MeshLambertMaterial({color:'#9A6A3A'})); planks.position.set(324, 3.1, 523); planks.rotation.y = 0.06;
   planks.name = 'BayDockPlanks'; group.add(planks); var forkStone = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 1.05, 4.6, 6),
   new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); var fsY = groundY(-678, 218, 5);
   forkStone.position.set(-678, fsY+2.1, 218); forkStone.rotation.y = 0.6; forkStone.name = 'ForkWaystone52m'; group.add(forkStone);
@@ -77,10 +77,15 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:new THREE.ConeGeometry(5.2, 1.9, 9), color:'#FFFFFF', y:7.9}]); var umbs = [[392, 586], [407, 561], [422, 537], [437, 513], [380,
   598]].map(function (p){return{x:p[0], z:p[1], h:hAt(p[0], p[1]), r:0.4, s:0.90}; }); group.add(instanced(umbGeo, '#FFFFFF', umbs, 0,
   'Umbrellas', ['#C65B3C', '#EFE0C4', '#3B6D8C', '#E48A3A', '#F6EBD6'])); total+=umbs.length; var penGeo = new THREE.ConeGeometry(1.8, 3.6,
-  3); penGeo.rotateZ(Math.PI); penGeo.scale(1, 1, 0.16); var pens = [], poles = []; for (var bs = 0; bs<6; bs++){var bx = 380+bs*9,
-  bz = 602-bs*28; poles.push({x:bx, z:bz, h:hAt(bx, bz), r:0, s:1}); poles.push({x:bx+36, z:bz-20, h:hAt(bx+36, bz-20), r:0, s:1});
-  for (var bp = 0; bp<7; bp++){var bt = (bp+0.5)/7, px = bx+36*bt, pz = bz-20*bt; pens.push({x:px, z:pz, h:0, r:0.5, s:0.75, y:hAt(px,
-  pz)+10.6-Math.sin(bt*Math.PI)*2.1}); }}group.add(instanced(new THREE.CylinderGeometry(0.16, 0.2, 11.5, 6), '#7A4A26', poles, 5.75,
+  3); penGeo.rotateZ(Math.PI); penGeo.scale(1, 1, 0.16); var pens = [], poles = [], bring = S.roadSamples.sunring, bstart = 0, bbest = 1e18;
+  bring.forEach(function (q, qi){var bd = Math.hypot(q.x-345, q.z-615); if (bd<bbest){bbest = bd; bstart = qi; }});
+  function roadSide(qi, off){var q = bring[qi], qn = bring[Math.min(bring.length-1, qi+1)],
+  qp = bring[Math.max(0, qi-1)], qdx = qn.x-qp.x, qdz = qn.z-qp.z, ql = Math.hypot(qdx, qdz)||1;
+  var px2 = q.x+(-qdz/ql)*off, pz2 = q.z+(qdx/ql)*off; return{x:px2, z:pz2, h:hAt(px2, pz2), r:0, s:1}; }
+  for (var bs = 0; bs<6; bs++){var bq = bstart+8+bs*2, pa = roadSide(bq, -13), pb = roadSide(bq, 13);
+  poles.push(pa); poles.push(pb);
+  for (var bp = 0; bp<7; bp++){var bt = (bp+0.5)/7, px = pa.x+(pb.x-pa.x)*bt, pz = pa.z+(pb.z-pa.z)*bt;
+  pens.push({x:px, z:pz, h:0, r:0.5, s:0.45, y:Math.max(pa.h, pb.h)+10.6-Math.sin(bt*Math.PI)*2.1}); }}group.add(instanced(new THREE.CylinderGeometry(0.16, 0.2, 11.5, 6), '#7A4A26', poles, 5.75,
   'BuntingPoles')); group.add(instanced(penGeo, '#FFFFFF', pens, 0, 'Bunting', ['#C65B3C', '#EFE0C4', '#3B6D8C', '#E48A3A', '#D9A05B', '#5B8D3E'])); total+=pens.length+poles.length; var chv = [], edge = [], mile = [], ring = S.roadSamples.sunring; for (var ri = 0;
   ri<ring.length-1; ri++){var ra = ring[ri], rb = ring[ri+1]; if (ra.x<295||ra.x>485||ra.z<415||ra.z>660)continue; var rdx = rb.x-ra.x,
   rdz = rb.z-ra.z, rdl = Math.hypot(rdx, rdz)||1; var rox = -rdz/rdl, roz = rdx/rdl, rhd = Math.atan2(rdx, rdz);
@@ -92,9 +97,8 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   'SunMilestones')); var slabs = shore.slice(0, 6).map(function (q){return{x:q.x+14, z:q.z+6, h:0, y:0.3, r:q.r, s:1, sx:2.6, sy:0.55,
   sz:1.9}; }); group.add(instanced(softGeo(new THREE.IcosahedronGeometry(1.9, 1)), '#7E7868', slabs, 0, 'ShoreSlabs'));
   total+=mile.length+slabs.length; var lampGeo = S.mergeColoredGeometries([{geo:new THREE.CylinderGeometry(0.14, 0.18, 5.6, 6),
-  color:'#4A3420', y:2.8}, {geo:new THREE.SphereGeometry(0.62, 10, 8), color:'#FFD859', y:5.9}]); var lamps = []; for (var li = 0; li<16;
-  li++){var lx = 366+(li%2)*26, lz = 470+Math.floor(li/2)*22; lamps.push({x:lx, z:lz, h:hAt(lx, lz), r:0, s:1.15});
-  }group.add(instanced(lampGeo, '#FFFFFF', lamps, 0, 'DockLamps')); total+=lamps.length; var mill = new THREE.Group(), millY = hAt(372,
+  color:'#4A3420', y:2.8}, {geo:new THREE.SphereGeometry(0.62, 10, 8), color:'#FFD859', y:5.9}]); var lamps = []; for (var li = 0; li<16; li++){var lp = roadSide(bstart+li*2, li%2?13.5:-13.5);
+  lp.s = 1.15; lamps.push(lp); }group.add(instanced(lampGeo, '#FFFFFF', lamps, 0, 'DockLamps')); total+=lamps.length; var mill = new THREE.Group(), millY = hAt(372,
   532); mill.position.set(372, millY, 532); var tower = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 4.8, 25, 10),
   new THREE.MeshLambertMaterial({color:'#F2E2C4'})); tower.position.y = 12.5; tower.castShadow = true; mill.add(tower);
   var cap = new THREE.Mesh(new THREE.ConeGeometry(4.4, 5, 10), new THREE.MeshLambertMaterial({color:'#D6633B'})); cap.position.y = 27;
@@ -143,12 +147,12 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   side:THREE.DoubleSide, shininess:110})); mirror.position.y = 7.4; mirror.rotation.x = -0.5; g.add(mirror); g.name = 'SunCairn_'+c.id;
   group.add(g); propObjects.cairns.push({data:c, group:g, mirror:mirror, y:y}); }); return group;
   }function buildWindGates(){var group = new THREE.Group(); group.name = 'WindGates';
-  WIND_GATES.forEach(function (gate){var y = S.heightAt(gate.x, gate.z); var g = new THREE.Group(); g.position.set(gate.x, y, gate.z); [-6,
-  6].forEach(function (off){var post = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 11, 7),
+  WIND_GATES.forEach(function (gate){var y = S.heightAt(gate.x, gate.z); var g = new THREE.Group(); g.position.set(gate.x, y, gate.z); [-7.5,
+  7.5].forEach(function (off){var post = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 11, 7),
   new THREE.MeshLambertMaterial({color:'#7A4A26'})); post.position.set(off, 5.5, 0); post.castShadow = true; g.add(post);
   var flag = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.2), new THREE.MeshBasicMaterial({color:'#D93A2B', side:THREE.DoubleSide}));
   flag.position.set(off+(off<0?1.6:-1.6), 10.2, 0); flag.name = 'WindFlag'; g.add(flag); });
-  var beam = new THREE.Mesh(new THREE.BoxGeometry(13, 0.7, 0.7), new THREE.MeshLambertMaterial({color:'#F5B82E'})); beam.position.y = 11;
+  var beam = new THREE.Mesh(new THREE.BoxGeometry(16, 0.7, 0.7), new THREE.MeshLambertMaterial({color:'#F5B82E'})); beam.position.y = 11;
   g.add(beam); g.name = 'WindGate_'+gate.id; group.add(g); propObjects.windGates.push({data:gate, group:g, y:y, cooldown:0}); });
   return group; }function updatePropAnimations(time){propObjects.waystones.forEach(function (w,
   i){if (w.gem.visible){w.gem.rotation.y = time*1.6+i; w.gem.position.y = w.y+w.data.height+0.25+Math.sin(time*2+i)*0.12; }});
