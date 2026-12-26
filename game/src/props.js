@@ -34,9 +34,9 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   for (var i = 0; i<150; i++){var x = 6+(i*37)%244, h = 90+(i*29)%130;
   c.strokeStyle = i%3?'rgba(150,124,62,0.95)':'rgba(92,116,52,0.95)'; c.lineWidth = 3;
   c.beginPath(); c.moveTo(x, n); c.quadraticCurveTo(x+((i%5)-2)*5, n-h*0.6, x+((i%7)-3)*7, n-h); c.stroke(); } }, 1, 1); }
-  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#D8E6C8';c.fillRect(0,0,n,n);for(var i=0;i<2600;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=6+(i%5)*4;c.fillStyle=i%4?'rgba(24,66,28,.70)':i%3?'rgba(126,184,74,.75)':'rgba(238,230,160,.65)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},1,1));}
+  var LT; function leafTex(){return LT||(LT=S.canvasTex(256,function(c,n){c.fillStyle='#9DBE7A';c.fillRect(0,0,n,n);for(var i=0;i<2600;i++){var x=(i*73+i*i*11)%n,y=(i*149+i*i*7)%n,r=6+(i%5)*4;c.fillStyle=i%4?'rgba(18,58,24,.78)':i%3?'rgba(92,160,52,.80)':'rgba(214,190,92,.70)';c.beginPath();c.ellipse(x,y,r,r*.45,(i%7)*.45,0,7);c.fill();}},1,1));}
   function instanced(geo,color,points,yOff,name,colors){var vc = !!geo.attributes.color; var leaf = /Broad|Pine|Bush/.test(name); var tx = leaf?leafTex():/Houses|Tents|Umbrellas/.test(name)?atlasTex():name==='Grass'?grassTex():/Harbor|Boats/.test(name)?null:S.grainTex();var mesh = new THREE.InstancedMesh(geo, mkMat({color:colors||vc?'#FFF':color, vertexColors:vc, flatShading:'Houses Tents Umbrellas Rocks ShoreRocks CanyonForeground'.includes(name.split('_')[0])||/HarborForeground/.test(name), roughness:0.94, metalness:0.02,
-  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.25:.04,
+  map:tx, bumpMap:name==='Grass'?null:tx, bumpScale:leaf?.18:.04,
   transparent:name==='Grass', alphaTest:name==='Grass'?0.42:0, side:name==='Grass'?THREE.DoubleSide:THREE.FrontSide}), points.length); var m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(),
   v = new THREE.Vector3(), sc = new THREE.Vector3(); points.forEach(function (p, i){e.set(p.tilt?((p.r*7)%1-0.5)*0.122:0, p.r,
   p.tilt?((p.r*13)%1-0.5)*0.122:0); q.setFromEuler(e); v.set(p.x, p.y!=null?p.y:p.h+yOff*p.s, p.z); sc.set(p.sx||p.s, p.sy||p.s,
@@ -75,7 +75,7 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   trees = trees.filter(function (p){return Math.hypot(p.x-490, p.z-610)>85; }); trees.forEach(function (p){p.s = Math.min(1.42,
   Math.max(0.78, p.s*1.55)); p.tilt = true; }); var pines = trees.filter(function (p){return S.biomeAt(p.x, p.z).id==='ridge'; });
   var cypress = trees.filter(function (p){return S.biomeAt(p.x, p.z).id!=='ridge'; });
-  var treeCols = ['#3E7D33', '#5C9438', '#7FB84A', '#C4742E'];
+  var treeCols = ['#2E6B2A', '#4A8430', '#6FA83E', '#B85E24'];
   treeCols.forEach(function (c, i){var subset = pines.filter(function (_, j){return j%4===i; });
   if (subset.length)addInst(pineGeometry(c), c, subset, 0, 'PineTrees3Tier_'+i); }); treeCols.forEach(function (c, i){var subset = cypress.filter(function (_, j){return j%4===i; });
   if (subset.length)addInst(broadleafGeometry(c), c, subset, 0, 'Broadleaf_'+i); });
@@ -188,9 +188,9 @@ var S = window.SOLSPAN; var UV_WALL = [0, 0, 0.5, 0.5]; var propObjects = {wayst
   {geo:planeGeo(2.6, 1.7), color:'#F2E8D8', y:0.85, ry:PI/2}]);
   addInst(grassGeo, '#FFF', grassPts, 0, 'Grass');
   var saltParts = []; for (var sgx = 0; sgx<58; sgx++)for (var sgz = 0; sgz<50; sgz++){
-  var spx = -838+sgx*3.6+(sgz%2)*1.8+Math.sin(sgx*12.9+sgz*7.7)*1.1, spz = -590+sgz*3.3+Math.cos(sgx*5.3+sgz*11.1)*1.0;
+  var spx = -806+sgx*2.5+(sgz%2)*1.25+Math.sin(sgx*12.9+sgz*7.7)*1.1, spz = -562+sgz*2.3+Math.cos(sgx*5.3+sgz*11.1)*1.0;
   if (S.distanceToRoad(spx, spz)<10)continue;
-  saltParts.push({geo:cylinderGeo(1.45, 1.6, .10, 6), color:['#EAD9B8', '#DEC49A', '#D2AF7E', '#BE9668'][(sgx*3+sgz)%4],
+  saltParts.push({geo:cylinderGeo(.98, 1.08, .10, 6), color:['#D9A45E', '#C98A44', '#B87634', '#9E6228'][(sgx*3+sgz)%4],
   x:spx, y:hAt(spx, spz)-0.02, z:spz, sx:.82+((sgx*7+sgz)%5)*.11, sz:.82+((sgx+sgz*3)%5)*.11, ry:Math.sin(sgx*3.1+sgz)*0.5}); }
   var saltCrust = meshOf(mergeGeo(saltParts),
   (function(){var t=S.grainTex().clone();t.repeat.set(4,4);t.needsUpdate=true;return mkMat({vertexColors:true,map:t,roughness:.82,metalness:.02});})()); saltCrust.castShadow = false;

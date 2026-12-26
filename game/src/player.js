@@ -11,7 +11,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var robe = add(lathe([[.27,.36],[.20,.52],[.145,.72],[.135,.88],[.17,1.06],[.205,1.22],[.155,1.33],[.10,1.39]]), coat);
   add(cylinderGeo(0.170, 0.175, 0.07, 14), '#4A3222', 0, 0.85, 0);
   add(boxGeo(0.09, 0.06, 0.03), '#D9A74A', 0, 0.85, -0.175);
-  robe.scale.set(.94,1,.72);
+  robe.scale.set(1.02,1,.78);
   var collar = add(torusGeo(0.155, 0.05, 8, 18), scarfC, 0, 1.35, 0); collar.rotation.x = PI/2;
   [-1, 1].forEach(function (sg){var coatTail = add(boxGeo(0.17, 0.54, 0.035), coat, sg*0.10, 0.58, 0.19);
   coatTail.rotation.x = 0.24; coatTail.rotation.z = sg*0.09;
@@ -69,11 +69,11 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   var g = o.geometry.clone(); g.applyMatrix4(o.matrixWorld);
   parts.push({geo:g, color:'#'+o.material.color.getHexString()}); });
   return mergeGeo(parts); }
-  function createPlayerRig(){var rig = buildTraveler({coat:'#D95F33', scarf:'#F2E3C2', hat:'#C9A86A'});
+  function createPlayerRig(){var rig = buildTraveler({coat:'#C94A24', scarf:'#F2E3C2', hat:'#C9A86A'});
   rig.name = 'Surveyor';
   var glider = groupOf(); glider.name = 'SolarGliderWings';
   var pos = [], col = [], idx = [], vi = 0;
-  [-1, 1].forEach(function (sg){var cols=['#E8763A','#C95024','#F2C96B'];
+  [-1, 1].forEach(function (sg){var cols=['#E85A24','#B83A18','#F2B84B'];
   for (var k = 0; k<3; k++){var x0 = sg*(0.12+k*0.92), x1 = sg*(1.04+k*0.92);
   var y0 = 0.04+k*0.11, y1 = 0.15+k*0.11, zf = -0.95+k*0.55, zb = 0.74-k*0.10;
   pos.push(0, 0.14, -0.72, x0, y0+.07, zf, x0, y0, zb, x1, y1+.07, zf+0.44, x1, y1, zb-0.10);
@@ -91,7 +91,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   setAttr(wingGeo, 'color', col, 3); var wuv=[]; for (var wi=0;wi<pos.length;wi+=3)wuv.push(pos[wi]/6+.5,pos[wi+2]/2+.5); setAttr(wingGeo,'uv',wuv,2); var wtx=S.grainTex().clone(); wtx.repeat.set(3,3); wtx.needsUpdate=true;
   wingGeo.setIndex(idx); wingGeo.computeVertexNormals();
   var wing = meshOf(wingGeo, mkMat({vertexColors:true,
-  side:2,roughness:.85,emissive:'#765',map:wtx,bumpMap:wtx,bumpScale:.08})); wing.castShadow = true; glider.add(wing);
+  side:2,roughness:.85,emissive:'#432',map:wtx,bumpMap:wtx,bumpScale:.08})); wing.castShadow = true; glider.add(wing);
   var bar = part(cylinderGeo(0.04, 0.04, 1.5, 6), '#4E3524', 0, -0.40, -0.42);
   bar.rotation.z = PI/2; glider.add(bar);
   [-0.22, 0.22].forEach(function (sx){var st = part(cylinderGeo(0.025, 0.025, 0.78, 5),
