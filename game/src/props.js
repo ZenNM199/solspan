@@ -44,10 +44,10 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   980]); houses.forEach(function (p){p.s*=1.55; }); group.add(instanced(houseGeometry(), '#F2E4C8', houses, 0, 'Houses', ['#FFFFFF',
   '#FFF6E8', '#F7EBD2', '#FFFFFF', '#F2E2C4'])); total+=houses.length; var rocks = scatterPoints(100, function (x, z,
   h){var b = S.biomeAt(x, z).id; return b==='canyon'||b==='caldera'; }, 24680, [-1020, 300, -520, 520]);
-  rocks = rocks.filter(function (p){return slopeDiff(p.x, p.z, 4)<9; }); rocks.forEach(function (p){p.sy = p.s*0.65; p.y = groundY(p.x, p.z, 3*p.s)+0.8*p.s-0.8; if (S.biomeAt(p.x, p.z).id==='caldera'){p.sy = p.s*0.18; p.y-=p.s*0.9; }}); group.add(instanced(softGeo(new THREE.IcosahedronGeometry(2.6, 1)), '#7E7868', rocks, 0, 'Rocks', ['#7E7868', '#646D63', '#8A7A62'])); total+=rocks.length; var docks = []; for (var i = 0; i<28; i++){var dx = 320+(i%2)*9, dz = 468+Math.floor(i/2)*11;
+  rocks = rocks.filter(function (p){return slopeDiff(p.x, p.z, 4)<9; }); rocks.forEach(function (p){p.sy = p.s*0.65; p.y = groundY(p.x, p.z, 3*p.s)+0.8*p.s-0.8; if (S.biomeAt(p.x, p.z).id==='caldera'){p.sy = p.s*0.18; p.y-=p.s*0.9; }}); group.add(instanced(softGeo(new THREE.IcosahedronGeometry(2.6, 1)), '#7E7868', rocks, 0, 'Rocks', ['#7E7868', '#646D63', '#8A7A62'])); total+=rocks.length; var docks = []; for (var i = 0; i<28; i++){var dx = 326-Math.floor(i/2)*4.6, dz = 548+(i%2?4.2:-4.2);
   docks.push({x:dx, z:dz, h:0, y:1.6, r:0, s:1}); }group.add(instanced(new THREE.CylinderGeometry(0.3, 0.3, 4.5, 6), '#7A4A26', docks, 0,
-  'DockPosts')); total+=docks.length; var planks = new THREE.Mesh(new THREE.BoxGeometry(11, 0.35, 124),
-  new THREE.MeshLambertMaterial({color:'#9A6A3A'})); planks.position.set(324, 3.1, 523); planks.rotation.y = 0.06;
+  'DockPosts')); total+=docks.length; var planks = new THREE.Mesh(new THREE.BoxGeometry(66, 0.35, 10),
+  new THREE.MeshLambertMaterial({color:'#9A6A3A'})); planks.position.set(296, 3.1, 548); planks.rotation.y = 0;
   planks.name = 'BayDockPlanks'; group.add(planks); var forkStone = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 1.05, 4.6, 6),
   new THREE.MeshPhongMaterial({color:'#2D6E96', emissive:0x0B5566, shininess:80, flatShading:true})); var fsY = groundY(-678, 218, 5);
   forkStone.position.set(-678, fsY+2.1, 218); forkStone.rotation.y = 0.6; forkStone.name = 'ForkWaystone52m'; group.add(forkStone);

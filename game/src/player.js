@@ -57,10 +57,14 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   var flames = []; [-0.55, 0.55].forEach(function (fx){var flame = new THREE.Mesh(new THREE.ConeGeometry(0.34, 2.1, 10),
   new THREE.MeshBasicMaterial({color:'#FFB82E', transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false}));
   flame.position.set(fx, 0.68, 2.95); flame.rotation.x = Math.PI/2; flame.visible = false; body.add(flame); flames.push(flame); });
-  var dust = []; for (var d = 0; d<4; d++){var puff = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 6),
+  var driver = createPlayerRig(); driver.name = 'BuggyDriver'; driver.position.set(0, 1.02, 0.55);
+  driver.scale.setScalar(SOLSPAN_CONFIG.foot.surveyorScaleInBuggy); driver.visible = false;
+  driver.userData.legs.forEach(function (leg){leg.rotation.x = 1.25; });
+  driver.userData.arms.forEach(function (arm, ai){arm.rotation.x = 0.72; arm.rotation.z = ai?-0.38:0.38; });
+  body.add(driver); var dust = []; for (var d = 0; d<4; d++){var puff = new THREE.Mesh(new THREE.SphereGeometry(0.65, 8, 6),
   new THREE.MeshBasicMaterial({color:'#E8C996', transparent:true, opacity:0})); puff.visible = false; buggy.add(puff);
   dust.push({mesh:puff, life:0}); }buggy.userData = {body:body, wheels:wheels, leds:leds, sail:sail, flag:flag, dust:dust, dustIndex:0,
-  flames:flames}; return buggy; }function createPlayerState(){return{mode:'buggy', x:SOLSPAN_CONFIG.spawn.x, z:SOLSPAN_CONFIG.spawn.z,
+  flames:flames, driver:driver}; return buggy; }function createPlayerState(){return{mode:'buggy', x:SOLSPAN_CONFIG.spawn.x, z:SOLSPAN_CONFIG.spawn.z,
   y:SOLSPAN_CONFIG.spawn.y, yaw:0, speed:0, steer:0, vy:0, grounded:true, walkPhase:0, buggyX:SOLSPAN_CONFIG.spawn.x,
   buggyZ:SOLSPAN_CONFIG.spawn.z, buggyYaw:0, battery:SOLSPAN_CONFIG.solar.startBattery, batteryCap:100, windTimer:0, aimBeacon:null,
   aimAngle:0, displaySpeedKmh:null, displayBattery:null, displayRate:null, gliding:false, glideSpeed:0, thermalRate:0, sunSurge:false,
@@ -79,9 +83,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   var cy = Math.cos(state.buggyYaw), sy = Math.sin(state.buggyYaw), grounds = [];
   [[-1.05, -1.32], [1.05, -1.32], [-1.05, 1.32], [1.05, 1.32]].forEach(function (w){
   var wx = state.buggyX+w[0]*cy+w[1]*sy, wz = state.buggyZ-w[0]*sy+w[1]*cy;
-  var rd = S.nearestRoadInfo(wx, wz).dist;
-  var lift = rd<=6.4?0.24:rd>=8.4?0:0.24*(8.4-rd)/2;
-  grounds.push(S.heightAt(wx, wz)+lift); });
+  grounds.push(S.roadSurfaceY(wx, wz)); });
   var gAvg = (grounds[0]+grounds[1]+grounds[2]+grounds[3])/4;
   var gFront = (grounds[0]+grounds[1])/2, gRear = (grounds[2]+grounds[3])/2;
   var gLeft = (grounds[0]+grounds[2])/2, gRight = (grounds[1]+grounds[3])/2;
@@ -93,5 +95,5 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = new THREE.Mes
   buggy.rotation.order = 'YXZ';
   buggy.rotation.set(pitch, state.buggyYaw, roll);
   buggy.position.set(state.buggyX, gAvg+0.02+Math.min(0.28, Math.max(0, need-0.03)*0.45), state.buggyZ);
-  u.body.rotation.x = state.mode==='buggy'&&state.speed>1?-0.03:0;
+  if (u.driver)u.driver.visible = state.mode!=='buggy'; u.body.rotation.x = state.mode==='buggy'&&state.speed>1?-0.03:0;
   u.body.rotation.z = state.mode==='buggy'?-state.steer*Math.min(1, Math.abs(state.speed)/18)*0.08:0; u.wheels.forEach(function (w){w.tyre.rotation.x+=(state.mode==='buggy'?state.speed:0)*0.016/0.52; if (w.front)w.holder.rotation.y = state.steer*0.42; }); var lit = Math.round(state.battery/state.batteryCap*8); u.leds.forEach(function (led, i){led.material.color.set(i<lit?'#2AF5D2':'#274B4A'); }); u.sail.rotation.x = -0.3-(state.charging?0.12:0); u.flag.rotation.y = Math.sin(time*6)*0.4; if (u.flames)u.flames.forEach(function (fl){fl.visible = !!state.boosting; fl.scale.set(1, 1+Math.sin(time*31)*0.22, 1); }); if (state.mode==='buggy'){rig.position.set(0, 1.02, 0.55); rig.scale.setScalar(SOLSPAN_CONFIG.foot.surveyorScaleInBuggy); rig.rotation.set(0, 0, 0); if (rig.parent!==u.body)u.body.add(rig); rig.userData.legs.forEach(function (leg){leg.rotation.x = 1.25; }); rig.userData.arms.forEach(function (arm, ai){arm.rotation.x = 0.72; arm.rotation.z = ai?-0.38:0.38; }); }else {if (rig.parent!==S.scene)S.scene.add(rig); rig.position.set(state.x, state.y, state.z); rig.scale.setScalar(state.rigScale||1); rig.rotation.set(0, state.yaw, 0); var swing = Math.sin(state.walkPhase)*Math.min(1, state.speed/6)*0.75; if (state.gliding){rig.rotation.x = 0.42; rig.userData.legs[0].rotation.x = 0.55; rig.userData.legs[1].rotation.x = 0.55; rig.userData.arms[0].rotation.z = 0.85; rig.userData.arms[1].rotation.z = -0.85; rig.userData.arms[0].rotation.x = 0; rig.userData.arms[1].rotation.x = 0; }else {rig.userData.legs[0].rotation.x = swing; rig.userData.legs[1].rotation.x = -swing; rig.userData.arms[0].rotation.z = 0; rig.userData.arms[1].rotation.z = 0; rig.userData.arms[0].rotation.x = state.aimBeacon?0.85:-swing*0.8; rig.userData.arms[1].rotation.x = state.aimBeacon?0.55:swing*0.8; }}if (rig.userData.glider)rig.userData.glider.visible = !!state.gliding&&state.mode==='foot'; if (rig.userData.thermalRing){rig.userData.thermalRing.visible = !!state.gliding&&state.thermalRate>0; rig.userData.thermalRing.rotation.z = time*2.2; }rig.userData.scarf.rotation.x = Math.sin(time*7)*0.18-Math.min(0.5, Math.abs(state.speed)*0.02); if (state.mode==='buggy'&&(Math.abs(state.speed)*3.6>25||Math.abs(state.steer)>0.7)){var puff = u.dust[u.dustIndex++%u.dust.length]; puff.life = 1; puff.mesh.visible = true; puff.mesh.position.set((Math.random()-0.5)*2, 0.5, 2.1); puff.mesh.scale.setScalar(0.7); }u.dust.forEach(function (p){if (p.life>0){p.life-=0.03; p.mesh.position.z+=0.12; p.mesh.position.y+=0.03; p.mesh.scale.multiplyScalar(1.04); p.mesh.material.opacity = Math.max(0, p.life*0.16); if (p.life<=0)p.mesh.visible = false; }}); }Object.assign(window.SOLSPAN, {createPlayerRig:createPlayerRig, createSolarBuggy:createSolarBuggy, createPlayerState:createPlayerState, updateBuggyPhysics:updateBuggyPhysics, updateFootPhysics:updateFootPhysics, toggleMountMode:toggleMountMode, recoverToRoad:recoverToRoad, summonBuggy:summonBuggy, syncPlayerMeshes:syncPlayerMeshes, deployGlider:deployGlider}); 
