@@ -48,13 +48,13 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   {geo:coneGeo(1.9, 3.8, 14), color:'#5C9438', y:10.2, ry:0.9}]); }
   function broadleafGeometry(canopy){return S.mergeColoredGeometries([{geo:cylinderGeo(0.44, 0.68, 3.4, 8),
   color:'#642', y:1.7, rz:0.06}, {geo:softGeo(icoGeo(2.5,2)),color:canopy,y:5.9,sy:.92},
-  {geo:softGeo(icoGeo(2.0, 2)), color:'#4E8A34', x:2.1, y:7.8, sy:1.22},
-  {geo:softGeo(icoGeo(1.9, 2)), color:'#1F5528', x:-2.2, y:7.0, sy:.88},
-  {geo:softGeo(icoGeo(1.8,2)),color:'#D9B84A',x:.4,y:9.1,sy:1.18},{geo:softGeo(icoGeo(1.3,2)),color:'#7FB84A',x:-2.8,y:6.0,z:1.4},{geo:softGeo(icoGeo(1.1,2)),color:'#2A5C2E',x:2.9,y:6.3,z:-1.3}]);}
+  {geo:softGeo(icoGeo(2.0, 2)), color:'#6FA843', x:2.1, y:7.8, sy:1.22},
+  {geo:softGeo(icoGeo(1.9, 2)), color:'#2E6B34', x:-2.2, y:7.0, sy:.88},
+  {geo:softGeo(icoGeo(1.8,2)),color:'#E8C84E',x:.4,y:9.1,sy:1.18},{geo:softGeo(icoGeo(1.3,2)),color:'#9ACD4E',x:-2.8,y:6.0,z:1.4},{geo:softGeo(icoGeo(1.1,2)),color:'#3E7D33',x:2.9,y:6.3,z:-1.3}]);}
   function bushGeometry(){return S.mergeColoredGeometries([
-  {geo:softGeo(icoGeo(0.95, 2)), color:'#3E6B2E', sy:.94},
+  {geo:softGeo(icoGeo(0.95, 2)), color:'#4C8A38', sy:.94},
   {geo:softGeo(icoGeo(0.70, 2)), color:'#7FB84A', x:0.84, y:0.62, sy:1.12},
-  {geo:softGeo(icoGeo(.64,2)),color:'#244A26',x:-.82,y:.46,sy:.86},{geo:softGeo(icoGeo(.48,2)),color:'#D9B84A',x:.28,y:1.02,z:.48}]);}
+  {geo:softGeo(icoGeo(.64,2)),color:'#2E6B34',x:-.82,y:.46,sy:.86},{geo:softGeo(icoGeo(.48,2)),color:'#D9B84A',x:.28,y:1.02,z:.48}]);}
   function houseGeometry(){var roofShape = new THREE.Shape();
   roofShape.moveTo(-4.3, 0); roofShape.lineTo(4.3, 0); roofShape.lineTo(0, 3.3); roofShape.closePath();
   var roofGeo = new THREE.ExtrudeGeometry(roofShape, {depth:7.0, bevelEnabled:false});
@@ -70,7 +70,7 @@ var S = window.SOLSPAN; var propObjects = {waystones:[], cairns:[], windGates:[]
   trees = trees.filter(function (p){return Math.hypot(p.x-490, p.z-610)>85; }); trees.forEach(function (p){p.s = Math.min(1.42,
   Math.max(0.78, p.s*1.55)); p.tilt = true; }); var pines = trees.filter(function (p){return S.biomeAt(p.x, p.z).id==='ridge'; });
   var cypress = trees.filter(function (p){return S.biomeAt(p.x, p.z).id!=='ridge'; });
-  var treeCols = ['#2E6B2E', '#3E7D33', '#5C8A3A', '#A85A2E'];
+  var treeCols = ['#3E7D33', '#5C9438', '#7FB84A', '#C4742E'];
   treeCols.forEach(function (c, i){var subset = pines.filter(function (_, j){return j%4===i; });
   if (subset.length)group.add(instanced(pineGeometry(c), c, subset, 0, 'PineTrees3Tier_'+i)); }); treeCols.forEach(function (c, i){var subset = cypress.filter(function (_, j){return j%4===i; });
   if (subset.length)group.add(instanced(broadleafGeometry(c), c, subset, 0, 'Broadleaf_'+i)); }); total+=trees.length;
