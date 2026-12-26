@@ -91,7 +91,7 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   ring.castShadow = ring.receiveShadow = false; ring.rotation.x = Math.PI/2; ring.position.y = -1.1-i*0.35; ring.visible = false; rig.add(ring); return ring; });
   rig.userData.glider = glider; rig.userData.thermalRings = rings;
   rig.userData.thermalRing = rings[0]; return rig; }
-  function poseSeatedDriver(rig){rig.position.set(0, 0.58, 0.55);
+  function poseSeatedDriver(rig){rig.position.set(0, 0.48, 0.52);
   rig.scale.setScalar(CFG.foot.surveyorScaleInBuggy); rig.rotation.set(0, 0, 0);
   rig.userData.legs.forEach(function (leg, li){leg.rotation.set(1.35, 0, li?-0.06:0.06); });
   rig.userData.arms.forEach(function (arm, ai){arm.rotation.set(1.02, 0, ai?0.30:-0.30); });
@@ -115,8 +115,8 @@ var S = window.SOLSPAN; function part(geo, color, x, y, z){var m = meshOf(geo, m
   1.02].forEach(function (off){body.add(part(boxGeo(0.18, 0.58, 2.2), P.buggyCream, off, 1.02, 0.35)); });
   body.add(part(boxGeo(1.15, 0.85, 0.28), '#6B4E37', 0, 1.28, 1.05)); [-0.65, 0.65].forEach(function (hx){var headlamp = meshOf(sphereGeo(0.17, 10, 8), mkBasic({color:'#FFF3B8'})); headlamp.position.set(hx, 0.88, -1.92); body.add(headlamp);
   var lring = part(torusGeo(0.21, 0.045, 6, 16), '#D6A549', hx, 0.88, -1.94); body.add(lring); }); body.add(part(boxGeo(1.15, 0.22, 0.95),
-  '#24365E', 0, 0.98, 0.62)); var wheel2 = meshOf(torusGeo(0.36, 0.06, 8, 20),
-  mkLambert({color:'#3E4454'})); wheel2.position.set(0, 1.68, 0.08); wheel2.rotation.x = -0.45; body.add(wheel2); var column = part(cylinderGeo(0.07, 0.09, 0.85, 7), '#3E4454', 0, 1.42, -0.22); column.rotation.x = 1.05; body.add(column);
+  '#24365E', 0, 0.98, 0.62)); var wheel2 = meshOf(torusGeo(0.22, 0.04, 8, 20),
+  mkLambert({color:'#3E4454'})); wheel2.position.set(0, 1.58, 0.02); wheel2.rotation.x = -0.45; body.add(wheel2); var column = part(cylinderGeo(0.05, 0.07, 0.65, 7), '#3E4454', 0, 1.36, -0.24); column.rotation.x = 1.05; body.add(column);
   var sail = groupOf(); sail.position.set(0, 1.72, 1.98); sail.rotation.x = -0.3; body.add(sail); [-0.82,
   0.82].forEach(function (off){var panel = meshOf(boxGeo(1.05, 0.08, 1.05),
   mkLambert({map:solarTex()})); panel.position.set(off, 0, 0); panel.castShadow = true; sail.add(panel);
